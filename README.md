@@ -7,9 +7,9 @@
 
 **VI:** Xem [thuật ngữ và từ viết tắt](GLOSSARY.md) cùng glossary của từng skill. BFM là Bus Functional Model (mô hình giao tiếp bus); cần phân biệt VIP với VPI và DPI.
 <!-- TERMINOLOGY_END -->
-**EN** — Twenty-three engineering skills for Application-Specific Integrated Circuit (ASIC), register-transfer-level (RTL), verification, documentation and design review. Each skill is stored in three repository discovery trees: `.claude/skills/` for Claude Code, `.agents/skills/` for Codex, and `.dsh/skills/` for DeepSeek Harness.
+**EN** — Twenty-seven engineering skills, plus the vendored third-party `drawio-skill`, for Application-Specific Integrated Circuit (ASIC), register-transfer-level (RTL), verification, documentation and design review. Each skill is stored in three repository discovery trees: `.claude/skills/` for Claude Code, `.agents/skills/` for Codex, and `.dsh/skills/` for DeepSeek Harness.
 
-**VI** — Hai mươi ba skill cho thiết kế ASIC, RTL, verification, tài liệu và review. Mỗi skill có trong ba cây để công cụ nhận diện: `.claude/skills/` cho Claude Code, `.agents/skills/` cho Codex và `.dsh/skills/` cho DeepSeek Harness.
+**VI** — Hai mươi bảy skill, cùng skill bên thứ ba `drawio-skill` được vendor, cho thiết kế ASIC, RTL, verification, tài liệu và review. Mỗi skill có trong ba cây để công cụ nhận diện: `.claude/skills/` cho Claude Code, `.agents/skills/` cho Codex và `.dsh/skills/` cho DeepSeek Harness.
 
 ## Start / Bắt đầu
 
@@ -154,6 +154,22 @@ Git ignores local artifacts under `test_output/` at the repository root. / Git b
 | [`asic-vhdl-to-systemverilog`](.agents/skills/asic-vhdl-to-systemverilog/README.md) | **EN:** Translate a complete VHDL design into synthesizable SystemVerilog under the bundled rules. **VI:** Chuyển toàn bộ thiết kế VHDL sang SystemVerilog tổng hợp được theo rule đi kèm. | SystemVerilog, source map and rule evidence / SystemVerilog, source map và evidence rule |
 | [`asic-wavedrom-waveform`](.agents/skills/asic-wavedrom-waveform/README.md) | **EN:** Create offline timing waveforms from a description, VCD or image. **VI:** Tạo waveform ngoại tuyến từ mô tả, VCD hoặc ảnh. | WaveJSON and self-contained HTML / WaveJSON và HTML tự chứa |
 | [`asic-product-logo`](.agents/skills/asic-product-logo/README.md) | **EN:** Create or revise a product wordmark from a name or `Branch\Product` in the approved house-style. **VI:** Tạo hoặc chỉnh wordmark từ tên sản phẩm hoặc `Branch\Product` theo phong cách đã duyệt. | Tightly cropped transparent PNG / PNG nền trong suốt, crop sát nội dung |
+| [`drawio-skill`](vendor/drawio-skill/README.md) (third-party, MIT) | **EN:** General draw.io studio vendored from the fork `dungpcaudio9999/drawio-skill`: editable diagrams from text or code, `rtl2ir.py` RTL importer with the `soc-mono` style, auto-layout, validation and export. Used as a sibling skill by `asic-rtl-hierarchy-diagram` for quick structural drafts. **VI:** Studio draw.io tổng quát vendor từ fork `dungpcaudio9999/drawio-skill`: sơ đồ chỉnh sửa được từ mô tả hoặc code, bộ import RTL `rtl2ir.py` với style `soc-mono`, auto-layout, kiểm tra và xuất file. `asic-rtl-hierarchy-diagram` dùng nó như sibling skill để vẽ nháp cấu trúc nhanh. | Editable `.drawio`, Diagram IR JSON, exports / `.drawio`, Diagram IR JSON, file xuất |
+
+## Vendored drawio-skill / Skill drawio-skill được vendor
+
+**EN** — `vendor/drawio-skill/` is a `git subtree` of the fork `https://github.com/dungpcaudio9999/drawio-skill` (branch `custom/mono_style`, MIT, upstream `Agents365-ai/drawio-skill`). Never edit `.claude|.agents|.dsh/skills/drawio-skill/`: they are verbatim copies written by `scripts/sync_drawio.py`. To update:
+
+**VI** — `vendor/drawio-skill/` là `git subtree` của fork trên (branch `custom/mono_style`, MIT). Không sửa trực tiếp `.claude|.agents|.dsh/skills/drawio-skill/`: đây là bản sao nguyên văn do `scripts/sync_drawio.py` ghi ra. Để cập nhật:
+
+```bash
+git remote add drawio https://github.com/dungpcaudio9999/drawio-skill.git   # once / một lần
+git subtree pull --prefix=vendor/drawio-skill drawio custom/mono_style --squash
+python3 scripts/sync_drawio.py            # copy into the three trees / chép sang ba cây
+python3 scripts/sync_drawio.py --check    # CI check / kiểm tra
+```
+
+Changes made under `vendor/drawio-skill/` go back to the fork with `git subtree push --prefix=vendor/drawio-skill drawio custom/mono_style`. / Thay đổi trong `vendor/drawio-skill/` được đẩy ngược về fork bằng `git subtree push`.
 
 ## FSM diagram example / Ví dụ sơ đồ FSM
 

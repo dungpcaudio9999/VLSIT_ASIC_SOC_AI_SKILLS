@@ -52,6 +52,8 @@ Each block diagram file has exactly two tabs, ordered `BLOCK_DIAGRAM` then `BLOC
 
 Use the [library guide](reference/library_usage.md) for symbol provenance and the [sizing guide](reference/sizing_guide.md) for geometry. The [worked examples](reference/examples/README.md) include an [analysis report](reference/examples/rtl_analysis.md).
 
+Optional: for a fast auto-laid-out structural draft, the sibling skill `drawio-skill` (`rtl2ir.py` with the `soc-mono` style) can be run on the scratch tree. It never replaces the two-tab deliverables. Read the [drawio-skill bridge](reference/drawio_skill_bridge.md).
+
 ## Folder map
 
 | Path | Role | Priority |

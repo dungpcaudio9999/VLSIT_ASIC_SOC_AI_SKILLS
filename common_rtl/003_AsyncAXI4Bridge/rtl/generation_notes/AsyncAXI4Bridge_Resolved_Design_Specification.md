@@ -1,12 +1,12 @@
 ---
 document_type: asic_ip_design_specification
-document_id: "VLSIT-AAXI-SPEC"
+document_id: "AAXI-SPEC"
 title: "Asynchronous AXI Bridge Design Specification"
 ip_name: "Asynchronous AXI Bridge"
 version: "0.1"
 status: "Draft"
 language: "SystemVerilog IEEE 1800-2017"
-rtl_rules: "VLSIT_RTL_Design_Rule.md"
+rtl_rules: "RTL_Design_Rule.md"
 csr_spec: "Not required (no software-visible registers)"
 ---
 
@@ -49,12 +49,12 @@ csr_spec: "Not required (no software-visible registers)"
 
 The IP connects an AXI manager and an AXI subordinate that run on **asynchronous clocks** of any frequency and any phase relation. Its subordinate-side interface (clock `i_clk_sub`) is connected to the external manager. Its manager-side interface (clock `i_clk_mgr`) is connected to the external subordinate. The bridge carries the five AXI channels (AW, W, B, AR, R) across the clock boundary. Each channel is one asynchronous Gray-code FIFO, the sibling IP `001_AsyncGrayFIFO`, with a configurable depth per channel (DEC-004, DEC-011). The optional user signals travel with their channel (DEC-005). The bridge supports AXI4 (the default) and, as an option, AXI3 (DEC-008).
 
-The bridge **forwards** the information: it does not check, interpret, reorder or modify the AXI traffic (DEC-019). The terms Manager and Subordinate follow the converted standard (`reference/md_doc/vlsit_axi_amba_axi_ihi0022h_c.md`, Arm IHI 0022 issue H.c, section A1.3).
+The bridge **forwards** the information: it does not check, interpret, reorder or modify the AXI traffic (DEC-019). The terms Manager and Subordinate follow the converted standard (`reference/md_doc/axi_amba_axi_ihi0022h_c.md`, Arm IHI 0022 issue H.c, section A1.3).
 
 **Included:**
 
-- Structural top `m_vlsit_axi_async_top`.
-- Five channel modules (AW, W, B, AR, R). Each packs the fields of its channel into one FIFO word, instantiates one `m_vlsit_afifo_top` and unpacks the word on the other side.
+- Structural top `m_axi_async_top`.
+- Five channel modules (AW, W, B, AR, R). Each packs the fields of its channel into one FIFO word, instantiates one `m_afifo_top` and unpacks the word on the other side.
 - Parameterized address, data and ID widths; optional QOS and REGION fields; optional user signals per channel; AXI3 option.
 - Selectable FIFO depth per channel, selectable synchronizer cell option (common to the five FIFOs), selectable memory branch (common to the five FIFOs).
 
@@ -97,9 +97,9 @@ The bridge **forwards** the information: it does not check, interpret, reorder o
 
 | Ref ID | Document and revision | Applicable clauses | Authority / notes |
 |---|---|---|---|
-| REF-001 | Arm IHI 0022 issue H.c, AMBA AXI and ACE Protocol Specification, converted to `reference/md_doc/vlsit_axi_amba_axi_ihi0022h_c.md` (Arm proprietary licence, no redistribution) | Part A (AXI3, AXI4): chapters A2, A3, A5, A7, A8; table E1-31 | Authority for every protocol statement of this document. Parts C to F (AXI5, ACE) are out of scope |
-| REF-002 | `VLSIT_RTL_Generator_AI_Model\common_rtl\001_AsyncGrayFIFO\AsyncGrayFIFO_Design_Specification.md` draft 0.1 and its RTL | Ports (6.2), clock-domain crossing (7.2), parameters (8), latency (10.3, 10.4), constraints (17.1) | The FIFO of every channel. Its behavior is inherited, not redefined here |
-| REF-003 | VLSIT RTL Design Rules v2, `VLSIT_RTL_Generator_AI_Model\spec_template\VLSIT_RTL_Design_Rule.md` | All applicable rules, section 9 (protocol interface naming) | Mandatory RTL coding, hierarchy, reset, CDC and naming baseline |
+| REF-001 | Arm IHI 0022 issue H.c, AMBA AXI and ACE Protocol Specification, converted to `reference/md_doc/axi_amba_axi_ihi0022h_c.md` (Arm proprietary licence, no redistribution) | Part A (AXI3, AXI4): chapters A2, A3, A5, A7, A8; table E1-31 | Authority for every protocol statement of this document. Parts C to F (AXI5, ACE) are out of scope |
+| REF-002 | `RTL_Generator_AI_Model\common_rtl\001_AsyncGrayFIFO\AsyncGrayFIFO_Design_Specification.md` draft 0.1 and its RTL | Ports (6.2), clock-domain crossing (7.2), parameters (8), latency (10.3, 10.4), constraints (17.1) | The FIFO of every channel. Its behavior is inherited, not redefined here |
+| REF-003 | RTL Design Rules v2, `RTL_Generator_AI_Model\spec_template\RTL_Design_Rule.md` | All applicable rules, section 9 (protocol interface naming) | Mandatory RTL coding, hierarchy, reset, CDC and naming baseline |
 | REF-004 | IEEE 1800-2017 SystemVerilog | Synthesizable subset | Subject to REF-003 and the selected frontend |
 | REF-005 | Decisions of the designer, 2026-10-25 (Section 20) | DEC-001 to DEC-020 | Product behavior; no external product document exists |
 | REF-006 | Prototype and its logs, `waveforms/proto/` and `waveforms/axi_perf_table.txt` | Sections 10.3, 10.4 and 15 | Evidence for the waveforms, the latency and the throughput; not the delivered RTL |
@@ -113,7 +113,7 @@ The bridge **forwards** the information: it does not check, interpret, reorder o
 5. The IP has no registers, so there is no CSR workbook.
 6. Conflicts are resolved through an explicit decision recorded in Section 20.
 
-**Naming rule:** the default naming rule of vlsit-rtl-generator, section 2 and section 9 (protocol interface naming) of VLSIT_RTL_Design_Rule.md v2 (clauses NAM-01 to NAM-09 and PRT-01 to PRT-04), path `VLSIT_RTL_Generator_AI_Model\spec_template\VLSIT_RTL_Design_Rule.md`, version v2, chosen by the designer on 2026-10-25 (answer 1A, rule R-026, DEC-001).
+**Naming rule:** the default naming rule of asic-rtl-generator, section 2 and section 9 (protocol interface naming) of RTL_Design_Rule.md v2 (clauses NAM-01 to NAM-09 and PRT-01 to PRT-04), path `RTL_Generator_AI_Model\spec_template\RTL_Design_Rule.md`, version v2, chosen by the designer on 2026-10-25 (answer 1A, rule R-026, DEC-001).
 
 ### 2.3 Compliance declaration
 
@@ -152,7 +152,7 @@ The two names of the interfaces follow the standard: the interface that receives
 | REQ-PERF-002 | The latency from the source-side handshake edge to the first assertion of VALID on the destination side shall be at most S + 2 destination-clock periods, S being the number of synchronizer stages of `PARA_AXI_CELL_TYPE` (2 for the options 1 and 2, 3 for the option 3, 4 for the option 4). | DEC-027, REF-002 Section 10.3 | All configurations | Latency measurement: TEST-013 |
 | REQ-PERF-003 | The READY output of a source-side interface shall be 0 while its channel FIFO is full, and shall return to 1 after the destination side accepted a word and the read pointer reached the source domain. A source-side master that holds VALID shall therefore be held back without loss. | REF-001 A3.2 | All configurations | Simulation: TEST-004; waveforms WF-003, WF-005 |
 | REQ-RTL-001 | The RTL shall comply with REF-003 and shall use the hierarchy of Section 14.2. | REF-003 | All configurations | Lint and rule check: TEST-012 |
-| REQ-RTL-002 | Each channel shall instantiate `m_vlsit_afifo_top` of `001_AsyncGrayFIFO` without modification. The bridge shall tie `i_rst_n_sw` to 1, shall tie the thresholds `i_full_thr` to the depth and `i_empty_thr` to 0, and shall leave the status outputs (full and empty threshold, overflow, underflow, software reset busy) unconnected. | DEC-009, DEC-016, REF-002 | All configurations | Inspection and lint: TEST-012 |
+| REQ-RTL-002 | Each channel shall instantiate `m_afifo_top` of `001_AsyncGrayFIFO` without modification. The bridge shall tie `i_rst_n_sw` to 1, shall tie the thresholds `i_full_thr` to the depth and `i_empty_thr` to 0, and shall leave the status outputs (full and empty threshold, overflow, underflow, software reset busy) unconnected. | DEC-009, DEC-016, REF-002 | All configurations | Inspection and lint: TEST-012 |
 | REQ-RTL-003 | `PARA_AXI_CELL_TYPE` and `PARA_AXI_MEM_USE_MACRO` shall be passed unchanged to the five FIFOs. | DEC-013, DEC-017 | All configurations | Simulation of both branches: TEST-002 |
 | REQ-VER-001 | Every waveform of the waveform plan (Section 10.3) shall exist as an image with its WaveJSON source, and the prototype scripts shall reproduce them. | DEC-018 | All configurations | File check and rerun: TEST-015 |
 | REQ-VER-002 | The scoreboard regression shall cover AXI4 and AXI3, user signals, several depths, both clock ratios (fast to slow, slow to fast), equal clocks, and shall report no error. | DEC-018 | All configurations | Regression: TEST-014 |
@@ -181,19 +181,19 @@ The bridge has five independent channels. Each channel is an asynchronous FIFO w
 
 | Block | Responsibility | Inputs / outputs | Clock/reset domain | State or storage |
 |---|---|---|---|---|
-| m_vlsit_axi_async_top | Structural top: ports, parameters, derived widths, five channel instances | All ports of Section 6.2 | CLK-SUB, CLK-MGR | None |
-| m_vlsit_axi_async_aw | AW channel: packs AWID to AWUSER into one word, FIFO, unpacks | AW signals of both sides | Source CLK-SUB / RST-SUB, destination CLK-MGR / RST-MGR | FIFO depth `PARA_AXI_AW_DEPTH` |
-| m_vlsit_axi_async_w | W channel: packs WID (AXI3), WDATA, WSTRB, WLAST, WUSER | W signals of both sides | Source CLK-SUB, destination CLK-MGR | FIFO depth `PARA_AXI_W_DEPTH` |
-| m_vlsit_axi_async_b | B channel: packs BID, BRESP, BUSER | B signals of both sides | Source CLK-MGR, destination CLK-SUB | FIFO depth `PARA_AXI_B_DEPTH` |
-| m_vlsit_axi_async_ar | AR channel: packs ARID to ARUSER | AR signals of both sides | Source CLK-SUB, destination CLK-MGR | FIFO depth `PARA_AXI_AR_DEPTH` |
-| m_vlsit_axi_async_r | R channel: packs RID, RDATA, RRESP, RLAST, RUSER | R signals of both sides | Source CLK-MGR, destination CLK-SUB | FIFO depth `PARA_AXI_R_DEPTH` |
-| m_vlsit_afifo_top | Asynchronous Gray FIFO (sibling IP `001_AsyncGrayFIFO`, one instance per channel) | Write side, read side | Source and destination domain | Pointers, flags, storage |
+| m_axi_async_top | Structural top: ports, parameters, derived widths, five channel instances | All ports of Section 6.2 | CLK-SUB, CLK-MGR | None |
+| m_axi_async_aw | AW channel: packs AWID to AWUSER into one word, FIFO, unpacks | AW signals of both sides | Source CLK-SUB / RST-SUB, destination CLK-MGR / RST-MGR | FIFO depth `PARA_AXI_AW_DEPTH` |
+| m_axi_async_w | W channel: packs WID (AXI3), WDATA, WSTRB, WLAST, WUSER | W signals of both sides | Source CLK-SUB, destination CLK-MGR | FIFO depth `PARA_AXI_W_DEPTH` |
+| m_axi_async_b | B channel: packs BID, BRESP, BUSER | B signals of both sides | Source CLK-MGR, destination CLK-SUB | FIFO depth `PARA_AXI_B_DEPTH` |
+| m_axi_async_ar | AR channel: packs ARID to ARUSER | AR signals of both sides | Source CLK-SUB, destination CLK-MGR | FIFO depth `PARA_AXI_AR_DEPTH` |
+| m_axi_async_r | R channel: packs RID, RDATA, RRESP, RLAST, RUSER | R signals of both sides | Source CLK-MGR, destination CLK-SUB | FIFO depth `PARA_AXI_R_DEPTH` |
+| m_afifo_top | Asynchronous Gray FIFO (sibling IP `001_AsyncGrayFIFO`, one instance per channel) | Write side, read side | Source and destination domain | Pointers, flags, storage |
 
 ### 5.2 Block diagram
 
 ![Block diagram of the asynchronous AXI bridge: five channel modules in the top frame, one FIFO per channel (diagram spec: figures/axi_bridge_diagram_spec.json)](figures/axi_bridge_block_diagram.svg)
 
-*Figure 5-1. Block diagram of the asynchronous AXI bridge: five channel modules in the top frame, one FIFO per channel (diagram spec: figures/axi_bridge_diagram_spec.json). Source: `figures/axi_bridge_block_diagram.drawio` (draw.io, VLSIT library, drawn by `vlsit_spec_diagram.py`). The frame is the top module, the blocks are its instances, each connector is one interface with its mnemonic, and the two tables under the diagram in the source file describe the blocks and the interfaces.*
+*Figure 5-1. Block diagram of the asynchronous AXI bridge: five channel modules in the top frame, one FIFO per channel (diagram spec: figures/axi_bridge_diagram_spec.json). Source: `figures/axi_bridge_block_diagram.drawio` (draw.io, library, drawn by `spec_diagram.py`). The frame is the top module, the blocks are its instances, each connector is one interface with its mnemonic, and the two tables under the diagram in the source file describe the blocks and the interfaces.*
 
 ### 5.3 Transaction and dataflow
 
@@ -224,7 +224,7 @@ The bridge has five independent channels. Each channel is an asynchronous FIFO w
 
 Port names follow the default naming rule (DEC-001) and PRT-01: `<direction>_axi_<signal>` with the exact lowercase mnemonic of the protocol, where the direction is `i` or `o` at the boundary of this module (not the manager or subordinate role). The two interfaces use the same mnemonics in opposite directions, so the names are distinct: the subordinate side has `i_axi_awvalid` and `o_axi_awready`, the manager side `o_axi_awvalid` and `i_axi_awready`. The meaning column names the side. Widths use `LPARA_*` (Section 8). Optional fields that are not present keep their port (REQ-IF-002, DEC-022). The ports of the internal modules are in Section 14.2.1. Every port has a function, a clock domain and a **signal type**.
 
-**m_vlsit_axi_async_top**
+**m_axi_async_top**
 
 | Port | Direction | Width | Meaning (function) | Clock domain | Signal type | Reset / idle value | Timing / sampling | Configurations |
 |---|---|---:|---|---|---|---|---|---|
@@ -391,7 +391,7 @@ Each channel crosses exactly as `001_AsyncGrayFIFO` (REF-002, section 7.2). The 
 
 | Crossing ID | From → to | Signals | Structure | Reset handling | Constraints / verification |
 |---|---|---|---|---|---|
-| CDC-AW | CLK-SUB → CLK-MGR and back | AW write Gray pointer (CLK-SUB to CLK-MGR), AW read Gray pointer (CLK-MGR to CLK-SUB), AW stored words (bundled data) | FIFO of the AW channel: Gray register, then `m_vlsit_afifo_sync` with `PARA_AXI_CELL_TYPE`; storage data stable by the pointer protocol (REF-002 CDC-001 to CDC-003) | Synchronizers reset by the reset of the receiving domain | Constraints of Section 17.1.3, CDC lint |
+| CDC-AW | CLK-SUB → CLK-MGR and back | AW write Gray pointer (CLK-SUB to CLK-MGR), AW read Gray pointer (CLK-MGR to CLK-SUB), AW stored words (bundled data) | FIFO of the AW channel: Gray register, then `m_afifo_sync` with `PARA_AXI_CELL_TYPE`; storage data stable by the pointer protocol (REF-002 CDC-001 to CDC-003) | Synchronizers reset by the reset of the receiving domain | Constraints of Section 17.1.3, CDC lint |
 | CDC-W | CLK-SUB → CLK-MGR and back | W pointers and data | Same structure in the W channel FIFO | Same | Same |
 | CDC-B | CLK-MGR → CLK-SUB and back | B pointers and data | Same structure in the B channel FIFO | Same | Same |
 | CDC-AR | CLK-SUB → CLK-MGR and back | AR pointers and data | Same structure in the AR channel FIFO | Same | Same |
@@ -453,7 +453,7 @@ Parameters use `parameter logic [31:0]` with names `PARA_AXI_*`, with the three 
 | CFG-AXI3 | `PARA_AXI_AXI3_EN` = 1 | AXI3 | Same | Elaborate, lint |
 | CFG-WIDE | ADDR 64, DATA 1024, ID 32 | Widest instance | Same | Elaborate, lint |
 | CFG-MIN | ADDR 1, DATA 8, ID 1, all depths 2 | Smallest instance | Same | Elaborate, lint |
-| CFG-MACRO | `PARA_AXI_MEM_USE_MACRO` = 1 | Library SRAM in the five FIFOs | `m_vlsit_afifo_ram_macro` under each FIFO memory | Elaboration with the macro model |
+| CFG-MACRO | `PARA_AXI_MEM_USE_MACRO` = 1 | Library SRAM in the five FIFOs | `m_afifo_ram_macro` under each FIFO memory | Elaboration with the macro model |
 | CFG-CELL | `PARA_AXI_CELL_TYPE` = 1, 3 or 4 | Other synchronizer cell | Cell wrappers of 001 | Elaboration with the cell models |
 
 Illegal configurations are a depth that is not a power of 2 or below 2, a data width outside the list, an ID width of 0, a cell option outside 1 to 4, and an option parameter outside 0..1. The IP does not check them and its behavior with them is not specified.
@@ -594,8 +594,8 @@ The throughput of a channel is limited by the round trip of the pointers (about 
 
 | Storage ID | Kind | Depth × width | Ports | Read latency | Write mask | Reset/init | ECC/parity | Implementation |
 |---|---|---|---|---|---|---|---|---|
-| MEM-001 | FIFO array of each channel (inside `m_vlsit_afifo_mem`) | Channel depth × channel word width | One write port (source clock), one read port (destination clock) | 1 destination-clock cycle | None (whole word) | None (resetless) | None | Inferred array (default) |
-| MEM-002 | Library SRAM of each channel | Same | One write port, one read port | 1 destination-clock cycle | None | None | None | Wrapper `m_vlsit_afifo_ram_macro` of 001 when `PARA_AXI_MEM_USE_MACRO` = 1 |
+| MEM-001 | FIFO array of each channel (inside `m_afifo_mem`) | Channel depth × channel word width | One write port (source clock), one read port (destination clock) | 1 destination-clock cycle | None (whole word) | None (resetless) | None | Inferred array (default) |
+| MEM-002 | Library SRAM of each channel | Same | One write port, one read port | 1 destination-clock cycle | None | None | None | Wrapper `m_afifo_ram_macro` of 001 when `PARA_AXI_MEM_USE_MACRO` = 1 |
 
 The storage is not part of this document beyond these rows; its behavior (collision, initialization) is that of REF-002 section 10.5.
 
@@ -642,27 +642,27 @@ No timing closure is claimed from RTL alone. The unused software reset logic of 
 
 ### 14.1 Required coding baseline
 
-The VLSIT RTL Design Rules v2 in VLSIT_RTL_Design_Rule.md (REF-003) are the mandatory RTL coding authority. Items applied here: one module per file with a matching file name; a structural top that contains instances only; ANSI ports with untyped `input` declarations and `output logic`; `i_axi_` and `o_axi_` port names followed by standard signal mnemonics; `PARA_AXI_*` parameters with the three PAR-02 comment lines; at most 30 characters per name; and ports grouped by channel and side (FIL-06). Section 23.1 defines fixed profiles, so absent optional fields have no ports. Each channel module packs and unpacks one channel around one FIFO. No testbench, assertion or prototype code belongs in the synthesis file list.
+The RTL Design Rules v2 in RTL_Design_Rule.md (REF-003) are the mandatory RTL coding authority. Items applied here: one module per file with a matching file name; a structural top that contains instances only; ANSI ports with untyped `input` declarations and `output logic`; `i_axi_` and `o_axi_` port names followed by standard signal mnemonics; `PARA_AXI_*` parameters with the three PAR-02 comment lines; at most 30 characters per name; and ports grouped by channel and side (FIL-06). Section 23.1 defines fixed profiles, so absent optional fields have no ports. Each channel module packs and unpacks one channel around one FIFO. No testbench, assertion or prototype code belongs in the synthesis file list.
 
 ### 14.2 RTL hierarchy
 
 | Module | Responsibility | Parent / instance | Clock/reset domains | Interface |
 |---|---|---|---|---|
-| m_vlsit_axi_async_top | Structural top | Top | CLK-SUB and CLK-MGR | All ports of Section 6.2 |
-| m_vlsit_axi_async_aw | AW channel: pack, FIFO, unpack | m_vlsit_axi_async_top / u_aw | Source CLK-SUB, destination CLK-MGR | AW signals of both sides, clocks and resets |
-| m_vlsit_axi_async_w | W channel | m_vlsit_axi_async_top / u_w | Source CLK-SUB, destination CLK-MGR | W signals of both sides |
-| m_vlsit_axi_async_b | B channel | m_vlsit_axi_async_top / u_b | Source CLK-MGR, destination CLK-SUB | B signals of both sides |
-| m_vlsit_axi_async_ar | AR channel | m_vlsit_axi_async_top / u_ar | Source CLK-SUB, destination CLK-MGR | AR signals of both sides |
-| m_vlsit_axi_async_r | R channel | m_vlsit_axi_async_top / u_r | Source CLK-MGR, destination CLK-SUB | R signals of both sides |
-| m_vlsit_afifo_top | Asynchronous Gray FIFO of `001_AsyncGrayFIFO` | Each channel module / u_vlsit_afifo_top | Source and destination domain | FIFO ports of REF-002 section 6.2 |
+| m_axi_async_top | Structural top | Top | CLK-SUB and CLK-MGR | All ports of Section 6.2 |
+| m_axi_async_aw | AW channel: pack, FIFO, unpack | m_axi_async_top / u_aw | Source CLK-SUB, destination CLK-MGR | AW signals of both sides, clocks and resets |
+| m_axi_async_w | W channel | m_axi_async_top / u_w | Source CLK-SUB, destination CLK-MGR | W signals of both sides |
+| m_axi_async_b | B channel | m_axi_async_top / u_b | Source CLK-MGR, destination CLK-SUB | B signals of both sides |
+| m_axi_async_ar | AR channel | m_axi_async_top / u_ar | Source CLK-SUB, destination CLK-MGR | AR signals of both sides |
+| m_axi_async_r | R channel | m_axi_async_top / u_r | Source CLK-MGR, destination CLK-SUB | R signals of both sides |
+| m_afifo_top | Asynchronous Gray FIFO of `001_AsyncGrayFIFO` | Each channel module / u_afifo_top | Source and destination domain | FIFO ports of REF-002 section 6.2 |
 
 State is owned by the FIFOs; the channel modules and the top have no flip-flops. There is no register logic and no protocol checker.
 
 #### 14.2.1 Ports of the channel modules
 
-Each channel module has the ports of its channel from Section 6.2 (the same names, directions, widths and types, both sides), plus `i_clk_sub`, `i_rst_n_sub`, `i_clk_mgr` and `i_rst_n_mgr`, and the parameters it needs: `PARA_AXI_ID_W`, the width parameters of its fields, `PARA_AXI_AXI3_EN`, its depth, `PARA_AXI_CELL_TYPE` and `PARA_AXI_MEM_USE_MACRO`. Example: `m_vlsit_axi_async_aw` has the AW inputs `i_axi_aw*` and the output `o_axi_awready` of the subordinate side and the outputs `o_axi_aw*` and the input `i_axi_awready` of the manager side. The FIFO of the channel is connected as follows.
+Each channel module has the ports of its channel from Section 6.2 (the same names, directions, widths and types, both sides), plus `i_clk_sub`, `i_rst_n_sub`, `i_clk_mgr` and `i_rst_n_mgr`, and the parameters it needs: `PARA_AXI_ID_W`, the width parameters of its fields, `PARA_AXI_AXI3_EN`, its depth, `PARA_AXI_CELL_TYPE` and `PARA_AXI_MEM_USE_MACRO`. Example: `m_axi_async_aw` has the AW inputs `i_axi_aw*` and the output `o_axi_awready` of the subordinate side and the outputs `o_axi_aw*` and the input `i_axi_awready` of the manager side. The FIFO of the channel is connected as follows.
 
-| FIFO port of `m_vlsit_afifo_top` | Connection in the channel module |
+| FIFO port of `m_afifo_top` | Connection in the channel module |
 |---|---|
 | `i_clk_wr`, `i_rst_n_wr` | Clock and reset of the source side (CLK-SUB for AW, W, AR; CLK-MGR for B, R) |
 | `i_wr_en`, `i_wr_data` | Source VALID and the packed word |
@@ -681,7 +681,7 @@ Each channel module has the ports of its channel from Section 6.2 (the same name
 
 | Item | Value / source |
 |---|---|
-| Top / source file list | m_vlsit_axi_async_top, the five channel modules, the RTL of `001_AsyncGrayFIFO`, the wrappers and cells of `000_Common` |
+| Top / source file list | m_axi_async_top, the five channel modules, the RTL of `001_AsyncGrayFIFO`, the wrappers and cells of `000_Common` |
 | Frontend version and options | Recorded per run (REF-003 SCP-02) |
 | Parameters/configuration | CFG-AXI4, CFG-USER, CFG-AXI3, CFG-WIDE, CFG-MIN, CFG-MACRO, CFG-CELL |
 | Libraries/corners | Chosen by the integrator (OI-001) |
@@ -830,18 +830,18 @@ Do not use a whole-domain `set_false_path` or an unqualified `set_clock_groups -
 | REQ-FUNC-006 | Channel modules | TEST-002, TEST-005, COV-005 | Simulation | All |
 | REQ-FUNC-007 | Channel modules | TEST-006, SVA-008, COV-004 | Simulation | CFG-USER |
 | REQ-FUNC-008 | Channel modules, top | TEST-007, COV-004 | Simulation | CFG-AXI3 |
-| REQ-FUNC-009 | m_vlsit_axi_async_w | TEST-007 | Simulation | CFG-AXI3 |
-| REQ-FUNC-010 | m_vlsit_axi_async_aw, m_vlsit_axi_async_ar | TEST-008, SVA-008, COV-004 | Simulation | CFG-AXI4 |
-| REQ-IF-001 | m_vlsit_axi_async_top | TEST-012 | Lint, review | All |
+| REQ-FUNC-009 | m_axi_async_w | TEST-007 | Simulation | CFG-AXI3 |
+| REQ-FUNC-010 | m_axi_async_aw, m_axi_async_ar | TEST-008, SVA-008, COV-004 | Simulation | CFG-AXI4 |
+| REQ-IF-001 | m_axi_async_top | TEST-012 | Lint, review | All |
 | REQ-IF-002 | Channel modules, top | TEST-008, TEST-012 | Simulation, lint | All |
 | REQ-CLK-001 | All modules | TEST-002, TEST-013, COV-003 | Simulation with several ratios | All |
 | REQ-CLK-002 | Channel modules, FIFOs | TEST-011, TEST-012 | CDC review, structural check | All |
-| REQ-RESET-001 | m_vlsit_axi_async_top | TEST-001, TEST-010 | Simulation | All |
+| REQ-RESET-001 | m_axi_async_top | TEST-001, TEST-010 | Simulation | All |
 | REQ-RESET-002 | FIFOs | TEST-001, SVA-007 | Simulation, assertion | All |
 | REQ-RESET-003 | FIFOs | TEST-010 | Simulation | All |
-| REQ-PARAM-001 | m_vlsit_axi_async_top | TEST-009 | Elaboration | CFG-WIDE, CFG-MIN |
+| REQ-PARAM-001 | m_axi_async_top | TEST-009 | Elaboration | CFG-WIDE, CFG-MIN |
 | REQ-PARAM-002 | Channel modules | TEST-003, TEST-014 | Simulation | All |
-| REQ-PARAM-003 | m_vlsit_axi_async_top | TEST-009 | Elaboration | CFG-CELL |
+| REQ-PARAM-003 | m_axi_async_top | TEST-009 | Elaboration | CFG-CELL |
 | REQ-PERF-001 | FIFOs | TEST-013, COV-001, COV-002 | Throughput sweep | All |
 | REQ-PERF-002 | FIFOs | TEST-013, SVA-009 | Latency measurement | All |
 | REQ-PERF-003 | Channel modules, FIFOs | TEST-004, SVA-006, COV-001 | Simulation, assertion | All |
@@ -869,7 +869,7 @@ Do not use a whole-domain `set_false_path` or an unqualified `set_clock_groups -
 | ASM-001 | Assumption | The two hardware resets are asserted together and released synchronously to their own clocks, outside the IP | Section 7.3 | Open; integration check |
 | ASM-002 | Assumption | The external manager and subordinate follow the AXI protocol; the bridge does not check it | Section 6.3, DEC-019 | Open; integration check |
 | ASM-003 | Assumption | The software reset of `001_AsyncGrayFIFO` is not used; `i_rst_n_sw` is tied to 1 | REQ-RTL-002 | Recorded as the answer of the designer to question 7 ("Software reset không dùng"); DEC-009 |
-| DEC-001 | Decision | The naming rule is the default of the skill `vlsit-rtl-generator` (VLSIT_RTL_Design_Rule.md v2, sections 2 and 9) | Every name | Confirmed by the designer, 2026-10-25 (answer 1A) |
+| DEC-001 | Decision | The naming rule is the default of the skill `asic-rtl-generator` (RTL_Design_Rule.md v2, sections 2 and 9) | Every name | Confirmed by the designer, 2026-10-25 (answer 1A) |
 | DEC-002 | Decision | The IP is an asynchronous AXI bridge with the same protocol on both sides, five channels, one asynchronous FIFO per channel | Section 5 | Confirmed by the designer, 2026-10-25 (answer 3A) |
 | DEC-003 | Decision | The two clocks are unrelated: any frequency and ratio | Section 7 | Confirmed by the designer, 2026-10-25 (answer 3A, note on clocks) |
 | DEC-004 | Decision | The FIFO depth is selectable per channel; the bypass option (no FIFO) is dropped | Section 8 | Confirmed by the designer, 2026-10-25 (round 2: depth per stage selectable; round 3: "Bỏ ý định bypass") |
@@ -879,7 +879,7 @@ Do not use a whole-domain `set_false_path` or an unqualified `set_clock_groups -
 | DEC-008 | Decision | AXI4 with an option for AXI3 (`PARA_AXI_AXI3_EN`) | REQ-FUNC-008 | Confirmed by the designer, 2026-10-25 (answers 6A, 12A) |
 | DEC-009 | Decision | Two hardware resets; no software reset | Section 7.3, REQ-RTL-002 | Confirmed by the designer, 2026-10-25 (answer 7A and "Software reset không dùng") |
 | DEC-010 | Decision | The domains are named `sub` (Subordinate) and `mgr` (Manager); the designer left the abbreviations to the author | `i_clk_sub`, `i_clk_mgr`, `i_rst_n_sub`, `i_rst_n_mgr` | The concepts confirmed by the designer, 2026-10-25 (answer 8B); the abbreviations `sub` and `mgr` are the author's choice |
-| DEC-011 | Decision | Each channel reuses `001_AsyncGrayFIFO` (`m_vlsit_afifo_top`) as it is | Section 14.2 | Confirmed by the designer, 2026-10-25 (answer 3A) |
+| DEC-011 | Decision | Each channel reuses `001_AsyncGrayFIFO` (`m_afifo_top`) as it is | Section 14.2 | Confirmed by the designer, 2026-10-25 (answer 3A) |
 | DEC-012 | Decision | Default depths 4 (AW, AR, B) and 16 (W, R) | Section 8 | Confirmed by the designer, 2026-10-25 (answer 10A) |
 | DEC-013 | Decision | One synchronizer cell parameter `PARA_AXI_CELL_TYPE` for the five FIFOs | Section 8 | Confirmed by the designer, 2026-10-25 (answer 11A) |
 | DEC-014 | Decision | Subordinate and Manager are the names of the two roles (not Slave and Master) | All text | Confirmed by the designer, 2026-10-25 (answer 8B) |
@@ -899,7 +899,7 @@ Do not use a whole-domain `set_false_path` or an unqualified `set_clock_groups -
 | DEC-028 | Decision | AXI3 W beats and WID pass in accepted order without ID-based scheduling | Section 6.3 | Confirmed by the designer, 2026-10-25; see Section 23.2 |
 | DEP-001 | Dependency | `001_AsyncGrayFIFO` (RTL and specification) and `000_Common` (cells, wrappers) | All configurations | Integration |
 | DEP-002 | Dependency | Two clock sources and one reset controller per domain | REQ-CLK-001, REQ-RESET-001 | Integration |
-| DEP-003 | Dependency | The prototype scripts of `waveforms/proto/` need iverilog, vvp, Python 3, and the skill script `vlsit_waveform_svg.py` | REQ-VER-001 | Tool setup |
+| DEP-003 | Dependency | The prototype scripts of `waveforms/proto/` need iverilog, vvp, Python 3, and the skill script `waveform_svg.py` | REQ-VER-001 | Tool setup |
 
 ## 21. Glossary
 
@@ -919,10 +919,10 @@ Do not use a whole-domain `set_false_path` or an unqualified `set_clock_groups -
 
 ## 22. References used to shape this template
 
-1. `reference/md_doc/vlsit_axi_amba_axi_ihi0022h_c.md` of the skill `vlsit-asic-ip-microspec`: the AXI standard (Arm IHI 0022 issue H.c).
-2. `VLSIT_RTL_Generator_AI_Model\common_rtl\001_AsyncGrayFIFO\AsyncGrayFIFO_Design_Specification.md`: the FIFO of every channel.
-3. `VLSIT_RTL_Generator_AI_Model\spec_template\VLSIT_RTL_Design_Rule.md` v2: naming, hierarchy and coding rules.
-4. `VLSIT_RTL_Generator_AI_Model\spec_template\VLSIT_ASIC_IP_Design_Specification_Template.md`: structure of this document.
+1. `reference/md_doc/axi_amba_axi_ihi0022h_c.md` of the skill `asic-ip-microspec`: the AXI standard (Arm IHI 0022 issue H.c).
+2. `RTL_Generator_AI_Model\common_rtl\001_AsyncGrayFIFO\AsyncGrayFIFO_Design_Specification.md`: the FIFO of every channel.
+3. `RTL_Generator_AI_Model\spec_template\RTL_Design_Rule.md` v2: naming, hierarchy and coding rules.
+4. `RTL_Generator_AI_Model\spec_template\ASIC_IP_Design_Specification_Template.md`: structure of this document.
 5. `research/reference_ip_log.md`: reference-IP research of this design; no qualified public IP was found.
 6. `waveforms/proto/`: the prototype and the scripts that produced the waveforms, the latency table and the throughput table.
 
@@ -954,5 +954,5 @@ The profile selection replaces the single `PARA_AXI_AXI3_EN`, `PARA_AXI_QOS_EN` 
 
 ### 23.3 Module naming and output
 
-The designer approved output under `003_AsyncAXI4Bridge/rtl` with 18 modules in three profile folders. AXI4_BASE modules are `m_vlsit_axi_async_top` and `m_vlsit_axi_async_aw/w/b/ar/r`; AXI4_USER modules are `m_vlsit_axi_user_async_top` and `m_vlsit_axi_user_async_aw/w/b/ar/r`; AXI3 modules are `m_vlsit_axi3_async_top` and `m_vlsit_axi3_async_aw/w/b/ar/r`. The approved instance name uses `u_` plus the complete module function after `m_`, for example `m_vlsit_axi_async_aw` is instantiated as `u_vlsit_axi_async_aw`.
+The designer approved output under `003_AsyncAXI4Bridge/rtl` with 18 modules in three profile folders. AXI4_BASE modules are `m_axi_async_top` and `m_axi_async_aw/w/b/ar/r`; AXI4_USER modules are `m_axi_user_async_top` and `m_axi_user_async_aw/w/b/ar/r`; AXI3 modules are `m_axi3_async_top` and `m_axi3_async_aw/w/b/ar/r`. The approved instance name uses `u_` plus the complete module function after `m_`, for example `m_axi_async_aw` is instantiated as `u_axi_async_aw`.
 

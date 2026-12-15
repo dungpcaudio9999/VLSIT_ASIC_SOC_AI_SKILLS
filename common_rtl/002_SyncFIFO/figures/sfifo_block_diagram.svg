@@ -3,19 +3,19 @@
 <rect x="540" y="410" width="1000" height="350" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
 <rect x="580" y="510" width="240" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
 <text x="700" y="536" text-anchor="middle">u_wr</text>
-<text x="700" y="558" text-anchor="middle">(m_vlsit_sfifo_wr)</text>
+<text x="700" y="558" text-anchor="middle">(m_sfifo_wr)</text>
 <rect x="1260" y="510" width="240" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
 <text x="1380" y="536" text-anchor="middle">u_rd</text>
-<text x="1380" y="558" text-anchor="middle">(m_vlsit_sfifo_rd)</text>
+<text x="1380" y="558" text-anchor="middle">(m_sfifo_rd)</text>
 <rect x="920" y="660" width="240" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
 <text x="1040" y="686" text-anchor="middle">u_mem</text>
-<text x="1040" y="708" text-anchor="middle">(m_vlsit_sfifo_mem)</text>
+<text x="1040" y="708" text-anchor="middle">(m_sfifo_mem)</text>
 <text x="410" y="581" text-anchor="middle">CRWR</text>
 <text x="410" y="603" text-anchor="middle">i_clk_wr, i_rst_n_wr</text>
 <text x="700" y="331" text-anchor="middle">SRST</text>
 <text x="700" y="353" text-anchor="middle">i_rst_n_sw, o_sw_rst_busy</text>
 <text x="1518" y="451" text-anchor="end">TOP</text>
-<text x="1518" y="473" text-anchor="end">(m_vlsit_sfifo_top)</text>
+<text x="1518" y="473" text-anchor="end">(m_sfifo_top)</text>
 <text x="845" y="526" text-anchor="middle">PTR</text>
 <text x="745" y="666" text-anchor="middle">MWP</text>
 <text x="1185" y="666" text-anchor="middle">MRP</text>
@@ -39,7 +39,7 @@
 <rect x="2140" y="1130" width="360" height="36" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
 <text x="2144" y="1155" text-anchor="start" font-weight="bold">Interfaces (mnemonics)</text>
 <rect x="100" y="1166" width="330" height="58" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
-<text x="104" y="1202" text-anchor="start">TOP (m_vlsit_sfifo_top) frame</text>
+<text x="104" y="1202" text-anchor="start">TOP (m_sfifo_top) frame</text>
 <rect x="430" y="1166" width="1480" height="58" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
 <text x="434" y="1191" text-anchor="start">Structural top of the FIFO that moves words between two synchronous clocks of different frequency. It joins the write side, the read side and the</text>
 <text x="434" y="1213" text-anchor="start">storage and holds no logic of its own. The two pointers cross between the sides as timed paths with no synchronizer.</text>
@@ -48,7 +48,7 @@
 <rect x="2140" y="1166" width="360" height="58" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
 <text x="2144" y="1202" text-anchor="start">WRI, RDI, SRST, CRWR, CRRD</text>
 <rect x="100" y="1224" width="330" height="80" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
-<text x="104" y="1271" text-anchor="start">u_wr (m_vlsit_sfifo_wr)</text>
+<text x="104" y="1271" text-anchor="start">u_wr (m_sfifo_wr)</text>
 <rect x="430" y="1224" width="1480" height="80" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
 <text x="434" y="1249" text-anchor="start">Write side in the write clock domain. It owns the write pointer, accepts a write when the FIFO is not full and no software reset blocks it, and</text>
 <text x="434" y="1271" text-anchor="start">keeps the full and full-threshold flags exact by computing them from the next pointers. It raises a one-cycle overflow pulse for a rejected write,</text>
@@ -58,7 +58,7 @@
 <rect x="2140" y="1224" width="360" height="80" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
 <text x="2144" y="1271" text-anchor="start">PTR, MWP, WRI, SRST, CRWR</text>
 <rect x="100" y="1304" width="330" height="102" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
-<text x="104" y="1362" text-anchor="start">u_rd (m_vlsit_sfifo_rd)</text>
+<text x="104" y="1362" text-anchor="start">u_rd (m_sfifo_rd)</text>
 <rect x="430" y="1304" width="1480" height="102" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
 <text x="434" y="1329" text-anchor="start">Read side in the read clock domain. It owns the read pointer, accepts a read when the FIFO is not empty and no software reset blocks it, and keeps</text>
 <text x="434" y="1351" text-anchor="start">the empty and empty-threshold flags exact by computing them from the next pointers. It addresses the storage with the next read pointer so that the</text>
@@ -69,7 +69,7 @@
 <rect x="2140" y="1304" width="360" height="102" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
 <text x="2144" y="1362" text-anchor="start">PTR, MRP, RDI, CRRD</text>
 <rect x="100" y="1406" width="330" height="58" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
-<text x="104" y="1442" text-anchor="start">u_mem (m_vlsit_sfifo_mem)</text>
+<text x="104" y="1442" text-anchor="start">u_mem (m_sfifo_mem)</text>
 <rect x="430" y="1406" width="1480" height="58" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
 <text x="434" y="1420" text-anchor="start">Storage of the FIFO: one write port in the write clock domain and one read port in the read clock domain with a registered output. It is a flop</text>
 <text x="434" y="1442" text-anchor="start">array by default or a library SRAM behind a wrapper. The content is not reset; it is consumed only after the write pointer proved that the entry</text>

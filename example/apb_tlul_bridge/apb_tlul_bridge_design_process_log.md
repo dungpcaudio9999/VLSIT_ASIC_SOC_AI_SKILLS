@@ -1,8 +1,8 @@
 # APB4 ↔ TL-UL bridge: design process log (spec and RTL) / Nhật ký thiết kế cầu APB4 ↔ TL-UL (spec và RTL)
 
-**EN:** This document records, step by step, the work with two skills, `vlsit-asic-ip-microspec` (specification) and `vlsit-rtl-generator` (RTL), together with the important discussions and decisions. Skill updates are left out. All dates are 2026-10-18.
+**EN:** This document records, step by step, the work with two skills, `asic-ip-microspec` (specification) and `asic-rtl-generator` (RTL), together with the important discussions and decisions. Skill updates are left out. All dates are 2026-10-18.
 
-**VI:** Tài liệu này ghi lại từng bước làm việc với hai skill `vlsit-asic-ip-microspec` (viết spec) và `vlsit-rtl-generator` (sinh RTL), cùng các thảo luận và quyết định quan trọng. Các phần cập nhật skill không được ghi ở đây. Mọi mốc ngày là 2026-10-18.
+**VI:** Tài liệu này ghi lại từng bước làm việc với hai skill `asic-ip-microspec` (viết spec) và `asic-rtl-generator` (sinh RTL), cùng các thảo luận và quyết định quan trọng. Các phần cập nhật skill không được ghi ở đây. Mọi mốc ngày là 2026-10-18.
 
 Final deliverables are in `Output\apb_tlul_bridge\` / Sản phẩm cuối nằm trong `Output\apb_tlul_bridge\`:
 
@@ -16,7 +16,7 @@ Final deliverables are in `Output\apb_tlul_bridge\` / Sản phẩm cuối nằm 
 
 ---
 
-## Part A. Writing the spec with `vlsit-asic-ip-microspec` / Phần A. Viết spec với `vlsit-asic-ip-microspec`
+## Part A. Writing the spec with `asic-ip-microspec` / Phần A. Viết spec với `asic-ip-microspec`
 
 ### A1. Initial request / Yêu cầu ban đầu
 
@@ -72,13 +72,13 @@ Final deliverables are in `Output\apb_tlul_bridge\` / Sản phẩm cuối nằm 
 ### A4. Getting the APB document (step 4) / Lấy tài liệu APB (bước 4)
 
 **EN:**
-- Through the Arm page, the static link of **IHI 0024 Issue D** was found (Issue E is newer). Issue D was chosen because the VLSIT RTL rule document cites exactly this issue.
+- Through the Arm page, the static link of **IHI 0024 Issue D** was found (Issue E is newer). Issue D was chosen because the RTL rule document cites exactly this issue.
 - Under R-009 the skill stated the file name, source, size (416,189 bytes) and licence before downloading. You agreed and the file was downloaded with curl.
 - It was converted to Markdown and verified page by page (`verify`), the header records `redistribution: forbidden`, and the file is listed in `.gitignore` (R-007, R-008). Only the Markdown is kept in the repository, not the PDF.
 - APB clauses used as design basis: Appendix A (signals valid from SETUP), 3.1 (signals stable until completion), 3.2 (`PSTRB` low on reads), 3.4 (`PSLVERR` valid only in the last cycle), Figure 4-1 (ACCESS goes directly to SETUP when another transfer follows).
 
 **VI:**
-- Qua trang Arm tìm được static link của **IHI 0024 Issue D** (Issue E mới hơn). Chọn Issue D vì tài liệu quy tắc RTL của VLSIT trích đúng issue này.
+- Qua trang Arm tìm được static link của **IHI 0024 Issue D** (Issue E mới hơn). Chọn Issue D vì tài liệu quy tắc RTL trích đúng issue này.
 - Theo R-009, skill báo tên file, nguồn, kích thước (416.189 byte) và giấy phép trước khi tải. Bạn đồng ý và file được tải bằng curl.
 - Chuyển sang Markdown, kiểm tra từng trang (`verify`), header ghi `redistribution: forbidden` và file nằm trong `.gitignore` (R-007, R-008). Repo chỉ giữ bản Markdown, không giữ PDF.
 - Các điều khoản APB làm căn cứ thiết kế: Phụ lục A (tín hiệu hợp lệ từ SETUP), 3.1 (tín hiệu ổn định đến khi xong), 3.2 (`PSTRB` thấp khi đọc), 3.4 (`PSLVERR` chỉ hợp lệ ở chu kỳ cuối), Hình 4-1 (ACCESS chuyển thẳng sang SETUP khi còn transfer kế).
@@ -136,12 +136,12 @@ Final deliverables are in `Output\apb_tlul_bridge\` / Sản phẩm cuối nằm 
 ### A9. Writing the spec (steps 7 to 10) / Viết spec (bước 7 đến 10)
 
 **EN:**
-- Initialized with `spec_tool.py init` (22 sections) and filled in the VLSIT template: requirements with `REQ-<AREA>-<NNN>` IDs, verification method, traceability table, decisions `DEC-xxx` and assumptions `ASM-xxx` in section 20. Protocol statements cite the documents in `md_doc`.
+- Initialized with `spec_tool.py init` (22 sections) and filled in the template: requirements with `REQ-<AREA>-<NNN>` IDs, verification method, traceability table, decisions `DEC-xxx` and assumptions `ASM-xxx` in section 20. Protocol statements cite the documents in `md_doc`.
 - Figures: block diagram (JSON → LaTeX/TikZ with `block_diagram.py`, built with tectonic) and waveforms (WaveJSON → SVG): successful write, successful read, error from the response, local error, channel A back pressure. The figures were reviewed on rendered images and fixed in a few places (label spacing, footer length).
 - `spec_tool.py check` reports PASS (0 errors). An extra script cross-checked that every referenced `REQ`, `TEST`, `SVA`, `COV` and `DEC` is defined and that the traceability table matches the requirement table.
 
 **VI:**
-- Khởi tạo bằng `spec_tool.py init` (22 mục) và điền theo mẫu VLSIT: yêu cầu có ID `REQ-<AREA>-<NNN>`, phương pháp kiểm chứng, bảng truy vết, quyết định `DEC-xxx` và giả định `ASM-xxx` ở mục 20. Các điểm giao thức trích tài liệu trong `md_doc`.
+- Khởi tạo bằng `spec_tool.py init` (22 mục) và điền theo mẫu: yêu cầu có ID `REQ-<AREA>-<NNN>`, phương pháp kiểm chứng, bảng truy vết, quyết định `DEC-xxx` và giả định `ASM-xxx` ở mục 20. Các điểm giao thức trích tài liệu trong `md_doc`.
 - Hình: sơ đồ khối (JSON → LaTeX/TikZ bằng `block_diagram.py`, dựng bằng tectonic) và waveform (WaveJSON → SVG): ghi thành công, đọc thành công, lỗi từ response, lỗi cục bộ, back pressure kênh A. Các hình được xem lại trên ảnh render và sửa vài chỗ (khoảng cách nhãn, độ dài chú thích).
 - `spec_tool.py check` báo PASS (0 lỗi). Một script phụ kiểm tra chéo: mọi `REQ`, `TEST`, `SVA`, `COV`, `DEC` được tham chiếu đều có định nghĩa và bảng truy vết khớp bảng yêu cầu.
 
@@ -187,20 +187,20 @@ Final deliverables are in `Output\apb_tlul_bridge\` / Sản phẩm cuối nằm 
 
 ---
 
-## Part B. Generating the RTL with `vlsit-rtl-generator` / Phần B. Sinh RTL với `vlsit-rtl-generator`
+## Part B. Generating the RTL with `asic-rtl-generator` / Phần B. Sinh RTL với `asic-rtl-generator`
 
 ### B1. Reading the rules and scanning the spec / Đọc rule và quét spec
 
 **EN:**
-- Read the full `VLSIT_RTL_Design_Rule.md` v2 (from `VLSIT_RTL_Generator_AI_Model\spec_template`, identical to the copy in the skill).
-- `vlsit_spec_gaps.py gaps` reported 2 BLOCK gaps and 5 INFO. Neither BLOCK gap changes behavior:
+- Read the full `RTL_Design_Rule.md` v2 (from `RTL_Generator_AI_Model\spec_template`, identical to the copy in the skill).
+- `spec_gaps.py gaps` reported 2 BLOCK gaps and 5 INFO. Neither BLOCK gap changes behavior:
   - G-001: section 8 still contains the word "TBD" (reference to TBD-001, the unknown `a_user` layout).
   - G-005: synthesis libraries and corners are chosen by the integrator.
 - Tool check: Verilator and slang are available in the OSS CAD Suite.
 
 **VI:**
-- Đọc đầy đủ `VLSIT_RTL_Design_Rule.md` v2 (từ `VLSIT_RTL_Generator_AI_Model\spec_template`, trùng bản trong skill).
-- `vlsit_spec_gaps.py gaps` báo 2 gap BLOCK và 5 INFO. Cả hai BLOCK đều không đổi hành vi:
+- Đọc đầy đủ `RTL_Design_Rule.md` v2 (từ `RTL_Generator_AI_Model\spec_template`, trùng bản trong skill).
+- `spec_gaps.py gaps` báo 2 gap BLOCK và 5 INFO. Cả hai BLOCK đều không đổi hành vi:
   - G-001: mục 8 còn chữ "TBD" (tham chiếu TBD-001, layout `a_user` chưa biết).
   - G-005: thư viện và corner synthesis do integrator chọn.
 - Kiểm tra công cụ: có Verilator và slang trong OSS CAD Suite.
@@ -223,13 +223,13 @@ Final deliverables are in `Output\apb_tlul_bridge\` / Sản phẩm cuối nằm 
 
 ### B3. Writing the RTL and checking in a loop / Viết RTL và kiểm tra theo vòng lặp
 
-**EN:** Leaf modules first, top last. After every write, `vlsit_rtl_check.py` was run and the findings fixed:
+**EN:** Leaf modules first, top last. After every write, `rtl_check.py` was run and the findings fixed:
 - **First run:** 3 CMT-05 errors (comment lines over 100 characters) and 10 NAM-08 warnings. After a few rounds of shortening comments, no errors were left.
 - **NAM-08:** internal signals were renamed from `address` to `addr` (for example `reg_a_addr`). 8 NAM-08 warnings remain on TL-UL ports (`source`, `address`, `error`). They are **kept**, because the names are fixed by the protocol mnemonics (NAM-02 and PRT-01).
 - **Named constants:** constants such as `a_size = 2`, `a_mask = 4'b1111` and the `d_opcode` of AccessAckData are declared as `localparam`, to avoid P10 (magic numbers).
 - **`o_tlul_a_user`:** first written as `PARA_A_USER[PARA_A_USER_W-1:0]` with `PARA_A_USER = '0` by default; then (at your request) the parameter **`PARA_A_USER` was removed completely** and the output is `'0`. The spec was updated to match (section 8, 6.2, REQ-IF-005, DEC-004, DEC-007, ASM-005, TBD-001).
 
-**VI:** Viết leaf trước, top sau. Sau mỗi lần viết chạy `vlsit_rtl_check.py` và sửa:
+**VI:** Viết leaf trước, top sau. Sau mỗi lần viết chạy `rtl_check.py` và sửa:
 - **Lần đầu:** 3 lỗi CMT-05 (comment dài hơn 100 ký tự) và 10 cảnh báo NAM-08. Sau vài vòng rút gọn comment, hết lỗi.
 - **NAM-08:** signal nội bộ đổi `address` thành `addr` (ví dụ `reg_a_addr`). Còn 8 cảnh báo NAM-08 trên port TL-UL (`source`, `address`, `error`). **Giữ nguyên**, vì tên do mnemonic giao thức quy định (NAM-02 và PRT-01).
 - **Hằng số có tên:** `a_size = 2`, `a_mask = 4'b1111`, `d_opcode` của AccessAckData khai báo bằng `localparam` để không vướng P10 (magic number).
@@ -239,7 +239,7 @@ Final deliverables are in `Output\apb_tlul_bridge\` / Sản phẩm cuối nằm 
 
 | Item / Hạng mục | Result / Kết quả |
 |---|---|
-| `vlsit_rtl_check.py check` | PASS, 0 errors, 8 NAM-08 warnings (justified above) / PASS, 0 lỗi, 8 cảnh báo NAM-08 (có lý do) |
+| `rtl_check.py check` | PASS, 0 errors, 8 NAM-08 warnings (justified above) / PASS, 0 lỗi, 8 cảnh báo NAM-08 (có lý do) |
 | Verilator (lint) | 0 errors, 5 `UNUSEDSIGNAL` warnings: the 5 intentionally unused inputs `i_apb_pprot`, `i_tlul_d_param`, `i_tlul_d_size`, `i_tlul_d_sink`, `i_tlul_d_user` (a waiver is noted in spec section 14.3) / 0 lỗi, 5 cảnh báo cho 5 input cố ý không dùng (waiver ghi ở mục 14.3 của spec) |
 | slang (lint) | 0 errors, 0 warnings / 0 lỗi, 0 cảnh báo |
 | Two narrow configurations (verilator: `PARA_ADDR_W` 16 and 24, `PARA_SRC_W` 1 and 5, `PARA_A_USER_W` 32 and 7) / Hai cấu hình hẹp | Lint clean / Lint sạch |
@@ -296,10 +296,10 @@ Final deliverables are in `Output\apb_tlul_bridge\` / Sản phẩm cuối nằm 
 
 ## Part D. Update for the new skill rules (2026-10-21) / Phần D. Cập nhật theo rule mới của skill (2026-10-21)
 
-**EN:** The skill `vlsit-asic-ip-microspec` gained two rules, so the spec was updated and re-checked with `vlsit_spec_tool.py check` (PASS).
+**EN:** The skill `asic-ip-microspec` gained two rules, so the spec was updated and re-checked with `spec_tool.py check` (PASS).
 - **Signal description table (R-025).** The port table of section 6.2 now has a "Meaning (function)" column, the clock domain, and a new **Signal type** column for all 32 ports. Only `o_apb_pready` is a pulse (1 cycle per transfer); the other control signals are levels; data signals name the qualifier that makes them valid; the constants are static; the five unused inputs are marked "ignored".
 - **Waveform plan (R-024).** Nine waveforms were proposed from sections 6.3 and 10.2 and **confirmed by you on 2026-10-21 ("proposed list")**: the six existing ones (write, read, local error, TL-UL error response, channel A back pressure, back-to-back with `PSEL` held) plus three new ones: response in the acceptance cycle (2 Access cycles), reset and the first cycles after release (`d_ready` 0 then 1), and an orphan response discarded. The plan table is at the start of section 10.3 (WF-001 to WF-009) and the three new images are Figure 10-1 to 10-3 (`figures\apb_write_same_cycle`, `reset_sequence`, `tlul_orphan_response`).
 
-**VI:** Skill `vlsit-asic-ip-microspec` có thêm hai rule, nên spec được cập nhật và kiểm lại bằng `vlsit_spec_tool.py check` (PASS).
+**VI:** Skill `asic-ip-microspec` có thêm hai rule, nên spec được cập nhật và kiểm lại bằng `spec_tool.py check` (PASS).
 - **Bảng mô tả tín hiệu (R-025).** Bảng port ở mục 6.2 giờ có cột "Meaning (function)", clock domain, và cột mới **Signal type** cho cả 32 port. Chỉ `o_apb_pready` là pulse (1 chu kỳ mỗi transfer); các tín hiệu điều khiển khác là level; tín hiệu data ghi rõ điều kiện hợp lệ; các hằng là static; năm input không dùng ghi "ignored".
 - **Kế hoạch waveform (R-024).** Chín waveform được đề xuất từ mục 6.3 và 10.2 và **bạn đã xác nhận ngày 2026-10-21 ("danh sách đề xuất")**: sáu waveform sẵn có (ghi, đọc, lỗi cục bộ, response lỗi TL-UL, back pressure kênh A, back-to-back với `PSEL` giữ cao) cộng ba waveform mới: response cùng chu kỳ nhận (2 chu kỳ Access), reset và các chu kỳ đầu sau khi nhả (`d_ready` 0 rồi 1), và orphan response bị bỏ qua. Bảng kế hoạch nằm đầu mục 10.3 (WF-001 đến WF-009), ba hình mới là Figure 10-1 đến 10-3 (`figures\apb_write_same_cycle`, `reset_sequence`, `tlul_orphan_response`).

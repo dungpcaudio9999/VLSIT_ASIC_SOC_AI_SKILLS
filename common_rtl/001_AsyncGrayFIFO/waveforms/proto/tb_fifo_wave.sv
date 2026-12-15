@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 //------------------------------------------------------------------------------
-// Waveform testbench of the Async Gray FIFO: it drives the real RTL (m_vlsit_afifo_top) and is only
+// Waveform testbench of the Async Gray FIFO: it drives the real RTL (m_afifo_top) and is only
 // used to draw the figures of Section 10.6 of the specification (not a verification testbench).
 // Every input of the write interface changes at a rising edge of i_clk_wr and every input of the
 // read interface at a rising edge of i_clk_rd (non-blocking assignment at the edge), so that the
@@ -8,7 +8,7 @@
 //   SCEN = 1 : write 4 words, overflow, read, underflow, write to an empty FIFO that is read every cycle
 //   SCEN = 2 : back-to-back write and read, one word per clock cycle with no gap
 //   USE_MACRO = 0 : RTL array, 1 : SRAM macro model
-// Simulate with +define+VLSIT_SYNTHESIS (plain synchronizer cells, nominal latency S).
+// Simulate with +define+SYNTHESIS (plain synchronizer cells, nominal latency S).
 //------------------------------------------------------------------------------
 module tb_fifo_wave;
   parameter SCEN = 1, USE_MACRO = 0, DEPTH = 4, FULL_THR = 3, EMPTY_THR = 1;
@@ -27,7 +27,7 @@ module tb_fifo_wave;
   wire o_full, o_full_thr, o_overflow, o_sw_rst_busy, o_empty, o_empty_thr, o_underflow;
   wire [DW-1:0] o_rd_data;
 
-  m_vlsit_afifo_top #(
+  m_afifo_top #(
     .PARA_AFIFO_DEPTH         (DEPTH),
     .PARA_AFIFO_DATA_W        (DW),
     .PARA_AFIFO_MEM_USE_MACRO (USE_MACRO),
@@ -54,14 +54,14 @@ module tb_fifo_wave;
   );
 
   // internal signals shown in the figures (hierarchical references, simulation only)
-  wire [PW-1:0] wbin   = dut.u_vlsit_afifo_wr.reg_wbin;
-  wire [PW-1:0] wgray  = dut.u_vlsit_afifo_wr.reg_wgray;
-  wire [PW-1:0] rg_s   = dut.u_vlsit_afifo_wr.w_rgray_s;
-  wire [PW-1:0] rbin   = dut.u_vlsit_afifo_rd.reg_rbin;
-  wire [PW-1:0] rgray  = dut.u_vlsit_afifo_rd.reg_rgray;
-  wire [PW-1:0] wg_s   = dut.u_vlsit_afifo_rd.w_wgray_s;
-  wire wr_accept       = dut.u_vlsit_afifo_wr.w_wr_acc;
-  wire rd_accept       = dut.u_vlsit_afifo_rd.w_rd_acc;
+  wire [PW-1:0] wbin   = dut.u_afifo_wr.reg_wbin;
+  wire [PW-1:0] wgray  = dut.u_afifo_wr.reg_wgray;
+  wire [PW-1:0] rg_s   = dut.u_afifo_wr.w_rgray_s;
+  wire [PW-1:0] rbin   = dut.u_afifo_rd.reg_rbin;
+  wire [PW-1:0] rgray  = dut.u_afifo_rd.reg_rgray;
+  wire [PW-1:0] wg_s   = dut.u_afifo_rd.w_wgray_s;
+  wire wr_accept       = dut.u_afifo_wr.w_wr_acc;
+  wire rd_accept       = dut.u_afifo_rd.w_rd_acc;
   wire mem_wr_en       = dut.w_mem_wr_en;
   wire [AWD-1:0] mem_wr_addr = dut.w_mem_wr_addr;
   wire [DW-1:0] mem_wr_data  = dut.w_mem_wr_data;

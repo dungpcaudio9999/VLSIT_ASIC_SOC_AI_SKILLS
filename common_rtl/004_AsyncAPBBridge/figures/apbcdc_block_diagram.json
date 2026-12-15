@@ -2,11 +2,11 @@
   "title": "Asynchronous APB bridge block diagram (handshake with bundled data)",
   "blocks": [
     {"id": "io_up", "label": "APB\nrequester", "x": 0.0, "y": 0.0, "kind": "io"},
-    {"id": "mst", "label": "m_vlsit_apbcdc_mst\ncapture, request,\nresponse output", "x": 6.5, "y": 0.0},
-    {"id": "slv", "label": "m_vlsit_apbcdc_slv\nAPB requester FSM,\nresponse capture", "x": 19.0, "y": 0.0},
+    {"id": "mst", "label": "m_apbcdc_mst\ncapture, request,\nresponse output", "x": 6.5, "y": 0.0},
+    {"id": "slv", "label": "m_apbcdc_slv\nAPB requester FSM,\nresponse capture", "x": 19.0, "y": 0.0},
     {"id": "io_dn", "label": "APB\ncompleter", "x": 25.5, "y": 0.0, "kind": "io"},
-    {"id": "sync_a", "label": "m_vlsit_apbcdc_sync\nacknowledge", "x": 6.5, "y": -5.0},
-    {"id": "sync_r", "label": "m_vlsit_apbcdc_sync\nrequest, wakeup", "x": 19.0, "y": -5.0}
+    {"id": "sync_a", "label": "m_apbcdc_sync\nacknowledge", "x": 6.5, "y": -5.0},
+    {"id": "sync_r", "label": "m_apbcdc_sync\nrequest, wakeup", "x": 19.0, "y": -5.0}
   ],
   "groups": [
     {"label": "CLK-MST (i_clk_mst)", "blocks": ["mst", "sync_a"]},

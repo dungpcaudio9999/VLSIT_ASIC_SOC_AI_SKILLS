@@ -11,20 +11,20 @@
  "top": {
   "frame_label": [
    "TOP",
-   "(m_vlsit_afifo_top)"
+   "(m_afifo_top)"
   ],
   "block_label": [
    "TOP",
-   "(m_vlsit_afifo_top)"
+   "(m_afifo_top)"
   ],
   "block_row": [
-   "TOP (m_vlsit_afifo_top)",
+   "TOP (m_afifo_top)",
    "Asynchronous Gray-code FIFO.",
    "Section 14.2"
   ]
  },
  "frame_row": [
-  "TOP (m_vlsit_afifo_top) frame",
+  "TOP (m_afifo_top) frame",
   "Structural top of the asynchronous Gray-code FIFO that moves words between two unrelated clock domains. It joins the write side, the read side and the storage and holds no logic of its own. The two Gray-coded pointers and the software reset request and acknowledge cross between the sides through configurable synchronizers inside the write and read modules.",
   "Section 14.2"
  ],
@@ -40,12 +40,12 @@
    "key": "W",
    "label": [
     "u_wr",
-    "(m_vlsit_afifo_wr)"
+    "(m_afifo_wr)"
    ],
    "width": 240,
    "row": 0,
    "col": 0,
-   "row_name": "u_wr (m_vlsit_afifo_wr)",
+   "row_name": "u_wr (m_afifo_wr)",
    "function": "Write side in the write clock domain. It owns the binary and Gray write pointer, accepts a write when the FIFO is not full and no software reset blocks it, and derives the full and full-threshold flags from the synchronized read pointer, so the flags are pessimistic: they may fall late, never early. It raises a one-cycle overflow pulse for a rejected write, drives the memory write port, and contains the synchronizers of the read pointer and of the reset acknowledge and the write half of the four-phase software reset sequence.",
    "source": "Section 14.2"
   },
@@ -53,12 +53,12 @@
    "key": "R",
    "label": [
     "u_rd",
-    "(m_vlsit_afifo_rd)"
+    "(m_afifo_rd)"
    ],
    "width": 240,
    "row": 0,
    "col": 2,
-   "row_name": "u_rd (m_vlsit_afifo_rd)",
+   "row_name": "u_rd (m_afifo_rd)",
    "function": "Read side in the read clock domain. It owns the binary and Gray read pointer, accepts a read when the FIFO is not empty and no software reset blocks it, and derives the empty and empty-threshold flags from the synchronized write pointer, so the flags are pessimistic. It addresses the storage with the next read pointer so that the output already shows the following word (show-ahead), raises a one-cycle underflow pulse for a rejected read, and contains the synchronizers of the write pointer and of the reset request and the read half of the software reset sequence.",
    "source": "Section 14.2"
   },
@@ -66,12 +66,12 @@
    "key": "M",
    "label": [
     "u_mem",
-    "(m_vlsit_afifo_mem)"
+    "(m_afifo_mem)"
    ],
    "width": 240,
    "row": 1,
    "col": 1,
-   "row_name": "u_mem (m_vlsit_afifo_mem)",
+   "row_name": "u_mem (m_afifo_mem)",
    "function": "Storage of the FIFO: one write port in the write clock domain and one read port in the read clock domain with a registered output. It is a flop array by default or a library SRAM behind a wrapper. The content is not reset. The read data crosses the clock boundary without a synchronizer because an entry is read only after the write pointer proved it was written and is overwritten only after the read pointer passed it.",
    "source": "Section 14.2"
   }

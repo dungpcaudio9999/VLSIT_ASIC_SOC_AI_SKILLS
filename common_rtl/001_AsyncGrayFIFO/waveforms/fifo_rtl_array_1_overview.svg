@@ -91,7 +91,7 @@
 <text x="978.0" y="289" text-anchor="middle" fill="#111">110</text>
 <path d="M1161.0,278 L1222.5,278 L1225.5,285.0 L1222.5,292 L1161.0,292 L1158.0,285.0 Z" fill="#dbe8ff" stroke="#1f5fbf"/>
 <text x="1191.8" y="289" text-anchor="middle" fill="#111">111</text>
-<rect x="0" y="296" width="1245" height="22" fill="#f1f1f1"/><text x="8" y="311" font-weight="bold" fill="#444">RTL ARRAY (m_vlsit_afifo_mem)</text>
+<rect x="0" y="296" width="1245" height="22" fill="#f1f1f1"/><text x="8" y="311" font-weight="bold" fill="#444">RTL ARRAY (m_afifo_mem)</text>
 <text x="8" y="333" fill="#222">i_wr_en (array)</text>
 <path d="M168.0,322 L348.0,322 L348.0,322 L348.0,336 L843.0,336 L843.0,336 L843.0,322 L888.0,322 L888.0,322 L888.0,336 L1225.5,336" fill="none" stroke="#2b8a3e" stroke-width="1.5"/>
 <text x="8" y="355" fill="#222">i_wr_addr</text>

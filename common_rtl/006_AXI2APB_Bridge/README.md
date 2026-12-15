@@ -15,12 +15,12 @@ Thư mục này chứa đặc tả vi kiến trúc và RTL có thể tổng hợ
 ## Files / Tệp
 
 - [Design specification](AXI2APB_Bridge_Design_Specification.md) / Đặc tả thiết kế
-- [RTL hierarchy block diagram (SVG)](figures/vlsit_block_diagram.svg) / Sơ đồ khối hierarchy RTL (SVG)
+- [RTL hierarchy block diagram (SVG)](figures/block_diagram.svg) / Sơ đồ khối hierarchy RTL (SVG)
 - [Waveform index and sources](AXI2APB_Bridge_Design_Specification.md#103-cycle-level-behavior) / Danh sách waveform và file nguồn
 - [RTL source set and filelist](rtl/filelist.f) / Bộ RTL và filelist
-- [Reference IP research](research/vlsit_reference_ip_log.md) / Nghiên cứu IP tham chiếu
-- [Decision and QA log](vlsit_qa_log.md) / Nhật ký quyết định và QA
+- [Reference IP research](research/reference_ip_log.md) / Nghiên cứu IP tham chiếu
+- [Decision and QA log](qa_log.md) / Nhật ký quyết định và QA
 
-Run the VLSIT lint script with `rtl/filelist.f` and top `m_axi2apb_bridge`. / Chạy script lint VLSIT với `rtl/filelist.f` và top `m_axi2apb_bridge`.
+Run the lint script with `rtl/filelist.f` and top `m_axi2apb_bridge`. / Chạy script lint với `rtl/filelist.f` và top `m_axi2apb_bridge`.
 
 The Arm protocol specifications are licensed references kept outside this folder. Do not copy or redistribute them. / Tài liệu giao thức Arm có giấy phép được giữ ngoài thư mục này; không sao chép hoặc phân phối lại.

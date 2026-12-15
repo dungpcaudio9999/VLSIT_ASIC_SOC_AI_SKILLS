@@ -10,11 +10,11 @@
   ctrl/.style={-{Latex[length=2.2mm]},thick,dashed},
   clock/.style={-{Latex[length=2.2mm]},thick,dotted}]
 \node[io] (io_up) at (0.00,0.00) {APB\\ requester};
-\node[blk] (mst) at (6.50,0.00) {m\_vlsit\_apbcdc\_mst\\ capture, request,\\ response output};
-\node[blk] (slv) at (19.00,0.00) {m\_vlsit\_apbcdc\_slv\\ APB requester FSM,\\ response capture};
+\node[blk] (mst) at (6.50,0.00) {m\_apbcdc\_mst\\ capture, request,\\ response output};
+\node[blk] (slv) at (19.00,0.00) {m\_apbcdc\_slv\\ APB requester FSM,\\ response capture};
 \node[io] (io_dn) at (25.50,0.00) {APB\\ completer};
-\node[blk] (sync_a) at (6.50,-5.00) {m\_vlsit\_apbcdc\_sync\\ acknowledge};
-\node[blk] (sync_r) at (19.00,-5.00) {m\_vlsit\_apbcdc\_sync\\ request, wakeup};
+\node[blk] (sync_a) at (6.50,-5.00) {m\_apbcdc\_sync\\ acknowledge};
+\node[blk] (sync_r) at (19.00,-5.00) {m\_apbcdc\_sync\\ request, wakeup};
 \draw[data,<->] (io_up.east) -| ($(io_up.east)!.5!(mst.west)$) |- node[midway,above,font=\scriptsize,align=center]{APB4 / APB5} (mst.west);
 \draw[ctrl,<->] (mst.east) -| ($(mst.east)!.5!(slv.west)$) |- node[midway,above,font=\scriptsize,align=center]{request, bundle, ack, response (timed)} (slv.west);
 \draw[data,<->] (slv.east) -| ($(slv.east)!.5!(io_dn.west)$) |- node[midway,above,font=\scriptsize,align=center]{APB4 / APB5} (io_dn.west);

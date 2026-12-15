@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-// Self-checking testbench of m_vlsit_apbcdc_top (asynchronous APB bridge).
+// Self-checking testbench of m_apbcdc_top (asynchronous APB bridge).
 // Source of every check: AsyncAPBBridge_Design_Specification.md (requirement IDs in the assertion names) and
 // AMBA APB Issue D (IHI 0024D, clause numbers in the names). The RTL was read only for port names, widths and
 // parameters and for the register names that the specification fixes (Section 14.1).
@@ -55,7 +55,7 @@ module tb_apbcdc;
   logic [DW-1:0] s_prdata;
   logic [3:0] s_pruser, s_pbuser;
 
-  m_vlsit_apbcdc_top #(.PARA_APBCDC_ADDR_W(AW), .PARA_APBCDC_DATA_W(DW), .PARA_APBCDC_APB5(APB5),
+  m_apbcdc_top #(.PARA_APBCDC_ADDR_W(AW), .PARA_APBCDC_DATA_W(DW), .PARA_APBCDC_APB5(APB5),
                        .PARA_APBCDC_USER_REQ_W(4), .PARA_APBCDC_USER_DATA_W(4), .PARA_APBCDC_USER_RESP_W(4),
                        .PARA_APBCDC_HS_TYPE(HS), .PARA_APBCDC_CELL_TYPE(CELL)) dut (
     .i_clk_mst(clk_mst), .i_rst_n_mst(rst_n_mst), .i_apb_psel(m_psel), .i_apb_penable(m_penable),
@@ -154,7 +154,7 @@ module tb_apbcdc;
   integer msync_seed;
 
   initial begin
-`ifdef VLSIT_SYNTHESIS
+`ifdef SYNTHESIS
     $display("SIM-BRANCH: synthesis");
 `else
     msync_seed = 1;
@@ -317,8 +317,8 @@ module tb_apbcdc;
   always @(posedge clk_mst) begin
     // reset values while the mst reset is asserted (asynchronous, sampled at the edge, after two clock periods)
     if ($realtime > 3 * (TM + TS))
-      chk(16, !rst_n_mst, m_pready === 1'b0 && m_pslverr === 1'b0 && dut.u_vlsit_apbcdc_mst.reg_req === 1'b0 &&
-                          dut.u_vlsit_apbcdc_mst.reg_fsm_hs_current_state === 2'b00);
+      chk(16, !rst_n_mst, m_pready === 1'b0 && m_pslverr === 1'b0 && dut.u_apbcdc_mst.reg_req === 1'b0 &&
+                          dut.u_apbcdc_mst.reg_fsm_hs_current_state === 2'b00);
     if (started) begin
       if (rst_n_mst) begin
         chk(0, m_pready, m_psel && m_penable);
@@ -332,21 +332,21 @@ module tb_apbcdc;
         chk(21, CORRUPT == 0 && p_psel && m_psel && !p_pready, m_paddr === p_paddr && m_pwrite === p_pwrite && m_pprot === p_pprot &&
                                               m_pstrb === p_pstrb && (!m_pwrite || m_pwdata === p_pwdata));
         // payload hold register stable while the handshake is in flight (REQ-HS-002)
-        w_payload = dut.u_vlsit_apbcdc_mst.reg_req_payload;
-        chk(11, dut.u_vlsit_apbcdc_mst.reg_fsm_hs_current_state !== 2'b00 && p_mst_state !== 2'b00, w_payload === p_payload);
+        w_payload = dut.u_apbcdc_mst.reg_req_payload;
+        chk(11, dut.u_apbcdc_mst.reg_fsm_hs_current_state !== 2'b00 && p_mst_state !== 2'b00, w_payload === p_payload);
         // two-phase: the request bit changes only at the launch edge, once per transfer (REQ-HS-001)
-        chk(12, HS == 0 && p_mst_state !== 2'b00, dut.u_vlsit_apbcdc_mst.reg_req === p_req);
+        chk(12, HS == 0 && p_mst_state !== 2'b00, dut.u_apbcdc_mst.reg_req === p_req);
         // four-phase: when PREADY rises the request and the acknowledge are both 0 (REQ-HS-004)
-        chk(13, HS != 0 && m_pready && !p_pready, dut.u_vlsit_apbcdc_mst.reg_req === 1'b0 && dut.u_vlsit_apbcdc_slv.reg_ack === 1'b0);
+        chk(13, HS != 0 && m_pready && !p_pready, dut.u_apbcdc_mst.reg_req === 1'b0 && dut.u_apbcdc_slv.reg_ack === 1'b0);
         // latency of the transfer (REQ-PERF-001, REQ-PERF-002)
-        if (m_psel && !m_penable && dut.u_vlsit_apbcdc_mst.reg_fsm_hs_current_state === 2'b00 && !in_xfer) begin
+        if (m_psel && !m_penable && dut.u_apbcdc_mst.reg_fsm_hs_current_state === 2'b00 && !in_xfer) begin
           t_setup_end = $realtime; in_xfer = 1;
           cur_wait = (rq_idx < NX) ? c_wait[rq_idx] : 0;
         end
         if (in_xfer && m_pready && m_psel && m_penable && !hw_seen) begin
           if (HS == 0) bound = (NSTAGE + 3) * TM + (NSTAGE + 3 + cur_wait) * TS;
           else bound = (2 * NSTAGE + 4) * TM + (2 * NSTAGE + 4 + cur_wait) * TS;
-`ifndef VLSIT_SYNTHESIS
+`ifndef SYNTHESIS
           // metastability model: up to two extra destination cycles per control-bit change
           extra = (HS == 0) ? (2 * TM + 2 * TS) : (4 * TM + 4 * TS);
           bound = bound + extra;
@@ -358,8 +358,8 @@ module tb_apbcdc;
       end
       p_psel = m_psel; p_penable = m_penable; p_pready = m_pready; p_pslverr = m_pslverr;
       p_paddr = m_paddr; p_pwdata = m_pwdata; p_pstrb = m_pstrb; p_pwrite = m_pwrite; p_pprot = m_pprot;
-      p_mst_state = dut.u_vlsit_apbcdc_mst.reg_fsm_hs_current_state; p_req = dut.u_vlsit_apbcdc_mst.reg_req;
-      p_payload = dut.u_vlsit_apbcdc_mst.reg_req_payload;
+      p_mst_state = dut.u_apbcdc_mst.reg_fsm_hs_current_state; p_req = dut.u_apbcdc_mst.reg_req;
+      p_payload = dut.u_apbcdc_mst.reg_req_payload;
     end
   end
 
@@ -376,7 +376,7 @@ module tb_apbcdc;
   always @(posedge clk_slv) begin
     if ($realtime > 3 * (TM + TS)) begin
       chk(17, !rst_n_slv, s_psel === 1'b0 && s_penable === 1'b0 && s_pwakeup === 1'b0 &&
-                          dut.u_vlsit_apbcdc_slv.reg_ack === 1'b0 && dut.u_vlsit_apbcdc_slv.reg_fsm_hs_current_state === 2'b00);
+                          dut.u_apbcdc_slv.reg_ack === 1'b0 && dut.u_apbcdc_slv.reg_fsm_hs_current_state === 2'b00);
       chk(7, !rst_n_slv, s_psel === 1'b0 && s_penable === 1'b0);
     end
     if (started) begin
@@ -458,8 +458,8 @@ module tb_apbcdc;
                $realtime, clk_mst, clk_slv, rst_n_mst, rst_n_slv,
                m_psel, m_penable, m_pwrite, m_pwakeup, m_paddr, m_pstrb, m_pwdata, m_pready, m_pslverr, m_prdata,
                s_psel, s_penable, s_pwrite, s_pwakeup, s_pready, s_pslverr, s_prdata, 1'b0, s_paddr, s_pwdata,
-               dut.u_vlsit_apbcdc_mst.reg_fsm_hs_current_state, dut.u_vlsit_apbcdc_slv.reg_fsm_hs_current_state,
-               dut.u_vlsit_apbcdc_mst.reg_req, dut.u_vlsit_apbcdc_slv.reg_ack, dut.u_vlsit_apbcdc_mst.w_ack_s,
+               dut.u_apbcdc_mst.reg_fsm_hs_current_state, dut.u_apbcdc_slv.reg_fsm_hs_current_state,
+               dut.u_apbcdc_mst.reg_req, dut.u_apbcdc_slv.reg_ack, dut.u_apbcdc_mst.w_ack_s,
                m_pruser, m_pbuser, m_pauser, m_pwuser, s_pauser, s_pwuser, s_pruser, s_pbuser);
       k = k + 1;
       if (k >= NSLOT + 40) report_and_finish;

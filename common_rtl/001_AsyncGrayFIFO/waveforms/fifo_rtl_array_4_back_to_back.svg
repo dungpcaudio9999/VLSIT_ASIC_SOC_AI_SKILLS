@@ -232,7 +232,7 @@
 <path d="M1302.0,278 L1335.0,278 L1338.0,285.0 L1335.0,292 L1302.0,292 L1299.0,285.0 Z" fill="#dbe8ff" stroke="#1f5fbf"/>
 <text x="1318.5" y="289" text-anchor="middle" fill="#111">0100</text>
 <path d="M1341.0,278 L1346.7,278 L1349.7,285.0 L1346.7,292 L1341.0,292 L1338.0,285.0 Z" fill="#dbe8ff" stroke="#1f5fbf"/>
-<rect x="0" y="296" width="1369" height="22" fill="#f1f1f1"/><text x="8" y="311" font-weight="bold" fill="#444">RTL ARRAY (m_vlsit_afifo_mem)</text>
+<rect x="0" y="296" width="1369" height="22" fill="#f1f1f1"/><text x="8" y="311" font-weight="bold" fill="#444">RTL ARRAY (m_afifo_mem)</text>
 <text x="8" y="333" fill="#222">i_wr_en (array)</text>
 <path d="M168.0,336 L207.0,336 L207.0,336 L207.0,322 L1143.0,322 L1143.0,322 L1143.0,336 L1349.7,336" fill="none" stroke="#2b8a3e" stroke-width="1.5"/>
 <text x="8" y="355" fill="#222">i_wr_addr</text>

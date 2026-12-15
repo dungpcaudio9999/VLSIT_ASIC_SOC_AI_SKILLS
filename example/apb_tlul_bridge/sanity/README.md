@@ -6,7 +6,7 @@
 
 | File | Made by / Sinh bởi | Content / Nội dung |
 |---|---|---|
-| `rtl_check_report.md` | `make check` | VLSIT RTL rule check (rule file v2, skill `vlsit-rtl-generator`) / kiểm rule RTL VLSIT |
+| `rtl_check_report.md` | `make check` | RTL rule check (rule file v2, skill `asic-rtl-generator`) / kiểm rule RTL |
 | `lint_verilator.log` | `make lint` | Verilator lint (5 warnings: the 5 inputs that are unused by design) / lint Verilator (5 cảnh báo: 5 input cố ý không dùng) |
 | `lint_slang.log` | `make lint` | slang lint (0 errors, 0 warnings) / lint slang |
 | `sim_default.log` | `make sim` | Testbench and the table of the 36 protocol assertions with their hit counts, default parameters (ADDR_W=32, SRC_W=8, SRC_ID=0) / testbench và bảng 36 assertion giao thức cùng số lần kích hoạt, tham số mặc định |

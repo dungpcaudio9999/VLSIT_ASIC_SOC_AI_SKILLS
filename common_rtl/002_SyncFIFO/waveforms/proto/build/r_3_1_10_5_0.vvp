@@ -53,7 +53,7 @@ v00000296d3626a10_0 .var/i "wstall", 31 0;
 S_00000296d356bf80 .scope begin, "$unm_blk_20" "$unm_blk_20" 3 76, 3 76 0, S_00000296d35c0620;
  .timescale -9 -12;
 v00000296d35b0a40_0 .var "exp", 15 0;
-S_00000296d3544340 .scope module, "dut" "m_vlsit_sfifo_top" 3 29, 4 234 0, S_00000296d35c0620;
+S_00000296d3544340 .scope module, "dut" "m_sfifo_top" 3 29, 4 234 0, S_00000296d35c0620;
  .timescale -9 -12;
     .port_info 0 /INPUT 1 "i_clk_wr";
     .port_info 1 /INPUT 1 "i_rst_n_wr";
@@ -106,7 +106,7 @@ v00000296d3624b40_0 .net "w_mem_wr_en", 0 0, L_00000296d35ac280;  1 drivers
 v00000296d3624be0_0 .net "w_rd_ptr", 2 0, L_00000296d3670b80;  1 drivers
 v00000296d3625360_0 .net "w_req_wr", 0 0, L_00000296d35ac910;  1 drivers
 v00000296d3625400_0 .net "w_wr_ptr", 2 0, L_00000296d35ac210;  1 drivers
-S_00000296d355b4f0 .scope module, "u_mem" "m_vlsit_sfifo_mem" 4 281, 4 210 0, S_00000296d3544340;
+S_00000296d355b4f0 .scope module, "u_mem" "m_sfifo_mem" 4 281, 4 210 0, S_00000296d3544340;
  .timescale -9 -12;
     .port_info 0 /INPUT 1 "i_clk_wr";
     .port_info 1 /INPUT 1 "i_wr_en";
@@ -133,7 +133,7 @@ S_00000296d355b680 .scope begin, "p_ff_rd_port" "p_ff_rd_port" 4 228, 4 228 0, S
  .timescale -9 -12;
 S_00000296d355b810 .scope begin, "p_ff_wr_port" "p_ff_wr_port" 4 225, 4 225 0, S_00000296d355b4f0;
  .timescale -9 -12;
-S_00000296d34f6090 .scope module, "u_rd" "m_vlsit_sfifo_rd" 4 275, 4 115 0, S_00000296d3544340;
+S_00000296d34f6090 .scope module, "u_rd" "m_sfifo_rd" 4 275, 4 115 0, S_00000296d3544340;
  .timescale -9 -12;
     .port_info 0 /INPUT 1 "i_clk_rd";
     .port_info 1 /INPUT 1 "i_rst_n_rd";
@@ -312,7 +312,7 @@ S_00000296d35c3a60 .scope begin, "p_com_rptr_nxt" "p_com_rptr_nxt" 4 167, 4 167 
  .timescale -9 -12;
 S_00000296d35c3bf0 .scope begin, "p_ff_rd" "p_ff_rd" 4 192, 4 192 0, S_00000296d34f6090;
  .timescale -9 -12;
-S_00000296d35dd910 .scope module, "u_wr" "m_vlsit_sfifo_wr" 4 267, 4 7 0, S_00000296d3544340;
+S_00000296d35dd910 .scope module, "u_wr" "m_sfifo_wr" 4 267, 4 7 0, S_00000296d3544340;
  .timescale -9 -12;
     .port_info 0 /INPUT 1 "i_clk_wr";
     .port_info 1 /INPUT 1 "i_rst_n_wr";
@@ -1195,5 +1195,5 @@ T_22 ;
     "N/A";
     "<interactive>";
     "-";
-    "<VLSIT_RTL_GENERATOR_REPO>\common_rtl\002_SyncFIFO\waveforms\proto\tb_regress.sv";
-    "<VLSIT_RTL_GENERATOR_REPO>\common_rtl\002_SyncFIFO\waveforms\proto\sfifo_proto.sv";
+    "<RTL_GENERATOR_REPO>\common_rtl\002_SyncFIFO\waveforms\proto\tb_regress.sv";
+    "<RTL_GENERATOR_REPO>\common_rtl\002_SyncFIFO\waveforms\proto\sfifo_proto.sv";

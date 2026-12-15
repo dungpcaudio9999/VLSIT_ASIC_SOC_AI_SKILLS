@@ -23,11 +23,11 @@ def fifo_rows(macro, rdper=14):
         ('rd gray, synchronized', 'rg_s', 'bin', 'w'),
     ]
     if macro:
-        rows += [('SRAM MACRO (VLSIT_CELL_SRAM_1W1R)', None, None, None),
+        rows += [('SRAM MACRO (CELL_SRAM_1W1R)', None, None, None),
                  ('WEB (active low)', 'WEB', 'bit', 'm'), ('AW', 'AW', 'dec', 'm'), ('DW', 'DWb', 'hex', 'm'),
                  ('REB (tied low)', 'REB', 'bit', 'm'), ('AR (next rd pointer)', 'AR', 'dec', 'm'), ('QR', 'QR', 'hex', 'm')]
     else:
-        rows += [('RTL ARRAY (m_vlsit_afifo_mem)', None, None, None),
+        rows += [('RTL ARRAY (m_afifo_mem)', None, None, None),
                  ('i_wr_en (array)', 'mem_wr_en', 'bit', 'm'), ('i_wr_addr', 'mem_wr_addr', 'dec', 'm'), ('i_wr_data (array)', 'mem_wr_data', 'hex', 'm'),
                  ('i_rd_addr (next rd pointer)', 'mem_rd_addr', 'dec', 'm'), ('o_rd_data (read register)', 'rtl_q', 'hex', 'm')]
     rows += [

@@ -58,7 +58,7 @@ module tb_axi_wave;
   logic m_rvalid = 0; wire m_rready; logic [IW_-1:0] m_rid = 0; logic [DW_-1:0] m_rdata = 0; logic [1:0] m_rresp = 0;
   logic m_rlast = 0; logic [3:0] m_ruser = 0;
 
-  m_vlsit_axi_cdc_top #(.PARA_AXI_ADDR_W(AW_), .PARA_AXI_DATA_W(DW_), .PARA_AXI_ID_W(IW_), .PARA_AXI_AXI3_EN(AXI3),
+  m_axi_cdc_top #(.PARA_AXI_ADDR_W(AW_), .PARA_AXI_DATA_W(DW_), .PARA_AXI_ID_W(IW_), .PARA_AXI_AXI3_EN(AXI3),
     .PARA_AXI_QOS_EN(1), .PARA_AXI_REGION_EN(1), .PARA_AXI_AWUSER_W(UW), .PARA_AXI_WUSER_W(UW), .PARA_AXI_BUSER_W(UW),
     .PARA_AXI_ARUSER_W(UW), .PARA_AXI_RUSER_W(UW), .PARA_AXI_AW_DEPTH(AW_DEPTH), .PARA_AXI_W_DEPTH(W_DEPTH),
     .PARA_AXI_B_DEPTH(B_DEPTH), .PARA_AXI_AR_DEPTH(AR_DEPTH), .PARA_AXI_R_DEPTH(R_DEPTH), .PARA_AXI_CELL_TYPE(2)) dut (

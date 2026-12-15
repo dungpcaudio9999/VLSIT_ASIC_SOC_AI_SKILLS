@@ -1,8 +1,8 @@
 /*
- * Project      : VLSIT Common RTL library
+ * Project      : Common RTL library
  * Author       : Nguyen Quan and Claude Sonnet 5.5 (user)
- * AI Flow      : VLSIT RTL Generator AI Automation Flow
- * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
+ * AI Flow      : RTL Generator AI Automation Flow
+ * AI Flow Page : https://github.com/nguyenquanicd/RTL_Generator_AI_Model
  * Date         : 2026-10-25
  * Description  : Parallel CRC with initial/final XOR and configurable input/output reflection.
  */
@@ -37,7 +37,7 @@ module m_crc_parallel_full #(
   output logic                   o_crc_ready
 );
 
-`ifndef VLSIT_SYNTHESIS
+`ifndef SYNTHESIS
   initial begin
     if (PARA_CRC_W < 32'd2)
       $fatal(1, "m_crc_parallel_full: PARA_CRC_W must be at least 2");

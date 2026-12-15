@@ -25,6 +25,6 @@ Rule check RTL đạt với 0 lỗi và 2 cảnh báo tham khảo: controller v�
 - [`AHB2AXI_Bridge_Design_Specification.md`](AHB2AXI_Bridge_Design_Specification.md): complete bilingual specification / đặc tả song ngữ.
 - [`rtl/`](rtl/): generated RTL, filelist, [rule-check report](rtl/rule_check_report.md) and [final Verilator log](rtl/lint_verilator_final.log) / RTL đã sinh, filelist, báo cáo rule-check và log Verilator cuối.
 - [`figures/`](figures/): module diagram and WaveJSON/SVG waveforms / sơ đồ module và waveform WaveJSON/SVG.
-- [`research/vlsit_reference_ip_log.md`](research/vlsit_reference_ip_log.md): reference-IP evaluation / đánh giá IP tham chiếu.
+- [`research/reference_ip_log.md`](research/reference_ip_log.md): reference-IP evaluation / đánh giá IP tham chiếu.
 
 The licensed Arm protocol documents are kept outside this folder. Do not copy or redistribute them. / Tài liệu giao thức Arm có giấy phép được giữ ngoài thư mục này; không sao chép hoặc phân phối lại.

@@ -1,6 +1,6 @@
 # Reference IP research log - Asynchronous APB bridge
 
-Date: 2026-10-25. Tool: `vlsit_ip_search.py search ... --source both` (GitHub and Gitee). Rules: R-010 (evidence filter), R-011 (Chinese-language sources), R-012 (no copy of reference IP).
+Date: 2026-10-25. Tool: `ip_search.py search ... --source both` (GitHub and Gitee). Rules: R-010 (evidence filter), R-011 (Chinese-language sources), R-012 (no copy of reference IP).
 
 ## Queries
 
@@ -37,7 +37,7 @@ None. No candidate is qualified under R-010, so none is used, and nothing was do
 
 ## Findings that shaped the specification
 
-None from public IP. The architecture (toggle or 4-phase handshake with bundled data held stable) follows the sibling IP `001_AsyncGrayFIFO` of this repository for the software-reset handshake and the synchronizer cell selection, and the AMBA APB protocol of `reference/md_doc/vlsit_apb_amba_apb_ihi0024d.md`.
+None from public IP. The architecture (toggle or 4-phase handshake with bundled data held stable) follows the sibling IP `001_AsyncGrayFIFO` of this repository for the software-reset handshake and the synchronizer cell selection, and the AMBA APB protocol of `reference/md_doc/apb_amba_apb_ihi0024d.md`.
 
 ## What was not done
 

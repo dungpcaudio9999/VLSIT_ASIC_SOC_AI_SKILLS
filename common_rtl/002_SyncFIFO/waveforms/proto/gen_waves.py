@@ -1,6 +1,6 @@
 """Generate the waveforms of SyncFIFO_Design_Specification.md section 10.6 from the prototype.
 
-Needs iverilog and vvp in PATH (OSS CAD Suite bin and lib) and the bundled skill script vlsit_waveform_svg.py. Set VLSIT_WAVEFORM_SVG to override its location.
+Needs iverilog and vvp in PATH (OSS CAD Suite bin and lib) and the bundled skill script waveform_svg.py. Set WAVEFORM_SVG to override its location.
 Usage: python gen_waves.py [WF-xxx ...]   (no argument: all). Writes waveforms/<name>.json and <name>.svg and
 waveforms/sfifo_wave_tables.txt (measured latencies quoted by the specification).
 """
@@ -18,18 +18,18 @@ os.makedirs(BUILD, exist_ok=True)
 
 
 def find_waveform_renderer():
-    override = os.environ.get("VLSIT_WAVEFORM_SVG")
+    override = os.environ.get("WAVEFORM_SVG")
     if override:
         if os.path.isfile(override):
             return os.path.abspath(override)
-        raise FileNotFoundError("VLSIT_WAVEFORM_SVG does not name an existing file")
+        raise FileNotFoundError("WAVEFORM_SVG does not name an existing file")
     repo_root = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
     for platform in (".agents", ".claude"):
-        candidate = os.path.join(repo_root, platform, "skills", "vlsit-asic-ip-microspec",
-                                 "scripts", "vlsit_waveform_svg.py")
+        candidate = os.path.join(repo_root, platform, "skills", "asic-ip-microspec",
+                                 "scripts", "waveform_svg.py")
         if os.path.isfile(candidate):
             return candidate
-    raise FileNotFoundError("Cannot find vlsit_waveform_svg.py; set VLSIT_WAVEFORM_SVG to its path")
+    raise FileNotFoundError("Cannot find waveform_svg.py; set WAVEFORM_SVG to its path")
 
 
 SVG = find_waveform_renderer()

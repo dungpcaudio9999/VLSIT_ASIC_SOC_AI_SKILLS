@@ -425,7 +425,7 @@ T_2.38 ;
 T_2.36 ;
 T_2.34 ;
     %end;
-S_0000015bedf94150 .scope module, "dut" "m_vlsit_sfifo_top" 3 43, 4 18 0, S_0000015bee04af10;
+S_0000015bedf94150 .scope module, "dut" "m_sfifo_top" 3 43, 4 18 0, S_0000015bee04af10;
  .timescale -9 -12;
     .port_info 0 /INPUT 1 "i_clk_wr";
     .port_info 1 /INPUT 1 "i_rst_n_wr";
@@ -479,7 +479,7 @@ v0000015bee10c4b0_0 .net "w_mem_wr_en", 0 0, L_0000015bedfec500;  1 drivers
 v0000015bee10cc30_0 .net "w_rd_ptr", 3 0, L_0000015bee16d500;  1 drivers
 v0000015bee10bab0_0 .net "w_req_wr", 0 0, L_0000015bedfed990;  1 drivers
 v0000015bee10cd70_0 .net "w_wr_ptr", 3 0, L_0000015bedfecb90;  1 drivers
-S_0000015bedf7b980 .scope module, "u_vlsit_sfifo_mem" "m_vlsit_sfifo_mem" 4 132, 5 17 0, S_0000015bedf94150;
+S_0000015bedf7b980 .scope module, "u_sfifo_mem" "m_sfifo_mem" 4 132, 5 17 0, S_0000015bedf94150;
  .timescale -9 -12;
     .port_info 0 /INPUT 1 "i_clk_wr";
     .port_info 1 /INPUT 1 "i_wr_en";
@@ -505,7 +505,7 @@ L_0000015bee16c1c0 .functor NOT 1, L_0000015bedfec500, C4<0>, C4<0>, C4<0>;
 L_0000015bee10fd08 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
 v0000015bee072840_0 .net "w_rd_en_n", 0 0, L_0000015bee10fd08;  1 drivers
 v0000015bee071b20_0 .net "w_wr_en_n", 0 0, L_0000015bee16c1c0;  1 drivers
-S_0000015bedf7bca0 .scope module, "u_vlsit_sfifo_ram_macro" "m_vlsit_sfifo_ram_macro" 5 78, 6 18 0, S_0000015bedf7bb10;
+S_0000015bedf7bca0 .scope module, "u_sfifo_ram_macro" "m_sfifo_ram_macro" 5 78, 6 18 0, S_0000015bedf7bb10;
  .timescale -9 -12;
     .port_info 0 /INPUT 1 "i_clk_wr";
     .port_info 1 /INPUT 1 "i_wr_en_n";
@@ -526,7 +526,7 @@ v0000015bee071580_0 .net "i_wr_addr", 2 0, L_0000015bee16a0d0;  alias, 1 drivers
 v0000015bee071940_0 .net "i_wr_data", 15 0, L_0000015bedfeda70;  alias, 1 drivers
 v0000015bee072660_0 .net "i_wr_en_n", 0 0, L_0000015bee16c1c0;  alias, 1 drivers
 v0000015bee071a80_0 .net "o_rd_data", 15 0, v0000015bee0723e0_0;  alias, 1 drivers
-S_0000015bedf3dbd0 .scope module, "u_dont_touch_sram" "VLSIT_CELL_SRAM_1W1R" 6 46, 7 24 0, S_0000015bedf7bca0;
+S_0000015bedf3dbd0 .scope module, "u_dont_touch_sram" "CELL_SRAM_1W1R" 6 46, 7 24 0, S_0000015bedf7bca0;
  .timescale -9 -12;
     .port_info 0 /INPUT 1 "CLKW";
     .port_info 1 /INPUT 1 "WEB";
@@ -558,7 +558,7 @@ S_0000015bedf3dd60 .scope begin, "p_ff_rd_port" "p_ff_rd_port" 7 64, 7 64 0, S_0
  .timescale -9 -12;
 S_0000015bedf3def0 .scope begin, "p_ff_wr_port" "p_ff_wr_port" 7 57, 7 57 0, S_0000015bedf3dbd0;
  .timescale -9 -12;
-S_0000015bedf8dbb0 .scope module, "u_vlsit_sfifo_rd" "m_vlsit_sfifo_rd" 4 110, 8 21 0, S_0000015bedf94150;
+S_0000015bedf8dbb0 .scope module, "u_sfifo_rd" "m_sfifo_rd" 4 110, 8 21 0, S_0000015bedf94150;
  .timescale -9 -12;
     .port_info 0 /INPUT 1 "i_clk_rd";
     .port_info 1 /INPUT 1 "i_rst_n_rd";
@@ -675,7 +675,7 @@ S_0000015bee1047a0 .scope begin, "p_ff_fsm_srst" "p_ff_fsm_srst" 8 189, 8 189 0,
  .timescale -9 -12;
 S_0000015bee104610 .scope begin, "p_ff_rptr" "p_ff_rptr" 8 161, 8 161 0, S_0000015bedf8dbb0;
  .timescale -9 -12;
-S_0000015bee104930 .scope module, "u_vlsit_sfifo_wr" "m_vlsit_sfifo_wr" 4 85, 9 19 0, S_0000015bedf94150;
+S_0000015bee104930 .scope module, "u_sfifo_wr" "m_sfifo_wr" 4 85, 9 19 0, S_0000015bedf94150;
  .timescale -9 -12;
     .port_info 0 /INPUT 1 "i_clk_wr";
     .port_info 1 /INPUT 1 "i_rst_n_wr";
@@ -4014,10 +4014,10 @@ T_37 ;
     "N/A";
     "<interactive>";
     "-";
-    "<VLSIT_RTL_GENERATOR_REPO>\common_rtl\002_SyncFIFO\verification\tb_sfifo.sv";
-    "<VLSIT_RTL_GENERATOR_REPO>\common_rtl\002_SyncFIFO\rtl\m_vlsit_sfifo_top.sv";
-    "<VLSIT_RTL_GENERATOR_REPO>\common_rtl\002_SyncFIFO\rtl\m_vlsit_sfifo_mem.sv";
-    "<VLSIT_RTL_GENERATOR_REPO>\common_rtl\002_SyncFIFO\..\000_Common\rtl_lib\m_vlsit_sfifo_ram_macro.sv";
-    "<VLSIT_RTL_GENERATOR_REPO>\common_rtl\002_SyncFIFO\..\000_Common\rtl_cells\VLSIT_CELL_SRAM_1W1R.sv";
-    "<VLSIT_RTL_GENERATOR_REPO>\common_rtl\002_SyncFIFO\rtl\m_vlsit_sfifo_rd.sv";
-    "<VLSIT_RTL_GENERATOR_REPO>\common_rtl\002_SyncFIFO\rtl\m_vlsit_sfifo_wr.sv";
+    "<RTL_GENERATOR_REPO>\common_rtl\002_SyncFIFO\verification\tb_sfifo.sv";
+    "<RTL_GENERATOR_REPO>\common_rtl\002_SyncFIFO\rtl\m_sfifo_top.sv";
+    "<RTL_GENERATOR_REPO>\common_rtl\002_SyncFIFO\rtl\m_sfifo_mem.sv";
+    "<RTL_GENERATOR_REPO>\common_rtl\002_SyncFIFO\..\000_Common\rtl_lib\m_sfifo_ram_macro.sv";
+    "<RTL_GENERATOR_REPO>\common_rtl\002_SyncFIFO\..\000_Common\rtl_cells\CELL_SRAM_1W1R.sv";
+    "<RTL_GENERATOR_REPO>\common_rtl\002_SyncFIFO\rtl\m_sfifo_rd.sv";
+    "<RTL_GENERATOR_REPO>\common_rtl\002_SyncFIFO\rtl\m_sfifo_wr.sv";

@@ -1,0 +1,5 @@
+# Third-party packages that the user approved for this skill (rule R-022 of asic-create-skill, R-022 of this skill).
+# One package per line; the text after '#' records who approved it and why. `skillkit.py validate` reads this file.
+openpyxl   # approved by the user: fills the CSR workbook (csr_tool.py)
+pymupdf    # approved by the user: PDF conversion and rendering (pdf_to_md.py, pdf_render.py, drawio_to_svg.py); AGPL, see rule R-023
+fitz       # old import name of PyMuPDF, used as a fallback import in the same scripts

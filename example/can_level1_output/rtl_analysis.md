@@ -1,6 +1,6 @@
 # CAN Controller RTL Analysis (diagram level 1)
 
-Companion of `rtl_hierarchy.drawio`. Skill: `vlsit-rtl-hierarchy-diagram`. Facts proven by RTL are cited as `file:line`; statements marked *Interpretation* are inferences.
+Companion of `rtl_hierarchy.drawio`. Skill: `asic-rtl-hierarchy-diagram`. Facts proven by RTL are cited as `file:line`; statements marked *Interpretation* are inferences.
 
 ## 1. Scope and evidence
 

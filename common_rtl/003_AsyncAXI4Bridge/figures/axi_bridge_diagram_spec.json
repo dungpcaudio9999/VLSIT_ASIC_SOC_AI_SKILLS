@@ -11,20 +11,20 @@
  "top": {
   "frame_label": [
    "TOP",
-   "(m_vlsit_axi_async_top)"
+   "(m_axi_async_top)"
   ],
   "block_label": [
    "TOP",
-   "(m_vlsit_axi_async_top)"
+   "(m_axi_async_top)"
   ],
   "block_row": [
-   "TOP (m_vlsit_axi_async_top)",
+   "TOP (m_axi_async_top)",
    "Asynchronous AXI bridge.",
    "Section 14.2"
   ]
  },
  "frame_row": [
-  "TOP (m_vlsit_axi_async_top) frame",
+  "TOP (m_axi_async_top) frame",
   "Structural top of the asynchronous AXI bridge. It instantiates one module per AXI channel and holds no logic of its own. The subordinate-side interface is on the left and the manager-side interface is on the right.",
   "Section 14.2"
  ],
@@ -47,12 +47,12 @@
    "key": "aw",
    "label": [
     "u_aw",
-    "(m_vlsit_axi_async_aw)"
+    "(m_axi_async_aw)"
    ],
    "width": 300,
    "row": 0,
    "col": 0,
-   "row_name": "u_aw (m_vlsit_axi_async_aw)",
+   "row_name": "u_aw (m_axi_async_aw)",
    "function": "AW channel. It packs every field of the AXI write address channel into one word, writes it into an asynchronous Gray-code FIFO in the clock domain of the source side, and unpacks the word on the other side of the clock boundary. The handshake maps directly: the source ready is the inverse of the FIFO full flag and the destination valid is the inverse of the FIFO empty flag. The order of the words is kept and no field is changed or checked. Optional fields that are not present are not stored.",
    "source": "Section 14.2, 10.6"
   },
@@ -60,12 +60,12 @@
    "key": "w",
    "label": [
     "u_w",
-    "(m_vlsit_axi_async_w)"
+    "(m_axi_async_w)"
    ],
    "width": 300,
    "row": 1,
    "col": 0,
-   "row_name": "u_w (m_vlsit_axi_async_w)",
+   "row_name": "u_w (m_axi_async_w)",
    "function": "W channel. It packs every field of the AXI write data channel into one word, writes it into an asynchronous Gray-code FIFO in the clock domain of the source side, and unpacks the word on the other side of the clock boundary. The handshake maps directly: the source ready is the inverse of the FIFO full flag and the destination valid is the inverse of the FIFO empty flag. The order of the words is kept and no field is changed or checked. Optional fields that are not present are not stored.",
    "source": "Section 14.2, 10.6"
   },
@@ -73,12 +73,12 @@
    "key": "b",
    "label": [
     "u_b",
-    "(m_vlsit_axi_async_b)"
+    "(m_axi_async_b)"
    ],
    "width": 300,
    "row": 2,
    "col": 0,
-   "row_name": "u_b (m_vlsit_axi_async_b)",
+   "row_name": "u_b (m_axi_async_b)",
    "function": "B channel. It packs every field of the AXI write response channel into one word, writes it into an asynchronous Gray-code FIFO in the clock domain of the source side, and unpacks the word on the other side of the clock boundary. The handshake maps directly: the source ready is the inverse of the FIFO full flag and the destination valid is the inverse of the FIFO empty flag. The order of the words is kept and no field is changed or checked. Optional fields that are not present are not stored.",
    "source": "Section 14.2, 10.6"
   },
@@ -86,12 +86,12 @@
    "key": "ar",
    "label": [
     "u_ar",
-    "(m_vlsit_axi_async_ar)"
+    "(m_axi_async_ar)"
    ],
    "width": 300,
    "row": 3,
    "col": 0,
-   "row_name": "u_ar (m_vlsit_axi_async_ar)",
+   "row_name": "u_ar (m_axi_async_ar)",
    "function": "AR channel. It packs every field of the AXI read address channel into one word, writes it into an asynchronous Gray-code FIFO in the clock domain of the source side, and unpacks the word on the other side of the clock boundary. The handshake maps directly: the source ready is the inverse of the FIFO full flag and the destination valid is the inverse of the FIFO empty flag. The order of the words is kept and no field is changed or checked. Optional fields that are not present are not stored.",
    "source": "Section 14.2, 10.6"
   },
@@ -99,12 +99,12 @@
    "key": "r",
    "label": [
     "u_r",
-    "(m_vlsit_axi_async_r)"
+    "(m_axi_async_r)"
    ],
    "width": 300,
    "row": 4,
    "col": 0,
-   "row_name": "u_r (m_vlsit_axi_async_r)",
+   "row_name": "u_r (m_axi_async_r)",
    "function": "R channel. It packs every field of the AXI read data channel into one word, writes it into an asynchronous Gray-code FIFO in the clock domain of the source side, and unpacks the word on the other side of the clock boundary. The handshake maps directly: the source ready is the inverse of the FIFO full flag and the destination valid is the inverse of the FIFO empty flag. The order of the words is kept and no field is changed or checked. Optional fields that are not present are not stored.",
    "source": "Section 14.2, 10.6"
   }

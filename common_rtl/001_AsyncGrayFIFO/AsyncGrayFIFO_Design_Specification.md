@@ -1,12 +1,12 @@
 ---
 document_type: asic_ip_design_specification
-document_id: "VLSIT-AFIFO-SPEC"
+document_id: "AFIFO-SPEC"
 title: "Asynchronous Gray-Code FIFO Design Specification"
 ip_name: "AsyncGrayFIFO"
 version: "0.1"
 status: "Draft"
 language: "SystemVerilog IEEE 1800-2017"
-rtl_rules: "VLSIT_RTL_Design_Rule.md"
+rtl_rules: "RTL_Design_Rule.md"
 csr_spec: "N/A (no software-visible registers, DEC-003 closed)"
 ---
 
@@ -51,7 +51,7 @@ The IP transfers a stream of data words from a **write clock domain** to an unre
 
 **Included:**
 
-- Structural top `m_vlsit_afifo_top` that instantiates the write module, the read module, and the FIFO array module.
+- Structural top `m_afifo_top` that instantiates the write module, the read module, and the FIFO array module.
 - Write module (write clock domain), read module (read clock domain).
 - Synchronizer module that instantiates one technology cell wrapper per bit, with five cell options (bypass, two D flip-flop cells, a 2-FF, a 3-FF or a 4-FF cell), a configurable bit width, and a configurable reset value. It is the only module that instantiates the cell wrapper, and the wrapper is the only module with cells and the metastability model.
 - FIFO array module with a pure RTL implementation and a library SRAM (one write port, one read port) replacement branch.
@@ -90,8 +90,8 @@ The IP transfers a stream of data words from a **write clock domain** to an unre
 | FEAT-006 | Synchronizer with 2, 3, or 4 stages (cell options 1 to 4; option 0 is a bypass without stages) | Required | `PARA_AFIFO_CELL_TYPE` | REQ-FUNC-013 |
 | FEAT-007 | Technology-cell synchronizer: one cell wrapper per bit with the cell option `PARA_AFIFO_CELL_TYPE` (0 bypass, 1 two D-FF cells, 2 one 2-FF cell, 3 one 3-FF cell, 4 one 4-FF cell) | Required | Always present | REQ-FUNC-014 |
 | FEAT-008 | Library SRAM branch of the FIFO array | Optional | `PARA_AFIFO_MEM_USE_MACRO` = 1 | REQ-FUNC-016 |
-| FEAT-009 | Synchronizer metastability simulation model | Required deliverable (simulation branch of the cell wrapper `m_vlsit_afifo_cell_sync`) | Simulation | REQ-VER-001 |
-| FEAT-010 | SRAM macro model `VLSIT_CELL_SRAM_1W1R` (synthesizable RTL stand-in of the library macro) | Required deliverable | `PARA_AFIFO_MEM_USE_MACRO` = 1 | REQ-VER-002 |
+| FEAT-009 | Synchronizer metastability simulation model | Required deliverable (simulation branch of the cell wrapper `m_afifo_cell_sync`) | Simulation | REQ-VER-001 |
+| FEAT-010 | SRAM macro model `CELL_SRAM_1W1R` (synthesizable RTL stand-in of the library macro) | Required deliverable | `PARA_AFIFO_MEM_USE_MACRO` = 1 | REQ-VER-002 |
 | FEAT-011 | Example technology cell models (simulation) | Required deliverable | Always present | REQ-VER-003 |
 | FEAT-012 | Software reset with a four-phase handshake between the two domains | Required | Always present | REQ-SRST-001..018 |
 
@@ -103,9 +103,9 @@ The IP transfers a stream of data words from a **write clock domain** to an unre
 |---|---|---|---|
 | REF-001 | Not applicable (custom FIFO interface, no external protocol) | - | - |
 | REF-002 | Requester's feature list for this IP (request of 2026-10-13, recorded in Section 1 and Section 3) | All | Product behavior |
-| REF-003 | VLSIT RTL Design Rules v2, `VLSIT_RTL_Design_Rule.md` (same folder as the template `spec_template`) | All applicable rules | Mandatory RTL coding, hierarchy, reset, CDC, and naming baseline |
+| REF-003 | RTL Design Rules v2, `RTL_Design_Rule.md` (same folder as the template `spec_template`) | All applicable rules | Mandatory RTL coding, hierarchy, reset, CDC, and naming baseline |
 | REF-004 | IEEE 1800-2017 SystemVerilog | Synthesizable subset | Subject to REF-003 and the selected frontend |
-| REF-005 | VLSIT CSR Specification Template workbook | N/A | No CSR in this IP (DEC-003 closed) |
+| REF-005 | CSR Specification Template workbook | N/A | No CSR in this IP (DEC-003 closed) |
 
 ### 2.2 Source-of-truth and conflict handling
 
@@ -119,11 +119,11 @@ The IP transfers a stream of data words from a **write clock domain** to an unre
 
 | Standard | Revision / profile | Role implemented | Options | Deviations |
 |---|---|---|---|---|
-| VLSIT RTL Design Rules | v2 | RTL deliverables | - | None for the RTL. DFT hooks of RST-04 and HIE-06 are not implemented because DFT is N/A (DEC-003) |
+| RTL Design Rules | v2 | RTL deliverables | - | None for the RTL. DFT hooks of RST-04 and HIE-06 are not implemented because DFT is N/A (DEC-003) |
 
 ## 3. Requirements and traceability
 
-Naming of modules, ports, signals, and parameters follows REF-003 Section 2 with the project prefixes `m_vlsit_afifo_`, `PARA_AFIFO_`. Verification methods: SIM = simulation, FRM = formal, CDC = CDC/RDC analysis, LNT = lint, INS = inspection, STA = static timing.
+Naming of modules, ports, signals, and parameters follows REF-003 Section 2 with the project prefixes `m_afifo_`, `PARA_AFIFO_`. Verification methods: SIM = simulation, FRM = formal, CDC = CDC/RDC analysis, LNT = lint, INS = inspection, STA = static timing.
 
 | ID | Requirement using shall/should/may | Source | Applies to | Verification method |
 |---|---|---|---|---|
@@ -137,19 +137,19 @@ Naming of modules, ports, signals, and parameters follows REF-003 Section 2 with
 | REQ-FUNC-008 | The full flag is generated in the write domain. It shall be 1 whenever the write domain has no free entry, judged from the synchronized read pointer. It shall never be 0 while the FIFO is physically full. It may stay 1 late after a read frees an entry (pessimistic). | REF-002 | All | FRM, SIM |
 | REQ-FUNC-009 | The empty flag is generated in the read domain. It shall be 1 whenever the read domain has no word to read, judged from the synchronized write pointer. It shall never be 0 while the FIFO is physically empty. It may stay 1 late after a write (pessimistic). | REF-002 | All | FRM, SIM |
 | REQ-FUNC-010 | The IP shall provide `o_full_thr` (write domain) and `o_empty_thr` (read domain), each with its own threshold input. `o_full_thr` shall be 1 when the write-domain occupancy estimate is greater than or equal to `i_full_thr`. `o_empty_thr` shall be 1 when the read-domain occupancy estimate is less than or equal to `i_empty_thr`. The occupancy estimate is the binary write pointer minus the binary read pointer, where the pointer of the other domain is the synchronized one (Section 9); it is pessimistic for the full side (it can be larger than the true occupancy) and for the empty side (it can be smaller). Both flags are combinational. The thresholds are static: they are written once before the FIFO is used and do not change while it is in use. Every value of `LPARA_PTR_W` bits is accepted; the comparisons are defined for all of them (for example `i_full_thr` = 0 makes `o_full_thr` always 1, and a value above the depth makes it never 1). | Requester | All | SIM |
-| REQ-FUNC-011 | `m_vlsit_afifo_top` shall be a structural wrapper that instantiates only `m_vlsit_afifo_wr`, `m_vlsit_afifo_rd`, and `m_vlsit_afifo_mem`. | Requester (DEC-014), REF-003 HIE-02 | All | INS |
-| REQ-FUNC-012 | `m_vlsit_afifo_wr` shall contain the write pointer logic, the full and threshold logic, the overflow logic, the synchronizer of the read Gray pointer, the write-side software reset FSM and the synchronizer of the acknowledge, and the memory write port outputs. `m_vlsit_afifo_rd` shall contain the read pointer logic, the empty and threshold logic, the underflow logic, and the synchronizer of the write Gray pointer, the read-side software reset FSM and the synchronizer of the request, and the memory read address output. | REF-002 | All | INS |
-| REQ-FUNC-013 | `m_vlsit_afifo_sync` shall provide a synchronizer with a configurable bit width and a reset value for every bit. The number of stages is set by `PARA_AFIFO_CELL_TYPE`: 2 stages for the options 1 and 2, 3 for the option 3, 4 for the option 4 (S in Section 10.3), and 0 for the option 0 (bypass, DEC-039). | REF-002, Requester (DEC-039) | All | SIM, LNT |
-| REQ-FUNC-014 | `m_vlsit_afifo_sync` shall contain no flip-flop, cell, or model of its own: it shall instantiate only the wrapper `m_vlsit_afifo_cell_sync`, one wrapper per synchronized bit, in every configuration and in both branches of the macro `VLSIT_SYNTHESIS` (DEC-039). The wrapper shall select the cell by the parameter `PARA_AFIFO_CELL_TYPE` (DEC-037): 0 = bypass (`o_q` = `i_d`, no cell, no stage); 1 = two D flip-flop cells in series (2 stages); 2 = one 2-FF synchronizer cell (2 stages); 3 = one 3-FF synchronizer cell (3 stages); 4 = one 4-FF synchronizer cell (4 stages). Option 0 has no synchronization: it is not a legal choice for a Gray pointer crossing (Section 14.4). | REF-002, REF-003 HIE-07, Requester (DEC-037, DEC-039) | All | INS, LNT, SIM |
-| REQ-FUNC-015 | `m_vlsit_afifo_mem` shall be an independent module instantiated in `m_vlsit_afifo_top`. It shall be modelled as an SRAM with one write port (write clock domain) and one read port (read clock domain), so that it can be replaced by an ASIC library SRAM macro. | Requester (DEC-014) | All | INS |
-| REQ-FUNC-016 | `m_vlsit_afifo_mem` shall provide a generate branch that replaces the pure RTL array with a library SRAM that has one write port and one read port, through the wrapper `m_vlsit_afifo_ram_macro`. The default is the pure RTL array. | REF-002, REF-003 HIE-06, HIE-07 | All | INS, SIM |
+| REQ-FUNC-011 | `m_afifo_top` shall be a structural wrapper that instantiates only `m_afifo_wr`, `m_afifo_rd`, and `m_afifo_mem`. | Requester (DEC-014), REF-003 HIE-02 | All | INS |
+| REQ-FUNC-012 | `m_afifo_wr` shall contain the write pointer logic, the full and threshold logic, the overflow logic, the synchronizer of the read Gray pointer, the write-side software reset FSM and the synchronizer of the acknowledge, and the memory write port outputs. `m_afifo_rd` shall contain the read pointer logic, the empty and threshold logic, the underflow logic, and the synchronizer of the write Gray pointer, the read-side software reset FSM and the synchronizer of the request, and the memory read address output. | REF-002 | All | INS |
+| REQ-FUNC-013 | `m_afifo_sync` shall provide a synchronizer with a configurable bit width and a reset value for every bit. The number of stages is set by `PARA_AFIFO_CELL_TYPE`: 2 stages for the options 1 and 2, 3 for the option 3, 4 for the option 4 (S in Section 10.3), and 0 for the option 0 (bypass, DEC-039). | REF-002, Requester (DEC-039) | All | SIM, LNT |
+| REQ-FUNC-014 | `m_afifo_sync` shall contain no flip-flop, cell, or model of its own: it shall instantiate only the wrapper `m_afifo_cell_sync`, one wrapper per synchronized bit, in every configuration and in both branches of the macro `SYNTHESIS` (DEC-039). The wrapper shall select the cell by the parameter `PARA_AFIFO_CELL_TYPE` (DEC-037): 0 = bypass (`o_q` = `i_d`, no cell, no stage); 1 = two D flip-flop cells in series (2 stages); 2 = one 2-FF synchronizer cell (2 stages); 3 = one 3-FF synchronizer cell (3 stages); 4 = one 4-FF synchronizer cell (4 stages). Option 0 has no synchronization: it is not a legal choice for a Gray pointer crossing (Section 14.4). | REF-002, REF-003 HIE-07, Requester (DEC-037, DEC-039) | All | INS, LNT, SIM |
+| REQ-FUNC-015 | `m_afifo_mem` shall be an independent module instantiated in `m_afifo_top`. It shall be modelled as an SRAM with one write port (write clock domain) and one read port (read clock domain), so that it can be replaced by an ASIC library SRAM macro. | Requester (DEC-014) | All | INS |
+| REQ-FUNC-016 | `m_afifo_mem` shall provide a generate branch that replaces the pure RTL array with a library SRAM that has one write port and one read port, through the wrapper `m_afifo_ram_macro`. The default is the pure RTL array. | REF-002, REF-003 HIE-06, HIE-07 | All | INS, SIM |
 | REQ-FUNC-017 | `o_rd_data` shall always show the word stored at the current read pointer, including while the FIFO is empty (show-ahead). It is the output of the synchronous storage read port: the read module drives the address of the next read pointer (the current read pointer, plus one if a read is accepted in this cycle) and the storage is read in every read-clock cycle, so after each read-clock edge `o_rd_data` is the word at the new read pointer. While empty or before the entry was ever written, its value is the storage content, which is undefined. There is no `o_rd_valid`; validity is `o_empty` = 0. | Requester (DEC-005, DEC-022) | All | SIM |
 | REQ-FUNC-018 | The full, empty, full-with-threshold, and empty-with-threshold flags shall be combinational functions of the local pointer registers and the synchronized pointer of the other domain. | Requester (DEC-016) | All | SIM, FRM |
 | REQ-IF-001 | The ports of every module shall be as listed in Section 6. The top ports do not depend on the parameter values. | REF-003 PRT-03 | All | LNT |
 | REQ-CLK-001 | The write and read clocks shall be treated as fully asynchronous. The IP shall not assume a phase or frequency relation. There is no restriction on the frequency or on the frequency ratio (DEC-009). | REF-002 | All | CDC, SIM |
-| REQ-CLK-002 | Every clock-domain crossing shall use a Gray pointer registered in its own domain, followed directly by `m_vlsit_afifo_sync` in the destination domain, with no logic before the first stage or between stages. | REF-003 CLK-01, P28 | All | CDC, INS |
+| REQ-CLK-002 | Every clock-domain crossing shall use a Gray pointer registered in its own domain, followed directly by `m_afifo_sync` in the destination domain, with no logic before the first stage or between stages. | REF-003 CLK-01, P28 | All | CDC, INS |
 | REQ-CLK-003 | The read data path from the FIFO array (write-domain storage) to the read domain shall be valid whenever the pointer protocol of Section 10.4 allows a read. | Architecture | All | SIM, CDC |
-| REQ-CLK-004 | `m_vlsit_afifo_wr` shall contain only logic of the write clock domain, and `m_vlsit_afifo_rd` shall contain only logic of the read clock domain. The FIFO array is a dual-clock storage owned by neither half; it is instantiated in the top (DEC-014). | Requester | All | INS, CDC |
+| REQ-CLK-004 | `m_afifo_wr` shall contain only logic of the write clock domain, and `m_afifo_rd` shall contain only logic of the read clock domain. The FIFO array is a dual-clock storage owned by neither half; it is instantiated in the top (DEC-014). | Requester | All | INS, CDC |
 | REQ-RESET-001 | `i_rst_n_wr` shall be already synchronized to `i_clk_wr` and `i_rst_n_rd` already synchronized to `i_clk_rd`. The IP shall not contain a reset synchronizer. | REF-002 | All | INS |
 | REQ-RESET-002 | After reset (hardware reset, or the release of a software reset, REQ-SRST-012) the FIFO shall be empty: both pointers 0, full = 0, empty = 1, overflow = 0, underflow = 0. The flops use an asynchronous-assert, active-low reset. The two resets are independent and need not be asserted at the same time (ASM-005). | Requester, Architecture | All | SIM |
 | REQ-PARAM-001 | The number of entries (depth) shall be configurable by `PARA_AFIFO_DEPTH`. | REF-002 | All | SIM, LNT |
@@ -158,11 +158,11 @@ Naming of modules, ports, signals, and parameters follows REF-003 Section 2 with
 | REQ-ERR-001 | When a write is requested while the FIFO is full, the overflow flag shall be raised and the write shall not change the stored data or the write pointer. The flag is a 1-cycle pulse (Section 12). | REF-002 | All | SIM, FRM |
 | REQ-ERR-002 | When a read is requested while the FIFO is empty, the underflow flag shall be raised and the read shall not change the read pointer. The flag is a 1-cycle pulse (Section 12); `o_rd_data` keeps showing the word at the current read pointer. | REF-002 | All | SIM, FRM |
 | REQ-SRST-001 | The IP shall have the input `i_rst_n_sw`, an active-low level in the write clock domain (DEC-025). A software reset sequence starts when `i_rst_n_sw` = 0 is seen at a write-clock edge while the write reset FSM is in RUN. The input may be held for one write-clock cycle or for any longer time (DEC-026). | Requester | All | SIM, FRM |
-| REQ-SRST-002 | The request shall be a register `req_wr` in `m_vlsit_afifo_wr`. It shall cross to the read domain through `m_vlsit_afifo_sync` (width 1, the same stage count as the pointers, CDC-005), with no logic before the first stage. | Requester | All | CDC, INS |
+| REQ-SRST-002 | The request shall be a register `req_wr` in `m_afifo_wr`. It shall cross to the read domain through `m_afifo_sync` (width 1, the same stage count as the pointers, CDC-005), with no logic before the first stage. | Requester | All | CDC, INS |
 | REQ-SRST-003 | While the synchronized request is 1, or the read reset FSM is not in RUN, a read request shall not be accepted. The block is combinational (zero latency) from these two conditions. | Requester | All | SIM, FRM |
 | REQ-SRST-004 | From the cycle in which the read side is blocked until the read side is released, `o_empty` shall be 1. | Requester | All | SIM |
-| REQ-SRST-005 | When the read reset FSM has seen the request, it shall reset the read pointer (binary and Gray) to 0, and only then raise the acknowledge `ack_rd` (register in `m_vlsit_afifo_rd`). | Requester | All | SIM, FRM |
-| REQ-SRST-006 | The acknowledge shall cross to the write domain through `m_vlsit_afifo_sync` (width 1, same stage count, CDC-006), with no logic before the first stage. | Requester | All | CDC, INS |
+| REQ-SRST-005 | When the read reset FSM has seen the request, it shall reset the read pointer (binary and Gray) to 0, and only then raise the acknowledge `ack_rd` (register in `m_afifo_rd`). | Requester | All | SIM, FRM |
+| REQ-SRST-006 | The acknowledge shall cross to the write domain through `m_afifo_sync` (width 1, same stage count, CDC-006), with no logic before the first stage. | Requester | All | CDC, INS |
 | REQ-SRST-007 | When the write reset FSM has seen the synchronized acknowledge, it shall reset the write pointer (binary and Gray) to 0. | Requester | All | SIM, FRM |
 | REQ-SRST-008 | From the write-clock cycle in which `i_rst_n_sw` = 0, and until the write reset FSM is back in RUN, a write request shall not be accepted. The block is combinational (zero latency) from `i_rst_n_sw` and the FSM state (DEC-030). | Requester | All | SIM, FRM |
 | REQ-SRST-009 | The handshake shall have four phases: request up, acknowledge up, request down, acknowledge down. The request shall fall only after `i_rst_n_sw` = 1 and after the write pointer is reset. The acknowledge shall fall only after the request is seen at 0 in the read domain. | Requester | All | SIM, FRM |
@@ -174,13 +174,13 @@ Naming of modules, ports, signals, and parameters follows REF-003 Section 2 with
 | REQ-SRST-015 | A hardware reset of a domain shall have priority over the software reset: it resets the FSM and the pointers of its domain asynchronously (DEC-031). | Architecture | All | SIM |
 | REQ-SRST-016 | If `i_rst_n_sw` = 0 is seen again while the write FSM is in REL, writes shall stay blocked and a new sequence shall start when the FSM is back in RUN (DEC-032). | Architecture | All | SIM |
 | REQ-SRST-017 | During the software reset: `o_full` shall be 1 while the write side is blocked (DEC-027); a blocked write or read shall not raise `o_overflow` or `o_underflow` (DEC-028); `o_full_thr` and `o_empty_thr` shall take the values of an empty FIFO (DEC-029). | Architecture | All | SIM |
-| REQ-SRST-018 | The output `o_sw_rst_busy` shall be the output of a dedicated flip-flop `reg_sw_rst_busy` of `m_vlsit_afifo_wr`, with no combinational logic between the flop and the port. It shall be set at the write-clock edge where the write reset FSM leaves RUN (the first edge at which the FSM takes the request) and cleared at the write-clock edge where it returns to RUN. It shall therefore be 1 in the states REQ, PTR, HOLD, and REL and 0 in RUN, at every write-clock edge, independently of the level of `i_rst_n_sw` and of the state of the read reset FSM. It shall be 0 after the hardware reset `i_rst_n_wr` (asynchronous clear). The write block is `wr_blk` = `o_sw_rst_busy` OR (`i_rst_n_sw` = 0). | Requester | All | SIM, FRM, INS |
-| REQ-RTL-001 | The RTL shall comply with REF-003. Technology cells and memory macros shall appear only in the dedicated wrappers `m_vlsit_afifo_cell_sync` and `m_vlsit_afifo_ram_macro`. | REF-003 | All | LNT, INS |
-| REQ-RTL-002 | The synthesis, lint, CDC, formal, and equivalence flows shall define the macro `VLSIT_SYNTHESIS`. In the branch selected by this macro, `m_vlsit_afifo_cell_sync` contains only instances of the library cells and follows REF-003. The branch of this module without the macro is simulation-only and is excluded from REF-003 (DEC-001, DEC-021). `m_vlsit_afifo_sync` and `m_vlsit_afifo_ram_macro` have a single branch and follow REF-003 in every flow (DEC-039, DEC-043). A simulation that defines `VLSIT_SYNTHESIS` runs the synthesizable branches. | Requester (DEC-021) | All | LNT, INS |
+| REQ-SRST-018 | The output `o_sw_rst_busy` shall be the output of a dedicated flip-flop `reg_sw_rst_busy` of `m_afifo_wr`, with no combinational logic between the flop and the port. It shall be set at the write-clock edge where the write reset FSM leaves RUN (the first edge at which the FSM takes the request) and cleared at the write-clock edge where it returns to RUN. It shall therefore be 1 in the states REQ, PTR, HOLD, and REL and 0 in RUN, at every write-clock edge, independently of the level of `i_rst_n_sw` and of the state of the read reset FSM. It shall be 0 after the hardware reset `i_rst_n_wr` (asynchronous clear). The write block is `wr_blk` = `o_sw_rst_busy` OR (`i_rst_n_sw` = 0). | Requester | All | SIM, FRM, INS |
+| REQ-RTL-001 | The RTL shall comply with REF-003. Technology cells and memory macros shall appear only in the dedicated wrappers `m_afifo_cell_sync` and `m_afifo_ram_macro`. | REF-003 | All | LNT, INS |
+| REQ-RTL-002 | The synthesis, lint, CDC, formal, and equivalence flows shall define the macro `SYNTHESIS`. In the branch selected by this macro, `m_afifo_cell_sync` contains only instances of the library cells and follows REF-003. The branch of this module without the macro is simulation-only and is excluded from REF-003 (DEC-001, DEC-021). `m_afifo_sync` and `m_afifo_ram_macro` have a single branch and follow REF-003 in every flow (DEC-039, DEC-043). A simulation that defines `SYNTHESIS` runs the synthesizable branches. | Requester (DEC-021) | All | LNT, INS |
 | REQ-RTL-003 | The instance of every technology library cell and memory macro shall be named `u_dont_touch_<function>` (rule R-028, REF-003 NAM-09): `u_dont_touch_dff_0`, `u_dont_touch_dff_1`, `u_dont_touch_sync2ff`, `u_dont_touch_sync3ff`, `u_dont_touch_sync4ff`, `u_dont_touch_sram`. Instances of design modules keep `u_<function>`. | Requester | All | LNT, INS |
-| REQ-VER-001 | `m_vlsit_afifo_cell_sync` shall contain a simulation model of the metastability of the synchronizer in the branch that is compiled when the macro `VLSIT_SYNTHESIS` is not defined (DEC-021, DEC-038). The wrapper is one bit, so every bit of a synchronizer is modelled independently; the model applies to the options 1 to 4 of `PARA_AFIFO_CELL_TYPE` (N = 2, 2, 3, 4 stages, the number S below is N), and the option 0 (bypass) has no stage and no model. No other module models metastability: `m_vlsit_afifo_sync` only instantiates `m_vlsit_afifo_cell_sync` for every bit, and the other modules only instantiate `m_vlsit_afifo_sync` (DEC-039). For every bit, when the input changes value, the model shall apply a random latency, chosen independently for each bit and each change. The latency is counted in destination clock cycles after the first capturing edge: the nominal value of an S-stage synchronizer is S-1. The parameter `PARA_AFIFO_CELL_MSYNC_MODE` selects the extra latency (DEC-048): 0 (single-bit signal) adds 0, 1, or 2 extra cycles, so the latency is S-1, S, or S+1 (1, 2, 3 for S = 2; 2, 3, 4 for S = 3; 3, 4, 5 for S = 4); 1 (one bit of a Gray-coded vector) lets the first stage capture the old value once (a one-cycle slip, chosen at random) only when the input changed less than half a destination period before the capturing edge, so the latency is S-1 or S and a bit that was stable longer is always captured cleanly. `m_vlsit_afifo_sync` sets mode 1 by default (`PARA_AFIFO_SYNC_MSYNC_MODE` = 1), because the pointers are Gray coded. Counted in edges from the input change, with the first edge after the change as edge 1, the output changes at edge S, S+1, or S+2. If the input changes again during the delay, the new value replaces the pending change and the delay restarts. The model is written in professional SystemVerilog, is not bound by the RTL rules of REF-003, and is never used for synthesis (DEC-001). It is controlled by plusargs: `+AFIFO_MSYNC_SEED=<integer>` sets the random seed and `+AFIFO_MSYNC_EN=<0\|1>` enables the random latency, with 0 selecting the nominal latency. Without a plusarg the model is enabled with seed 1. The model prints its seed at the start of the simulation. | REF-002, Requester | Simulation | SIM |
-| REQ-VER-002 | `m_vlsit_afifo_ram_macro` shall instantiate only the macro `VLSIT_CELL_SRAM_1W1R`, in every flow and in both branches of `VLSIT_SYNTHESIS`, with inputs and outputs matching the generic foundry-style interface of Section 6.2; it contains no simulation model of its own (DEC-043). `VLSIT_CELL_SRAM_1W1R` is the synthesizable RTL model of DEC-041 and stands in until a real library macro is mapped in the body of the wrapper. | Requester (DEC-043) | CFG-MACRO | SIM, LNT |
-| REQ-VER-003 | Example technology cell models shall be delivered as **synthesizable RTL**, one module per file, in the folder `000_Common/rtl_cells`, as stand-ins for the library cells, so that the synthesis branch of the cell wrapper can be simulated and synthesized with `VLSIT_SYNTHESIS` defined: `VLSIT_CELL_SYNC_DFF_RN`, `VLSIT_CELL_SYNC_DFF_SN` (one flop), `VLSIT_CELL_SYNC_2FF_RN`, `VLSIT_CELL_SYNC_2FF_SN`, `VLSIT_CELL_SYNC_3FF_RN`, `VLSIT_CELL_SYNC_3FF_SN`, `VLSIT_CELL_SYNC_4FF_RN`, `VLSIT_CELL_SYNC_4FF_SN` (a 2-, 3- or 4-flop synchronizer in one cell); the suffix RN means asynchronous active-low reset to 0 and SN asynchronous active-low set to 1. Each model shall follow REF-003 except the names: the module and pin names keep the usual style of a library cell, `CK`, `RN` (RN cells) or `SN` (SN cells), `D`, `Q` (DEC-040, DEC-042). In the branch without the macro, `m_vlsit_afifo_cell_sync` contains one behavioral model per `PARA_AFIFO_CELL_TYPE` option with the same function and the same number of stages as the cells of the synthesis branch, including the metastability model of REQ-VER-001 for the options 1 to 4. The models shall be replaced by the real library cells when available (DEC-011, DEC-037). | Requester | CFG-CELL | SIM, LNT, SYN |
+| REQ-VER-001 | `m_afifo_cell_sync` shall contain a simulation model of the metastability of the synchronizer in the branch that is compiled when the macro `SYNTHESIS` is not defined (DEC-021, DEC-038). The wrapper is one bit, so every bit of a synchronizer is modelled independently; the model applies to the options 1 to 4 of `PARA_AFIFO_CELL_TYPE` (N = 2, 2, 3, 4 stages, the number S below is N), and the option 0 (bypass) has no stage and no model. No other module models metastability: `m_afifo_sync` only instantiates `m_afifo_cell_sync` for every bit, and the other modules only instantiate `m_afifo_sync` (DEC-039). For every bit, when the input changes value, the model shall apply a random latency, chosen independently for each bit and each change. The latency is counted in destination clock cycles after the first capturing edge: the nominal value of an S-stage synchronizer is S-1. The parameter `PARA_AFIFO_CELL_MSYNC_MODE` selects the extra latency (DEC-048): 0 (single-bit signal) adds 0, 1, or 2 extra cycles, so the latency is S-1, S, or S+1 (1, 2, 3 for S = 2; 2, 3, 4 for S = 3; 3, 4, 5 for S = 4); 1 (one bit of a Gray-coded vector) lets the first stage capture the old value once (a one-cycle slip, chosen at random) only when the input changed less than half a destination period before the capturing edge, so the latency is S-1 or S and a bit that was stable longer is always captured cleanly. `m_afifo_sync` sets mode 1 by default (`PARA_AFIFO_SYNC_MSYNC_MODE` = 1), because the pointers are Gray coded. Counted in edges from the input change, with the first edge after the change as edge 1, the output changes at edge S, S+1, or S+2. If the input changes again during the delay, the new value replaces the pending change and the delay restarts. The model is written in professional SystemVerilog, is not bound by the RTL rules of REF-003, and is never used for synthesis (DEC-001). It is controlled by plusargs: `+AFIFO_MSYNC_SEED=<integer>` sets the random seed and `+AFIFO_MSYNC_EN=<0\|1>` enables the random latency, with 0 selecting the nominal latency. Without a plusarg the model is enabled with seed 1. The model prints its seed at the start of the simulation. | REF-002, Requester | Simulation | SIM |
+| REQ-VER-002 | `m_afifo_ram_macro` shall instantiate only the macro `CELL_SRAM_1W1R`, in every flow and in both branches of `SYNTHESIS`, with inputs and outputs matching the generic foundry-style interface of Section 6.2; it contains no simulation model of its own (DEC-043). `CELL_SRAM_1W1R` is the synthesizable RTL model of DEC-041 and stands in until a real library macro is mapped in the body of the wrapper. | Requester (DEC-043) | CFG-MACRO | SIM, LNT |
+| REQ-VER-003 | Example technology cell models shall be delivered as **synthesizable RTL**, one module per file, in the folder `000_Common/rtl_cells`, as stand-ins for the library cells, so that the synthesis branch of the cell wrapper can be simulated and synthesized with `SYNTHESIS` defined: `CELL_SYNC_DFF_RN`, `CELL_SYNC_DFF_SN` (one flop), `CELL_SYNC_2FF_RN`, `CELL_SYNC_2FF_SN`, `CELL_SYNC_3FF_RN`, `CELL_SYNC_3FF_SN`, `CELL_SYNC_4FF_RN`, `CELL_SYNC_4FF_SN` (a 2-, 3- or 4-flop synchronizer in one cell); the suffix RN means asynchronous active-low reset to 0 and SN asynchronous active-low set to 1. Each model shall follow REF-003 except the names: the module and pin names keep the usual style of a library cell, `CK`, `RN` (RN cells) or `SN` (SN cells), `D`, `Q` (DEC-040, DEC-042). In the branch without the macro, `m_afifo_cell_sync` contains one behavioral model per `PARA_AFIFO_CELL_TYPE` option with the same function and the same number of stages as the cells of the synthesis branch, including the metastability model of REQ-VER-001 for the options 1 to 4. The models shall be replaced by the real library cells when available (DEC-011, DEC-037). | Requester | CFG-CELL | SIM, LNT, SYN |
 | REQ-PERF-001 | N/A: no throughput or latency target is specified (DEC-016). The architectural latencies are given in Section 10.3. | - | All | SIM |
 | REQ-PPA-001 | N/A: no frequency, area, or power target is specified (DEC-015). | - | All | STA |
 | REQ-DFT-001 | DFT is not applicable to this IP. It shall have no DFT port and no test hook (DEC-003). | Requester | All | INS |
@@ -209,23 +209,23 @@ Fixed trade-offs: pessimistic flags (full and empty may be late to deassert, nev
 
 | Block | Responsibility | Inputs / outputs | Clock/reset domain | State or storage |
 |---|---|---|---|---|
-| `m_vlsit_afifo_top` | Structural wrapper | Top ports, interconnect | Both | None |
-| `m_vlsit_afifo_wr` | Write pointer, full, full threshold, overflow, write-side software reset FSM | Write-side ports, synchronized read Gray pointer; outputs the memory write port (enable, address, data) | CLK-WR / RST-WR | Binary and Gray write pointer, flag registers |
-| `m_vlsit_afifo_rd` | Read pointer, empty, empty threshold, underflow, read data output, read-side software reset FSM | Read-side ports, synchronized write Gray pointer; outputs the memory read address, input the memory read data | CLK-RD / RST-RD | Binary and Gray read pointer, flag registers |
-| `m_vlsit_afifo_sync` | Synchronizer of a vector: one cell wrapper per bit | Input bits, destination clock and reset, synchronized bits | Destination domain | None (instances only) |
-| `m_vlsit_afifo_cell_sync` | Wrapper of the technology synchronizer cell of one bit: bypass, two D-FF cells, or a 2-FF, 3-FF or 4-FF cell by `PARA_AFIFO_CELL_TYPE` | `i_clk_dst`, `i_rst_n_dst`, `i_d`, `o_q` (Section 14.4) | Destination domain | Library cell |
-| `m_vlsit_afifo_mem` | FIFO storage, depth x data width, 1 write port, 1 read port | Write port (CLK-WR), read port (CLK-RD) | Write port CLK-WR, read port CLK-RD | Array or macro |
-| `m_vlsit_afifo_ram_macro` | Wrapper of the library SRAM | Macro pins of Section 6.2 | CLK-WR and CLK-RD | Library macro |
+| `m_afifo_top` | Structural wrapper | Top ports, interconnect | Both | None |
+| `m_afifo_wr` | Write pointer, full, full threshold, overflow, write-side software reset FSM | Write-side ports, synchronized read Gray pointer; outputs the memory write port (enable, address, data) | CLK-WR / RST-WR | Binary and Gray write pointer, flag registers |
+| `m_afifo_rd` | Read pointer, empty, empty threshold, underflow, read data output, read-side software reset FSM | Read-side ports, synchronized write Gray pointer; outputs the memory read address, input the memory read data | CLK-RD / RST-RD | Binary and Gray read pointer, flag registers |
+| `m_afifo_sync` | Synchronizer of a vector: one cell wrapper per bit | Input bits, destination clock and reset, synchronized bits | Destination domain | None (instances only) |
+| `m_afifo_cell_sync` | Wrapper of the technology synchronizer cell of one bit: bypass, two D-FF cells, or a 2-FF, 3-FF or 4-FF cell by `PARA_AFIFO_CELL_TYPE` | `i_clk_dst`, `i_rst_n_dst`, `i_d`, `o_q` (Section 14.4) | Destination domain | Library cell |
+| `m_afifo_mem` | FIFO storage, depth x data width, 1 write port, 1 read port | Write port (CLK-WR), read port (CLK-RD) | Write port CLK-WR, read port CLK-RD | Array or macro |
+| `m_afifo_ram_macro` | Wrapper of the library SRAM | Macro pins of Section 6.2 | CLK-WR and CLK-RD | Library macro |
 
 ### 5.2 Block diagram
 
 ![Block diagram of the asynchronous Gray FIFO: write side, read side and storage in the top frame (diagram spec: figures/afifo_diagram_spec.json). The Gray pointers and the software reset handshake cross through synchronizers inside the write and read modules](figures/afifo_block_diagram.svg)
 
-*Figure 5-1. Block diagram of the asynchronous Gray FIFO: write side, read side and storage in the top frame (diagram spec: figures/afifo_diagram_spec.json). The Gray pointers and the software reset handshake cross through synchronizers inside the write and read modules. Source: `figures/afifo_block_diagram.drawio` (draw.io, VLSIT library, drawn by `vlsit_spec_diagram.py`). The frame is the top module, the blocks are its instances, each connector is one interface with its mnemonic, and the two tables under the diagram in the source file describe the blocks and the interfaces.*
+*Figure 5-1. Block diagram of the asynchronous Gray FIFO: write side, read side and storage in the top frame (diagram spec: figures/afifo_diagram_spec.json). The Gray pointers and the software reset handshake cross through synchronizers inside the write and read modules. Source: `figures/afifo_block_diagram.drawio` (draw.io, library, drawn by `spec_diagram.py`). The frame is the top module, the blocks are its instances, each connector is one interface with its mnemonic, and the two tables under the diagram in the source file describe the blocks and the interfaces.*
 
 ### 5.3 Transaction and dataflow
 
-1. **Write:** the write domain accepts `i_wr_data` when `i_wr_en` = 1 and full = 0. The write module drives the memory write port of `m_vlsit_afifo_mem` (enable, address = low `LPARA_ADDR_W` bits of the binary write pointer, data), which stores the word. The binary pointer is incremented, its Gray code is registered, and the Gray pointer crosses to the read domain (CDC-001).
+1. **Write:** the write domain accepts `i_wr_data` when `i_wr_en` = 1 and full = 0. The write module drives the memory write port of `m_afifo_mem` (enable, address = low `LPARA_ADDR_W` bits of the binary write pointer, data), which stores the word. The binary pointer is incremented, its Gray code is registered, and the Gray pointer crosses to the read domain (CDC-001).
 2. **Visibility:** after S read-clock stages (S = stages of the selected cell, Section 10.3) the read domain sees the new write Gray pointer. Empty is updated from it.
 3. **Read:** `o_rd_data` always shows the word at the read address (show-ahead). The read domain accepts a read when `i_rd_en` = 1 and empty = 0. It increments the read pointer, so `o_rd_data` then shows the next word, and registers the Gray code. The Gray pointer crosses to the write domain (CDC-002).
 4. **Release:** after the synchronizer latency the write domain sees the new read pointer. Full is updated and the entry is available for a new write.
@@ -276,7 +276,7 @@ Port names follow REF-003. Widths use `LPARA_*` (Section 8). Every port of every
 | REG-GRAY | Registered level, internal | The Gray pointer register output. Changes by one bit at most at a clock edge. Crosses to the other domain through the synchronizer of that domain |
 | INT | Internal level | Combinational or registered interconnect between two blocks of the IP |
 
-**`m_vlsit_afifo_top`**: write side (CLK-WR)
+**`m_afifo_top`**: write side (CLK-WR)
 
 | Port | Dir | Width | Type | Function | Active / meaning | Reset / idle value | Sampling or update time |
 |---|---|---:|---|---|---|---|---|
@@ -286,12 +286,12 @@ Port names follow REF-003. Widths use `LPARA_*` (Section 8). Every port of every
 | `i_wr_data` | Input | `PARA_AFIFO_DATA_W` | LVL-DATA | Word to store | - | - | Captured at the edge where the write is accepted. Ignored otherwise |
 | `i_full_thr` | Input | `LPARA_PTR_W` | STATIC | Threshold of `o_full_thr` | Binary occupancy value | - | Used by combinational logic; shall not change while the FIFO is in use (CDC-004) |
 | `i_rst_n_sw` | Input | 1 | LVL-CTL | Software reset request, active-low (DEC-025). `i_rst_n_sw` = 0 starts the reset handshake. Writes are blocked from the cycle in which it is 0 (REQ-SRST-008). It may be a one-cycle low pulse or a longer low level (DEC-026). It is a synchronous control input, not an asynchronous reset: it is sampled at `i_clk_wr` and acts through the reset FSMs | Active-low | 1 (not asserted) | Sampled at the rising edge of `i_clk_wr`, synchronous to the write clock. Driven by a control register outside the IP |
-| `o_sw_rst_busy` | Output | 1 | REG-STS | Software reset busy (DEC-026): 1 from the cycle after the request is taken until the write FSM is back in RUN. Tells software when writes are possible again | Active-high | 0 | **Driven directly by a flip-flop** (`reg_sw_rst_busy` in `m_vlsit_afifo_wr`), with no combinational logic between the flop and the port. It is set at the clock edge where the write FSM leaves RUN and cleared at the clock edge where it returns to RUN, so it equals "write FSM not in RUN". Detail and waveforms: Section 10.7.7 |
+| `o_sw_rst_busy` | Output | 1 | REG-STS | Software reset busy (DEC-026): 1 from the cycle after the request is taken until the write FSM is back in RUN. Tells software when writes are possible again | Active-high | 0 | **Driven directly by a flip-flop** (`reg_sw_rst_busy` in `m_afifo_wr`), with no combinational logic between the flop and the port. It is set at the clock edge where the write FSM leaves RUN and cleared at the clock edge where it returns to RUN, so it equals "write FSM not in RUN". Detail and waveforms: Section 10.7.7 |
 | `o_full` | Output | 1 | LVL-STS | FIFO has no free entry (write view). Writes are rejected while it is 1 | Active-high | 0 | Combinational from the write pointer register and the synchronized read pointer. Falls late after a read (pessimistic). 1 while the write side is blocked by a software reset (DEC-027) (Section 10.7) |
 | `o_full_thr` | Output | 1 | LVL-STS | Occupancy estimate is greater than or equal to `i_full_thr` (REQ-FUNC-010) | Active-high | Combinational function of `i_full_thr` and the pointers | Combinational like `o_full` |
 | `o_overflow` | Output | 1 | PULSE | A write was requested while full and was dropped | Active-high | 0 | Registered. 1 for one write-clock cycle, in the cycle after the rejected request. Not sticky |
 
-**`m_vlsit_afifo_top`**: read side (CLK-RD)
+**`m_afifo_top`**: read side (CLK-RD)
 
 | Port | Dir | Width | Type | Function | Active / meaning | Reset / idle value | Sampling or update time |
 |---|---|---:|---|---|---|---|---|
@@ -304,30 +304,30 @@ Port names follow REF-003. Widths use `LPARA_*` (Section 8). Every port of every
 | `o_empty_thr` | Output | 1 | LVL-STS | Occupancy estimate is less than or equal to `i_empty_thr` (REQ-FUNC-010) | Active-high | Combinational function of `i_empty_thr` and the pointers | Combinational like `o_empty` |
 | `o_underflow` | Output | 1 | PULSE | A read was requested while empty and was dropped | Active-high | 0 | Registered. 1 for one read-clock cycle, in the cycle after the rejected request. Not sticky |
 
-**`m_vlsit_afifo_wr`** (CLK-WR): carries `i_clk_wr`, `i_rst_n_wr`, `i_wr_en`, `i_wr_data`, `i_full_thr`, `o_full`, `o_full_thr`, `o_overflow`, `i_rst_n_sw`, `o_sw_rst_busy` of the top with the same meaning, plus:
+**`m_afifo_wr`** (CLK-WR): carries `i_clk_wr`, `i_rst_n_wr`, `i_wr_en`, `i_wr_data`, `i_full_thr`, `o_full`, `o_full_thr`, `o_overflow`, `i_rst_n_sw`, `o_sw_rst_busy` of the top with the same meaning, plus:
 
 | Port | Dir | Width | Type | Function | Reset / idle value | Update time |
 |---|---|---|---|---|---|---|
-| `i_rd_gray` | Input | `LPARA_PTR_W` | REG-GRAY | Read Gray pointer from `m_vlsit_afifo_rd` (CLK-RD). Enters the read-pointer synchronizer inside this module (CDC-002) | - | Asynchronous to `i_clk_wr`; no logic before the first stage |
+| `i_rd_gray` | Input | `LPARA_PTR_W` | REG-GRAY | Read Gray pointer from `m_afifo_rd` (CLK-RD). Enters the read-pointer synchronizer inside this module (CDC-002) | - | Asynchronous to `i_clk_wr`; no logic before the first stage |
 | `o_wr_gray` | Output | `LPARA_PTR_W` | REG-GRAY | Write Gray pointer register, the launch register of CDC-001 | 0 | Updated at the write-clock edge that accepts a write |
 | `o_mem_wr_en` | Output | 1 | INT | Memory write enable: 1 when a write is accepted (`i_wr_en` = 1 and `o_full` = 0) | 0 | Combinational in the cycle of the accepted request; the memory stores at the same edge as the pointer |
 | `o_mem_wr_addr` | Output | `LPARA_ADDR_W` | INT | Memory write address: low bits of the binary write pointer | 0 | Register output |
 | `o_mem_wr_data` | Output | `PARA_AFIFO_DATA_W` | INT | Memory write data: copy of `i_wr_data` | - | Same cycle as `i_wr_data` |
 | `o_req_wr` | Output | 1 | REG-LVL | Software reset request register `req_wr`, the launch register of CDC-005 | 0 | Set by the write FSM in the cycle after it takes the request, cleared when it releases the request |
-| `i_ack_rd` | Input | 1 | REG-LVL | Software reset acknowledge from `m_vlsit_afifo_rd` (CLK-RD). Enters a 1-bit synchronizer inside this module (CDC-006) | - | Asynchronous to `i_clk_wr`; no logic before the first stage |
+| `i_ack_rd` | Input | 1 | REG-LVL | Software reset acknowledge from `m_afifo_rd` (CLK-RD). Enters a 1-bit synchronizer inside this module (CDC-006) | - | Asynchronous to `i_clk_wr`; no logic before the first stage |
 
-**`m_vlsit_afifo_rd`** (CLK-RD): carries `i_clk_rd`, `i_rst_n_rd`, `i_rd_en`, `i_empty_thr`, `o_rd_data`, `o_empty`, `o_empty_thr`, `o_underflow` of the top with the same meaning, plus:
+**`m_afifo_rd`** (CLK-RD): carries `i_clk_rd`, `i_rst_n_rd`, `i_rd_en`, `i_empty_thr`, `o_rd_data`, `o_empty`, `o_empty_thr`, `o_underflow` of the top with the same meaning, plus:
 
 | Port | Dir | Width | Type | Function | Reset / idle value | Update time |
 |---|---|---|---|---|---|---|
-| `i_wr_gray` | Input | `LPARA_PTR_W` | REG-GRAY | Write Gray pointer from `m_vlsit_afifo_wr` (CLK-WR). Enters the write-pointer synchronizer inside this module (CDC-001) | - | Asynchronous to `i_clk_rd`; no logic before the first stage |
+| `i_wr_gray` | Input | `LPARA_PTR_W` | REG-GRAY | Write Gray pointer from `m_afifo_wr` (CLK-WR). Enters the write-pointer synchronizer inside this module (CDC-001) | - | Asynchronous to `i_clk_rd`; no logic before the first stage |
 | `o_rd_gray` | Output | `LPARA_PTR_W` | REG-GRAY | Read Gray pointer register, the launch register of CDC-002 | 0 | Updated at the read-clock edge that accepts a read |
 | `o_mem_rd_addr` | Output | `LPARA_ADDR_W` | INT | Memory read address: low bits of the **next** read pointer (DEC-022) | 0 | Combinational function of `i_rd_en` and the empty flag; `i_rd_en` therefore has a path to the memory address |
 | `i_mem_rd_data` | Input | `PARA_AFIFO_DATA_W` | INT | Memory read data, registered in the memory (read latency 1). Drives `o_rd_data` | - | Valid after the read-clock edge that captured the address. There is no memory read enable: the storage is read in every read-clock cycle |
-| `i_req_wr` | Input | 1 | REG-LVL | Software reset request from `m_vlsit_afifo_wr` (CLK-WR). Enters a 1-bit synchronizer inside this module (CDC-005) | - | Asynchronous to `i_clk_rd`; no logic before the first stage |
+| `i_req_wr` | Input | 1 | REG-LVL | Software reset request from `m_afifo_wr` (CLK-WR). Enters a 1-bit synchronizer inside this module (CDC-005) | - | Asynchronous to `i_clk_rd`; no logic before the first stage |
 | `o_ack_rd` | Output | 1 | REG-LVL | Software reset acknowledge register `ack_rd`, the launch register of CDC-006 | 0 | Set in the same edge that resets the read pointer, cleared when the read side is released |
 
-**`m_vlsit_afifo_sync`** (instantiated in `m_vlsit_afifo_wr` and in `m_vlsit_afifo_rd`)
+**`m_afifo_sync`** (instantiated in `m_afifo_wr` and in `m_afifo_rd`)
 
 | Port | Dir | Width | Type | Function | Reset value | Update time |
 |---|---|---:|---|---|---|---|
@@ -336,7 +336,7 @@ Port names follow REF-003. Widths use `LPARA_*` (Section 8). Every port of every
 | `i_data` | Input | `PARA_AFIFO_SYNC_W` | REG-GRAY | Bits to synchronize. They come directly from a source-domain register | - | Asynchronous to `i_clk_dst`. No logic between the source register and the first stage |
 | `o_data` | Output | `PARA_AFIFO_SYNC_W` | LVL-STS | Output of the last stage, delayed by S destination edges (S = stages of the selected cell) (S, S+1, or S+2 edges after the change with the metastability model, Section 10.6.4) | `PARA_AFIFO_SYNC_RST_VAL` | Register output |
 
-**`m_vlsit_afifo_cell_sync`**
+**`m_afifo_cell_sync`**
 
 | Port | Dir | Width | Type | Function | Reset value |
 |---|---|---:|---|---|---|
@@ -345,7 +345,7 @@ Port names follow REF-003. Widths use `LPARA_*` (Section 8). Every port of every
 | `i_d` | Input | 1 | LVL-DATA | Cell input (one bit) | - |
 | `o_q` | Output | 1 | LVL-STS | Cell output (one bit): the input itself with option 0, otherwise the output of the last stage | `PARA_AFIFO_CELL_RST_VAL` (option 0: follows `i_d`) |
 
-**`m_vlsit_afifo_mem`** (instantiated in `m_vlsit_afifo_top`)
+**`m_afifo_mem`** (instantiated in `m_afifo_top`)
 
 | Port | Dir | Width | Type | Function | Reset value | Update time |
 |---|---|---:|---|---|---|---|
@@ -359,7 +359,7 @@ Port names follow REF-003. Widths use `LPARA_*` (Section 8). Every port of every
 
 The array has no reset (resetless storage, REF-003 SEQ-04).
 
-**`m_vlsit_afifo_ram_macro`** (RTL wrapper)
+**`m_afifo_ram_macro`** (RTL wrapper)
 
 | Port | Dir | Width | Type | Function | Active |
 |---|---|---:|---|---|---|
@@ -368,16 +368,16 @@ The array has no reset (resetless storage, REF-003 SEQ-04).
 | `i_wr_addr` | Input | `LPARA_ADDR_W` | LVL-DATA | Write address (macro `AW`) | - |
 | `i_wr_data` | Input | `PARA_AFIFO_DATA_W` | LVL-DATA | Write data (macro `DW`) | - |
 | `i_clk_rd` | Input | 1 | CLK | Read clock (macro `CLKR`) | Rising edge |
-| `i_rd_en_n` | Input | 1 | LVL-REQ | Read enable (macro `REB`). Tied to 0 by `m_vlsit_afifo_mem` | Active-low |
+| `i_rd_en_n` | Input | 1 | LVL-REQ | Read enable (macro `REB`). Tied to 0 by `m_afifo_mem` | Active-low |
 | `i_rd_addr` | Input | `LPARA_ADDR_W` | LVL-DATA | Read address (macro `AR`) | - |
 | `o_rd_data` | Output | `PARA_AFIFO_DATA_W` | LVL-DATA | Read data (macro `QR`), latency 1 | - |
 
-**Generic SRAM macro and its model `VLSIT_CELL_SRAM_1W1R`** (defined by the author, vendor-neutral, no datasheet needed). Pins: `CLKW`, `WEB`, `AW`, `DW`, `BWEB`, `CLKR`, `REB`, `AR`, `QR`.
+**Generic SRAM macro and its model `CELL_SRAM_1W1R`** (defined by the author, vendor-neutral, no datasheet needed). Pins: `CLKW`, `WEB`, `AW`, `DW`, `BWEB`, `CLKR`, `REB`, `AR`, `QR`.
 
 - Write: at the rising edge of `CLKW` with `WEB` = 0, each bit of `DW` whose `BWEB` bit is 0 is written to the word at `AW`. The wrapper ties `BWEB` to all zeros (whole-word write).
 - Read: at the rising edge of `CLKR` with `REB` = 0, `QR` shows the word at `AR` after the edge (read latency of 1 `CLKR` cycle). `QR` keeps its value while `REB` = 1.
-- A read and a write of the same address at the same time: the model `VLSIT_CELL_SRAM_1W1R` (DEC-041) returns the old word and the stored word is not corrupted. A real library macro may return an unknown value; the value is ignored because `o_empty` = 1 (Section 10.5).
-- The names are generic foundry-style names, not the pins of a specific vendor macro. The real macro is mapped in the body of the wrapper. `m_vlsit_afifo_ram_macro` instantiates `VLSIT_CELL_SRAM_1W1R` as `u_dont_touch_sram` and nothing else, in every flow (DEC-043). `VLSIT_CELL_SRAM_1W1R` is a synthesizable RTL model in `000_Common/rtl_cells` (DEC-041): the array is inferred as a memory, the write port is in the `CLKW` domain with the bit mask `BWEB`, and `QR` is a register of the `CLKR` domain. Its module, parameter, and pin names keep the style of a library macro and are exempt from the naming rule of REF-003.
+- A read and a write of the same address at the same time: the model `CELL_SRAM_1W1R` (DEC-041) returns the old word and the stored word is not corrupted. A real library macro may return an unknown value; the value is ignored because `o_empty` = 1 (Section 10.5).
+- The names are generic foundry-style names, not the pins of a specific vendor macro. The real macro is mapped in the body of the wrapper. `m_afifo_ram_macro` instantiates `CELL_SRAM_1W1R` as `u_dont_touch_sram` and nothing else, in every flow (DEC-043). `CELL_SRAM_1W1R` is a synthesizable RTL model in `000_Common/rtl_cells` (DEC-041): the array is inferred as a memory, the write port is in the `CLKW` domain with the bit mask `BWEB`, and `QR` is a register of the `CLKR` domain. Its module, parameter, and pin names keep the style of a library macro and are exempt from the naming rule of REF-003.
 
 ### 6.3 Protocol behavior
 
@@ -412,12 +412,12 @@ No interrupt output. Overflow and underflow are flags (Section 12). If an interr
 
 | Crossing ID | From → to | Signals | Structure | Reset handling | Constraints / verification |
 |---|---|---|---|---|---|
-| CDC-001 | CLK-WR → CLK-RD | Write Gray pointer, `LPARA_PTR_W` bits | Gray register in CLK-WR, then `m_vlsit_afifo_sync` in `m_vlsit_afifo_rd` (2/3/4 stages) | Synchronizer reset by `i_rst_n_rd`, reset value by `PARA_AFIFO_SYNC_RST_VAL` | EXC-001, CDC lint, SVA-002 |
-| CDC-002 | CLK-RD → CLK-WR | Read Gray pointer, `LPARA_PTR_W` bits | Gray register in CLK-RD, then `m_vlsit_afifo_sync` in `m_vlsit_afifo_wr` | Synchronizer reset by `i_rst_n_wr` | EXC-002, CDC lint, SVA-002 |
+| CDC-001 | CLK-WR → CLK-RD | Write Gray pointer, `LPARA_PTR_W` bits | Gray register in CLK-WR, then `m_afifo_sync` in `m_afifo_rd` (2/3/4 stages) | Synchronizer reset by `i_rst_n_rd`, reset value by `PARA_AFIFO_SYNC_RST_VAL` | EXC-001, CDC lint, SVA-002 |
+| CDC-002 | CLK-RD → CLK-WR | Read Gray pointer, `LPARA_PTR_W` bits | Gray register in CLK-RD, then `m_afifo_sync` in `m_afifo_wr` | Synchronizer reset by `i_rst_n_wr` | EXC-002, CDC lint, SVA-002 |
 | CDC-003 | CLK-WR (storage) → CLK-RD | Stored data read by the read domain | No synchronizer. Data is stable by the pointer protocol (Section 10.4) | None | EXC-003, SVA-004, CDC review |
 | CDC-004 | Configuration source → CLK-WR / CLK-RD | `i_full_thr`, `i_empty_thr`, `LPARA_PTR_W` bits each | None. They are treated as asynchronous inputs without a synchronizer, because they are static: written once before the FIFO is used and not changed while it is in use (DEC-017) | None | EXC-004; CDC waiver with this rationale |
-| CDC-005 | CLK-WR → CLK-RD | Software reset request `req_wr`, 1 bit | Register in CLK-WR, then `m_vlsit_afifo_sync` (width 1, 2/3/4 stages) in `m_vlsit_afifo_rd` | Synchronizer reset by `i_rst_n_rd`, reset value 0 | EXC-005, CDC lint |
-| CDC-006 | CLK-RD → CLK-WR | Software reset acknowledge `ack_rd`, 1 bit | Register in CLK-RD, then `m_vlsit_afifo_sync` (width 1) in `m_vlsit_afifo_wr` | Synchronizer reset by `i_rst_n_wr`, reset value 0 | EXC-006, CDC lint |
+| CDC-005 | CLK-WR → CLK-RD | Software reset request `req_wr`, 1 bit | Register in CLK-WR, then `m_afifo_sync` (width 1, 2/3/4 stages) in `m_afifo_rd` | Synchronizer reset by `i_rst_n_rd`, reset value 0 | EXC-005, CDC lint |
+| CDC-006 | CLK-RD → CLK-WR | Software reset acknowledge `ack_rd`, 1 bit | Register in CLK-RD, then `m_afifo_sync` (width 1) in `m_afifo_wr` | Synchronizer reset by `i_rst_n_wr`, reset value 0 | EXC-006, CDC lint |
 
 Rules: no combinational logic between the launch Gray register and the first synchronizer stage, nor between stages (REF-003 P28). Logic after the last stage (Gray to binary, compare) is allowed. The bundled-data assumption of CDC-003 is documented here and shall be waived with this rationale in the CDC tool.
 
@@ -462,8 +462,8 @@ The RTL has no elaboration check for illegal values (DEC-002 closed). `$clog2` m
 | Configuration | Parameter overrides | Features/interfaces | Expected hierarchy | Elaboration/lint/synthesis target |
 |---|---|---|---|---|
 | CFG-BASE | Defaults: `PARA_AFIFO_CELL_TYPE` = 2, `PARA_AFIFO_MEM_USE_MACRO` = 0 | RTL array, 2-FF cell | top → wr (sync, mem), rd (sync) | Elaborate, lint, synthesize |
-| CFG-CELL | `PARA_AFIFO_CELL_TYPE` = 1, 3, 4 | Other synchronizer cell | `m_vlsit_afifo_cell_sync` under each sync (one per bit) | Elaboration with the cell models |
-| CFG-MACRO | `PARA_AFIFO_MEM_USE_MACRO` = 1 | Library SRAM | `m_vlsit_afifo_ram_macro` under mem | Elaboration with the macro model |
+| CFG-CELL | `PARA_AFIFO_CELL_TYPE` = 1, 3, 4 | Other synchronizer cell | `m_afifo_cell_sync` under each sync (one per bit) | Elaboration with the cell models |
+| CFG-MACRO | `PARA_AFIFO_MEM_USE_MACRO` = 1 | Library SRAM | `m_afifo_ram_macro` under mem | Elaboration with the macro model |
 | CFG-FULL | `PARA_AFIFO_MEM_USE_MACRO` = 1 with any cell option | Library SRAM and cell | Both wrappers | Production |
 
 Illegal configurations are: depth not a power of 2, depth below 2, stage count outside 2..4, and option parameter outside 0..1. The IP does not check them (DEC-002 closed) and its behavior with an illegal value is undefined.
@@ -539,23 +539,23 @@ read request  : accepted from the cycle after o_empty = 0
 | Storage ID | Kind | Depth × width | Ports | Read latency | Write mask | Reset/init | ECC/parity | Implementation |
 |---|---|---|---|---|---|---|---|---|
 | MEM-001 | FIFO array | `PARA_AFIFO_DEPTH` × `PARA_AFIFO_DATA_W` | 1 write (CLK-WR), 1 read (read side) | 1 read-clock cycle (registered output, next-pointer address) | None (whole word) | None (resetless) | None | Inferred array (default) |
-| MEM-002 | Library SRAM | Same | 1 write, 1 read | 1 read-clock cycle | None (`BWEB` tied to 0) | None | None | Macro behind `m_vlsit_afifo_ram_macro` |
+| MEM-002 | Library SRAM | Same | 1 write, 1 read | 1 read-clock cycle | None (`BWEB` tied to 0) | None | None | Macro behind `m_afifo_ram_macro` |
 
-- Collision: a word that is valid (empty = 0) is never read while it is written, by the pointer protocol (Section 10.4). A read of an address that is being written can still happen while the FIFO is empty because the storage is read every cycle (DEC-022); the macro model `VLSIT_CELL_SRAM_1W1R` then returns the old word of that address (Section 6.2), and the value is not used because `o_empty` = 1. A real macro that returns an unknown value there is also acceptable.
+- Collision: a word that is valid (empty = 0) is never read while it is written, by the pointer protocol (Section 10.4). A read of an address that is being written can still happen while the FIFO is empty because the storage is read every cycle (DEC-022); the macro model `CELL_SRAM_1W1R` then returns the old word of that address (Section 6.2), and the value is not used because `o_empty` = 1. A real macro that returns an unknown value there is also acceptable.
 - Initialization: the content is undefined until written. Reads are accepted only after a write (empty = 0). `o_rd_data` may show an undefined value while the entry at the read pointer was never written.
 - Invalid addresses: not possible, the address is the low pointer bits.
 - The macro wrapper provides no DFT/BIST hook or bypass, because DFT is N/A (DEC-003). It must still present the show-ahead behavior of REQ-FUNC-017; the storage read is synchronous with the next-pointer address (DEC-022).
 
 ### 10.6 Waveforms
 
-This section is informative. It shows the behavior required by Sections 5, 6, 10, and 12 in detailed waveforms. The FIFO figures (10.6.2, 10.6.3, 10.6.5) are drawn from a simulation (Icarus Verilog) of the **real RTL** of this IP, `m_vlsit_afifo_top` with the files of `rtl`, `000_Common/rtl_lib`, and `000_Common/rtl_cells`, driven by the waveform testbench `waveforms/proto/tb_fifo_wave.sv` (not a verification testbench). The metastability figures (10.6.4) come from the demo `waveforms/proto/meta_demo.sv`, which has the same model as the simulation branch of `m_vlsit_afifo_cell_sync`. Every figure is an SVG file in `waveforms/`. Reproduction steps are in Section 10.6.6.
+This section is informative. It shows the behavior required by Sections 5, 6, 10, and 12 in detailed waveforms. The FIFO figures (10.6.2, 10.6.3, 10.6.5) are drawn from a simulation (Icarus Verilog) of the **real RTL** of this IP, `m_afifo_top` with the files of `rtl`, `000_Common/rtl_lib`, and `000_Common/rtl_cells`, driven by the waveform testbench `waveforms/proto/tb_fifo_wave.sv` (not a verification testbench). The metastability figures (10.6.4) come from the demo `waveforms/proto/meta_demo.sv`, which has the same model as the simulation branch of `m_afifo_cell_sync`. Every figure is an SVG file in `waveforms/`. Reproduction steps are in Section 10.6.6.
 
 #### 10.6.1 How to read the figures
 
 | Item | Value |
 |---|---|
 | Synchronous interfaces | Every input of the write interface (`i_wr_en`, `i_wr_data`) changes at a rising edge of `i_clk_wr`, and every input of the read interface (`i_rd_en`) at a rising edge of `i_clk_rd`: the testbench assigns them at the edge, so the design samples the new value at the **next** rising edge. The resets are asserted and released at a rising edge of their clock. The outputs change after a rising edge of their own clock (registers, pulses) or follow the registers combinationally (the flags). Each run is checked: the line "Check of the write/read interface inputs" under each event table counts the changes outside a rising edge, and it is 0 |
-| Configuration of 10.6.2 and 10.6.3 | `PARA_AFIFO_DEPTH` = 4, `PARA_AFIFO_DATA_W` = 8, S = 2 (`PARA_AFIFO_CELL_TYPE` = 2), simulated with `VLSIT_SYNTHESIS` defined, so the crossings are plain 2-FF cells and take exactly S destination edges (no metastability model) |
+| Configuration of 10.6.2 and 10.6.3 | `PARA_AFIFO_DEPTH` = 4, `PARA_AFIFO_DATA_W` = 8, S = 2 (`PARA_AFIFO_CELL_TYPE` = 2), simulated with `SYNTHESIS` defined, so the crossings are plain 2-FF cells and take exactly S destination edges (no metastability model) |
 | Clocks of 10.6.2 and 10.6.3 | `i_clk_wr` period 10 ns (rising edges at 5 + 10 k ns). `i_clk_rd` period 14 ns (rising edges at 7 + 14 k ns). The edges coincide every 70 ns |
 | Configuration of 10.6.5 | `PARA_AFIFO_DEPTH` = 8, `PARA_AFIFO_DATA_W` = 8, S = 2, both clocks with a period of 10 ns, the read clock 3 ns later than the write clock (rising edges at 5 + 10 k ns and 8 + 10 k ns) |
 | Thresholds | `i_full_thr` = 3 (6 in 10.6.5) and `i_empty_thr` = 1 (static) |
@@ -612,7 +612,7 @@ What the figures show:
 
 #### 10.6.3 Write and read with the SRAM macro (CFG-MACRO, `PARA_AFIFO_MEM_USE_MACRO` = 1)
 
-The macro waveforms show the macro pins of `VLSIT_CELL_SRAM_1W1R` (Section 6.2): `WEB` (active-low), `AW`, `DW`, `REB` (tied low), `AR` (next read pointer), `QR`. The macro has a read latency of 1 `CLKR` cycle.
+The macro waveforms show the macro pins of `CELL_SRAM_1W1R` (Section 6.2): `WEB` (active-low), `AW`, `DW`, `REB` (tied low), `AR` (next read pointer), `QR`. The macro has a read latency of 1 `CLKR` cycle.
 
 Figure 10.6-4: complete scenario.
 
@@ -647,11 +647,11 @@ Event table of Figures 10.6-4 to 10.6-6:
 Check of the write interface inputs: 0 change(s) of i_wr_en, i_wr_data outside a rising edge of the clock
 Check of the read interface inputs: 0 change(s) of i_rd_en outside a rising edge of the clock
 
-The two storage configurations give the same waveforms at every port and at the memory port: the macro model `VLSIT_CELL_SRAM_1W1R` is a registered read port like the array (read latency 1) and returns the old word when a read and a write of the same address happen at the same edge (DEC-041, DEC-043). The testbench shall ignore `o_rd_data` while `o_empty` = 1, and shall check that the value is never X when a read is accepted (SVA-004).
+The two storage configurations give the same waveforms at every port and at the memory port: the macro model `CELL_SRAM_1W1R` is a registered read port like the array (read latency 1) and returns the old word when a read and a write of the same address happen at the same edge (DEC-041, DEC-043). The testbench shall ignore `o_rd_data` while `o_empty` = 1, and shall check that the value is never X when a read is accepted (SVA-004).
 
 #### 10.6.4 Metastability model of the synchronizer (simulation branch, REQ-VER-001)
 
-The model is the branch of `m_vlsit_afifo_cell_sync` compiled when `VLSIT_SYNTHESIS` is not defined (Section 14.1, DEC-038); `m_vlsit_afifo_sync` and the other modules only instantiate the wrapper. It models the extra delay caused by metastability. Each bit of the synchronized vector is independent. When a bit changes at the input of the last stage, the model chooses, from a seed, an extra delay of 0, 1, or 2 destination cycles in mode 0 (single bit) or, in mode 1 (Gray bit, the mode used for the pointers; DEC-048), a one-cycle capture slip of the first stage that is only possible when the bit changed less than half a destination period before the edge. The figures below were drawn with mode 0. With 0 extra cycles the output equals the plain chain. If the input changes again while a change is pending, the pending value is replaced by the new input value and the delay restarts. The model is controlled by `+AFIFO_MSYNC_EN` (enable) and `+AFIFO_MSYNC_SEED` (seed). The figures use seed 1 and a source-domain period of 10 ns against a destination period of 14 ns. Every input change is launched at a rising edge of the source clock. The Gray pointer bits step through 000, 001, 011, 010, 110, 111, six source cycles apart. Bit 3 is a fast-toggling bit that is added only to show the replacement of a pending change: it toggles once per source cycle (10 ns, shorter than the destination period of 14 ns); it is not part of a pointer.
+The model is the branch of `m_afifo_cell_sync` compiled when `SYNTHESIS` is not defined (Section 14.1, DEC-038); `m_afifo_sync` and the other modules only instantiate the wrapper. It models the extra delay caused by metastability. Each bit of the synchronized vector is independent. When a bit changes at the input of the last stage, the model chooses, from a seed, an extra delay of 0, 1, or 2 destination cycles in mode 0 (single bit) or, in mode 1 (Gray bit, the mode used for the pointers; DEC-048), a one-cycle capture slip of the first stage that is only possible when the bit changed less than half a destination period before the edge. The figures below were drawn with mode 0. With 0 extra cycles the output equals the plain chain. If the input changes again while a change is pending, the pending value is replaced by the new input value and the delay restarts. The model is controlled by `+AFIFO_MSYNC_EN` (enable) and `+AFIFO_MSYNC_SEED` (seed). The figures use seed 1 and a source-domain period of 10 ns against a destination period of 14 ns. Every input change is launched at a rising edge of the source clock. The Gray pointer bits step through 000, 001, 011, 010, 110, 111, six source cycles apart. Bit 3 is a fast-toggling bit that is added only to show the replacement of a pending change: it toggles once per source cycle (10 ns, shorter than the destination period of 14 ns); it is not part of a pointer.
 
 Figure 10.6-7: S = 2 (`PARA_AFIFO_CELL_TYPE` = 2) (nominal latency 1 cycle after the first capturing edge, observed 1, 2, or 3).
 
@@ -1126,41 +1126,41 @@ REF-003 is the mandatory RTL authority. At minimum: one module per `.sv` file, t
 
 Project-specific consequences:
 
-- Synchronizer flip-flops and the technology cells exist only in `m_vlsit_afifo_cell_sync`; `m_vlsit_afifo_sync` contains only instances of it (CLK-02, HIE-07, DEC-039). The memory macro exists only in `m_vlsit_afifo_ram_macro`.
-- The metastability model is the branch of `m_vlsit_afifo_cell_sync` that is compiled when the macro `VLSIT_SYNTHESIS` is not defined; no other module contains it (DEC-038). It is a simulation model: it is written in professional SystemVerilog and is not bound by the RTL rules of REF-003 (DEC-001, DEC-021). The synthesis, lint, CDC, formal, and equivalence flows shall define `VLSIT_SYNTHESIS` (REQ-RTL-002); REF-003 P12 allows referencing a macro that is defined by the flow. The same macro selects the branches of `m_vlsit_afifo_cell_sync` only: with the macro it instantiates the library cells (the synthesizable stand-in models `VLSIT_CELL_SYNC_*` of `000_Common/rtl_cells` are used until the real library views exist); without it it contains the behavioral simulation model with the metastability model. `m_vlsit_afifo_ram_macro` has no branch and always instantiates `VLSIT_CELL_SRAM_1W1R`.
+- Synchronizer flip-flops and the technology cells exist only in `m_afifo_cell_sync`; `m_afifo_sync` contains only instances of it (CLK-02, HIE-07, DEC-039). The memory macro exists only in `m_afifo_ram_macro`.
+- The metastability model is the branch of `m_afifo_cell_sync` that is compiled when the macro `SYNTHESIS` is not defined; no other module contains it (DEC-038). It is a simulation model: it is written in professional SystemVerilog and is not bound by the RTL rules of REF-003 (DEC-001, DEC-021). The synthesis, lint, CDC, formal, and equivalence flows shall define `SYNTHESIS` (REQ-RTL-002); REF-003 P12 allows referencing a macro that is defined by the flow. The same macro selects the branches of `m_afifo_cell_sync` only: with the macro it instantiates the library cells (the synthesizable stand-in models `CELL_SYNC_*` of `000_Common/rtl_cells` are used until the real library views exist); without it it contains the behavioral simulation model with the metastability model. `m_afifo_ram_macro` has no branch and always instantiates `CELL_SRAM_1W1R`.
 - The flag, the Gray register, and the pointer registers are one-process-per-state elements with separate next-state logic.
-- The software reset FSMs are one-process-per-state elements with separate next-state logic; the state registers follow the FSM naming of REF-003, for example `reg_fsm_srst_current_state`. They live in `m_vlsit_afifo_wr` and `m_vlsit_afifo_rd` because the top has no logic (REQ-FUNC-011). The request and acknowledge synchronizers are instances of `m_vlsit_afifo_sync` with `PARA_AFIFO_SYNC_W` = 1. `o_sw_rst_busy` is the output of its own flip-flop `reg_sw_rst_busy` (REQ-SRST-018), not a decode of the FSM state.
-- Names: every name defined in the `m_vlsit_afifo_*` modules uses the abbreviations of REF-003 NAM-08 and stays at 30 characters or less (NAM-07).
+- The software reset FSMs are one-process-per-state elements with separate next-state logic; the state registers follow the FSM naming of REF-003, for example `reg_fsm_srst_current_state`. They live in `m_afifo_wr` and `m_afifo_rd` because the top has no logic (REQ-FUNC-011). The request and acknowledge synchronizers are instances of `m_afifo_sync` with `PARA_AFIFO_SYNC_W` = 1. `o_sw_rst_busy` is the output of its own flip-flop `reg_sw_rst_busy` (REQ-SRST-018), not a decode of the FSM state.
+- Names: every name defined in the `m_afifo_*` modules uses the abbreviations of REF-003 NAM-08 and stays at 30 characters or less (NAM-07).
 
 ### 14.2 RTL hierarchy
 
 | Module | Responsibility | Parent / instance | Clock/reset domains | Interface |
 |---|---|---|---|---|
-| `m_vlsit_afifo_top` | Structural wrapper | - | Both | Section 6.2 |
-| `m_vlsit_afifo_wr` | Write pointer, full, full threshold, overflow, write reset FSM | `m_vlsit_afifo_top` / `u_vlsit_afifo_wr` | CLK-WR | Section 6.2 |
-| `m_vlsit_afifo_rd` | Read pointer, empty, empty threshold, underflow, read reset FSM | `m_vlsit_afifo_top` / `u_vlsit_afifo_rd` | CLK-RD | Section 6.2 |
-| `m_vlsit_afifo_sync` | Synchronizer, one cell wrapper per bit | wr and rd / `u_sync_*` | Destination | Section 6.2 |
-| `m_vlsit_afifo_cell_sync` | Technology cell wrapper (one per synchronized bit) | `m_vlsit_afifo_sync` / `u_vlsit_afifo_cell_sync` (inside `gen_bit_cell`) | Destination | Section 14.4 |
-| `m_vlsit_afifo_mem` | FIFO array | `m_vlsit_afifo_top` / `u_vlsit_afifo_mem` | CLK-WR (write port), CLK-RD (read port) | Section 6.2 |
-| `m_vlsit_afifo_ram_macro` | SRAM wrapper | `m_vlsit_afifo_mem` / `u_vlsit_afifo_ram_macro` | CLK-WR and CLK-RD | Section 6.2 |
+| `m_afifo_top` | Structural wrapper | - | Both | Section 6.2 |
+| `m_afifo_wr` | Write pointer, full, full threshold, overflow, write reset FSM | `m_afifo_top` / `u_afifo_wr` | CLK-WR | Section 6.2 |
+| `m_afifo_rd` | Read pointer, empty, empty threshold, underflow, read reset FSM | `m_afifo_top` / `u_afifo_rd` | CLK-RD | Section 6.2 |
+| `m_afifo_sync` | Synchronizer, one cell wrapper per bit | wr and rd / `u_sync_*` | Destination | Section 6.2 |
+| `m_afifo_cell_sync` | Technology cell wrapper (one per synchronized bit) | `m_afifo_sync` / `u_afifo_cell_sync` (inside `gen_bit_cell`) | Destination | Section 14.4 |
+| `m_afifo_mem` | FIFO array | `m_afifo_top` / `u_afifo_mem` | CLK-WR (write port), CLK-RD (read port) | Section 6.2 |
+| `m_afifo_ram_macro` | SRAM wrapper | `m_afifo_mem` / `u_afifo_ram_macro` | CLK-WR and CLK-RD | Section 6.2 |
 
 **Source folders (DEC-044, DEC-046).** The FIFO logic is in the folder `rtl` of this IP. The library wrappers and the example cells are shared library RTL: they are in the common folder `common_rtl/000_Common`, and every later library wrapper, cell, or macro model of any IP is written there. Each folder has its own `filelist.f`.
 
 | Folder | Content | Role |
 |---|---|---|
-| `001_AsyncGrayFIFO/rtl` | `m_vlsit_afifo_top`, `m_vlsit_afifo_wr`, `m_vlsit_afifo_rd`, `m_vlsit_afifo_mem`, `m_vlsit_afifo_sync` | The FIFO logic and its structure |
-| `000_Common/rtl_lib` | `m_vlsit_afifo_cell_sync`, `m_vlsit_afifo_ram_macro` | The only modules that name library cells and the SRAM macro; the part to adapt when real library cells are mapped (REQ-RTL-001) |
-| `000_Common/rtl_cells` | `VLSIT_CELL_SYNC_*` cells and `VLSIT_CELL_SRAM_1W1R` | Example stand-ins of the library cells and macro (DEC-040, DEC-041, DEC-042); replaced by the library views |
+| `001_AsyncGrayFIFO/rtl` | `m_afifo_top`, `m_afifo_wr`, `m_afifo_rd`, `m_afifo_mem`, `m_afifo_sync` | The FIFO logic and its structure |
+| `000_Common/rtl_lib` | `m_afifo_cell_sync`, `m_afifo_ram_macro` | The only modules that name library cells and the SRAM macro; the part to adapt when real library cells are mapped (REQ-RTL-001) |
+| `000_Common/rtl_cells` | `CELL_SYNC_*` cells and `CELL_SRAM_1W1R` | Example stand-ins of the library cells and macro (DEC-040, DEC-041, DEC-042); replaced by the library views |
 
-The synthesis and lint filelist is the union of the three, with `VLSIT_SYNTHESIS` defined; the example `lint/filelist_lint.f` shows the order and the relative paths (`../../000_Common/...`).
+The synthesis and lint filelist is the union of the three, with `SYNTHESIS` defined; the example `lint/filelist_lint.f` shows the order and the relative paths (`../../000_Common/...`).
 
-Instance names follow `u_<function>` with `m_` removed (REF-003 NAM). Where NAM-07 would exceed 30 characters, shorten the function part with NAM-08. The top state owners are `m_vlsit_afifo_wr` and `m_vlsit_afifo_rd`; the top has no logic.
+Instance names follow `u_<function>` with `m_` removed (REF-003 NAM). Where NAM-07 would exceed 30 characters, shorten the function part with NAM-08. The top state owners are `m_afifo_wr` and `m_afifo_rd`; the top has no logic.
 
 ### 14.3 Synthesis assumptions
 
 | Item | Value / source |
 |---|---|
-| Top / source file list | `m_vlsit_afifo_top`; one file per module, with `VLSIT_SYNTHESIS` defined. The synthesizable example cells and the SRAM macro model `VLSIT_CELL_SRAM_1W1R` of `000_Common/rtl_cells` (stand-ins for the library cells and the macro) are in the filelist until the real ones are supplied |
+| Top / source file list | `m_afifo_top`; one file per module, with `SYNTHESIS` defined. The synthesizable example cells and the SRAM macro model `CELL_SRAM_1W1R` of `000_Common/rtl_cells` (stand-ins for the library cells and the macro) are in the filelist until the real ones are supplied |
 | Frontend version and options | N/A (not specified) |
 | Parameters/configuration | CFG-BASE defaults; the other configurations of Section 8 |
 | Libraries/corners | N/A (not specified) |
@@ -1169,19 +1169,19 @@ Instance names follow `u_<function>` with `m_` removed (REF-003 NAM). Where NAM-
 
 ### 14.4 Technology synchronizer cell (example models)
 
-No library cell is available, so the synchronizer uses **example** cells (DEC-011, DEC-037). The granularity is one cell wrapper `m_vlsit_afifo_cell_sync` per synchronized bit; the wrapper holds the whole chain of that bit.
+No library cell is available, so the synchronizer uses **example** cells (DEC-011, DEC-037). The granularity is one cell wrapper `m_afifo_cell_sync` per synchronized bit; the wrapper holds the whole chain of that bit.
 
-- `m_vlsit_afifo_sync` instantiates `PARA_AFIFO_SYNC_W` wrappers, one per bit (`gen_bit_cell`), with `PARA_AFIFO_CELL_TYPE` and the reset flavour of the bit, in both branches of `VLSIT_SYNTHESIS`, and nothing else (DEC-039). Input bit `i_data[i]` goes to `i_d` and `o_q` is `o_data[i]`.
-- `m_vlsit_afifo_cell_sync` has the parameters `PARA_AFIFO_CELL_RST_VAL` (0 = cells with asynchronous reset to 0, suffix RN; 1 = cells with asynchronous set to 1, suffix SN) and `PARA_AFIFO_CELL_TYPE`. Its pins are `i_clk_dst`, `i_rst_n_dst`, `i_d`, `o_q`.
-- The example cell models are synthesizable RTL, one module per file in `000_Common/rtl_cells`, and follow the RTL rules except the names (DEC-040, DEC-042). Their pins are the usual library-cell pins `CK`, `RN` (RN cells) or `SN` (SN cells), `D`, and `Q`, which are exempt from the naming rule. When real library cells are available, only the body of `m_vlsit_afifo_cell_sync` (cell names and pin mapping) changes.
+- `m_afifo_sync` instantiates `PARA_AFIFO_SYNC_W` wrappers, one per bit (`gen_bit_cell`), with `PARA_AFIFO_CELL_TYPE` and the reset flavour of the bit, in both branches of `SYNTHESIS`, and nothing else (DEC-039). Input bit `i_data[i]` goes to `i_d` and `o_q` is `o_data[i]`.
+- `m_afifo_cell_sync` has the parameters `PARA_AFIFO_CELL_RST_VAL` (0 = cells with asynchronous reset to 0, suffix RN; 1 = cells with asynchronous set to 1, suffix SN) and `PARA_AFIFO_CELL_TYPE`. Its pins are `i_clk_dst`, `i_rst_n_dst`, `i_d`, `o_q`.
+- The example cell models are synthesizable RTL, one module per file in `000_Common/rtl_cells`, and follow the RTL rules except the names (DEC-040, DEC-042). Their pins are the usual library-cell pins `CK`, `RN` (RN cells) or `SN` (SN cells), `D`, and `Q`, which are exempt from the naming rule. When real library cells are available, only the body of `m_afifo_cell_sync` (cell names and pin mapping) changes.
 
-| `PARA_AFIFO_CELL_TYPE` | Synthesis branch (with `VLSIT_SYNTHESIS`) | Stages | Simulation branch (without the macro) |
+| `PARA_AFIFO_CELL_TYPE` | Synthesis branch (with `SYNTHESIS`) | Stages | Simulation branch (without the macro) |
 |---|---|---:|---|
 | 0 | No cell: `assign o_q = i_d` (bypass) | 0 | `assign o_q = i_d` |
-| 1 | Two cells `VLSIT_CELL_SYNC_DFF_RN` (or `_SN`) in series | 2 | A 2-flop chain with the metastability model |
-| 2 | One cell `VLSIT_CELL_SYNC_2FF_RN` (or `_SN`) | 2 | A 2-flop chain with the metastability model |
-| 3 | One cell `VLSIT_CELL_SYNC_3FF_RN` (or `_SN`) | 3 | A 3-flop chain with the metastability model |
-| 4 | One cell `VLSIT_CELL_SYNC_4FF_RN` (or `_SN`) | 4 | A 4-flop chain with the metastability model |
+| 1 | Two cells `CELL_SYNC_DFF_RN` (or `_SN`) in series | 2 | A 2-flop chain with the metastability model |
+| 2 | One cell `CELL_SYNC_2FF_RN` (or `_SN`) | 2 | A 2-flop chain with the metastability model |
+| 3 | One cell `CELL_SYNC_3FF_RN` (or `_SN`) | 3 | A 3-flop chain with the metastability model |
+| 4 | One cell `CELL_SYNC_4FF_RN` (or `_SN`) | 4 | A 4-flop chain with the metastability model |
 
 A value above 4 is illegal; the wrapper then gives the option 4 cell and the behavior is undefined (DEC-002). Every flop of a model resets to the reset value bit.
 
@@ -1190,7 +1190,7 @@ A value above 4 is illegal; the wrapper then gives the option 4 cell and the beh
 Example cell models (synthesizable RTL, one module per file in `000_Common/rtl_cells`). The 2-, 3- and 4-FF cells are the same shift chain with `LPARA_CELL_STAGE` = 2, 3 or 4, and the SN cells set to 1 instead of resetting to 0. Two examples:
 
 ~~~systemverilog
-module VLSIT_CELL_SYNC_DFF_RN (
+module CELL_SYNC_DFF_RN (
   input wire CK,
   input wire RN,
   input wire D,
@@ -1206,7 +1206,7 @@ module VLSIT_CELL_SYNC_DFF_RN (
   assign Q = reg_q;
 endmodule
 
-module VLSIT_CELL_SYNC_3FF_SN #(
+module CELL_SYNC_3FF_SN #(
   localparam logic [31:0] LPARA_CELL_STAGE = 3
 ) (
   input wire CK,
@@ -1225,13 +1225,13 @@ module VLSIT_CELL_SYNC_3FF_SN #(
 endmodule
 ~~~
 
-The synthesis branch of the wrapper belongs to the branch compiled with `VLSIT_SYNTHESIS` defined; it instantiates the cells of `000_Common/rtl_cells`, named `u_dont_touch_<function>` (REQ-RTL-003). The simulation branch of the wrapper (branch without the macro) does not use the example cells: it contains the metastability model, one chain of 2, 2, 3 or 4 flops per option with the random extra latency of REQ-VER-001, and the bypass for the option 0. The synthesis branch is verified in simulations that define `VLSIT_SYNTHESIS` for each option (TEST-009). The simulation branch of the wrapper is verified alone for each option (latency 0, 2, 2, 3, 4 and the reset value).
+The synthesis branch of the wrapper belongs to the branch compiled with `SYNTHESIS` defined; it instantiates the cells of `000_Common/rtl_cells`, named `u_dont_touch_<function>` (REQ-RTL-003). The simulation branch of the wrapper (branch without the macro) does not use the example cells: it contains the metastability model, one chain of 2, 2, 3 or 4 flops per option with the random extra latency of REQ-VER-001, and the bypass for the option 0. The synthesis branch is verified in simulations that define `SYNTHESIS` for each option (TEST-009). The simulation branch of the wrapper is verified alone for each option (latency 0, 2, 2, 3, 4 and the reset value).
 
 ## 15. Verification specification
 
 ### 15.1 Scope and strategy
 
-Block simulation with a scoreboard (reference queue), formal checks of the pointer and flag logic, CDC/RDC analysis, lint, and synthesis checks. Simulation uses the metastability model (REQ-VER-001) and the macro model `VLSIT_CELL_SRAM_1W1R` (REQ-VER-002). Seeds are logged for every random run, and every failing seed shall be reproducible. The environment is a self-checking SystemVerilog testbench without UVM (author's choice, DEC-015); the models use only constructs supported by the reference simulator, which is named when the models are implemented. Configurations: CFG-BASE, CFG-CELL, CFG-MACRO, CFG-FULL; depth 2, 4, and a large depth; S = 2, 3, 4; data widths 1 and wide.
+Block simulation with a scoreboard (reference queue), formal checks of the pointer and flag logic, CDC/RDC analysis, lint, and synthesis checks. Simulation uses the metastability model (REQ-VER-001) and the macro model `CELL_SRAM_1W1R` (REQ-VER-002). Seeds are logged for every random run, and every failing seed shall be reproducible. The environment is a self-checking SystemVerilog testbench without UVM (author's choice, DEC-015); the models use only constructs supported by the reference simulator, which is named when the models are implemented. Configurations: CFG-BASE, CFG-CELL, CFG-MACRO, CFG-FULL; depth 2, 4, and a large depth; S = 2, 3, 4; data widths 1 and wide.
 
 ### 15.2 Requirement-based test plan
 
@@ -1245,8 +1245,8 @@ Block simulation with a scoreboard (reference queue), formal checks of the point
 | TEST-006 | REQ-FUNC-001, REQ-CLK-001 | Random clock ratios (write faster, read faster, equal, with phase drift) | No data error, no flag error | Random | All |
 | TEST-007 | REQ-FUNC-013 | S = 2, 3, 4 | Flag latency = S destination edges | Directed | All |
 | TEST-008 | REQ-VER-001 | Enable the metastability model | Output changes at edge S, S+1, S+2 on each bit; no data error; flags never optimistic | Random | All |
-| TEST-009 | REQ-FUNC-014, REQ-VER-003 | FIFO with each `PARA_AFIFO_CELL_TYPE` option 1 to 4 in both branches of `VLSIT_SYNTHESIS`, both reset flavours; the wrapper alone for options 0 to 4 in both branches (latency 0, 2, 2, 3, 4 and reset value) | Same behavior as the RTL branch; wrapper latency and reset value as listed | Directed + random | CFG-CELL |
-| TEST-010 | REQ-FUNC-016, REQ-VER-002 | Macro configuration with the model `VLSIT_CELL_SRAM_1W1R`, in both branches of `VLSIT_SYNTHESIS` | Same behavior as the RTL array | Directed + random | CFG-MACRO |
+| TEST-009 | REQ-FUNC-014, REQ-VER-003 | FIFO with each `PARA_AFIFO_CELL_TYPE` option 1 to 4 in both branches of `SYNTHESIS`, both reset flavours; the wrapper alone for options 0 to 4 in both branches (latency 0, 2, 2, 3, 4 and reset value) | Same behavior as the RTL branch; wrapper latency and reset value as listed | Directed + random | CFG-CELL |
+| TEST-010 | REQ-FUNC-016, REQ-VER-002 | Macro configuration with the model `CELL_SRAM_1W1R`, in both branches of `SYNTHESIS` | Same behavior as the RTL array | Directed + random | CFG-MACRO |
 | TEST-011 | REQ-FUNC-007, REQ-PARAM-003 | Review of the configuration list used by the testbench | Only legal values are used; no elaboration check expected | Inspection | All |
 | TEST-012 | REQ-FUNC-002 | Observe the Gray pointers | One bit changes per cycle | Assertion + formal | All |
 | TEST-013 | REQ-FUNC-003 | Write and read in the same cycle and with wrap-around of the pointers | No error | Random | All |
@@ -1255,7 +1255,7 @@ Block simulation with a scoreboard (reference queue), formal checks of the point
 | TEST-016 | REQ-RTL-001 | Lint | Rules of REF-003, no latch, no comb loop, no tab | Lint | All |
 | TEST-017 | REQ-CLK-002 | CDC analysis | Only the approved crossings; no logic before or between sync stages | CDC | All |
 | TEST-018 | REQ-PD-001 | STA with the delivered SDC | Constraints applied, exceptions consistent | STA | All |
-| TEST-019 | REQ-RTL-002, REQ-VER-001 | Build `m_vlsit_afifo_sync`, `m_vlsit_afifo_cell_sync`, and `m_vlsit_afifo_ram_macro` with and without `VLSIT_SYNTHESIS` | With the macro the synthesizable branch runs and passes the full regression; without it the model runs | Directed | All |
+| TEST-019 | REQ-RTL-002, REQ-VER-001 | Build `m_afifo_sync`, `m_afifo_cell_sync`, and `m_afifo_ram_macro` with and without `SYNTHESIS` | With the macro the synthesizable branch runs and passes the full regression; without it the model runs | Directed | All |
 | TEST-020 | REQ-SRST-001..012 | Software reset with the FIFO empty, partially filled, and full | Handshake order, pointers 0, empty = 1, full = 0 after release, read released before write | Directed | All |
 | TEST-021 | REQ-SRST-003, REQ-SRST-008, REQ-SRST-013, REQ-SRST-017 | Software reset under random traffic on both sides, `i_rst_n_sw` width 1 to 12 cycles, several clock ratios, scoreboard | No access accepted while blocked; no data error; no deadlock | Constrained random | All |
 | TEST-022 | REQ-SRST-013, REQ-VER-001 | The same with the metastability model and several seeds | Sequence completes; flush check never violated | Random | All |
@@ -1338,12 +1338,12 @@ Max transition, max capacitance, max fanout, and driving-cell assumptions: N/A (
 
 | Exception ID | Type / SDC command | From | Through | To | Value and setup/hold/min/max meaning | Mode / condition | Technical rationale |
 |---|---|---|---|---|---|---|---|
-| EXC-001 | `set_max_delay -datapath_only` | Write Gray pointer register bits (CLK-WR) | None | First synchronizer stage D pins in `m_vlsit_afifo_rd` | 0.9 x the period of `i_clk_wr` | All | The crossing is asynchronous; a bound shorter than one source period guarantees that a pointer transition completes before the next one is launched, because consecutive transitions are at least one source period apart. The destination, at any frequency, therefore sees only valid Gray values (DEC-023) |
-| EXC-002 | `set_max_delay -datapath_only` | Read Gray pointer register bits (CLK-RD) | None | First synchronizer stage D pins in `m_vlsit_afifo_wr` | 0.9 x the period of `i_clk_rd` | All | Same as EXC-001, opposite direction |
+| EXC-001 | `set_max_delay -datapath_only` | Write Gray pointer register bits (CLK-WR) | None | First synchronizer stage D pins in `m_afifo_rd` | 0.9 x the period of `i_clk_wr` | All | The crossing is asynchronous; a bound shorter than one source period guarantees that a pointer transition completes before the next one is launched, because consecutive transitions are at least one source period apart. The destination, at any frequency, therefore sees only valid Gray values (DEC-023) |
+| EXC-002 | `set_max_delay -datapath_only` | Read Gray pointer register bits (CLK-RD) | None | First synchronizer stage D pins in `m_afifo_wr` | 0.9 x the period of `i_clk_rd` | All | Same as EXC-001, opposite direction |
 | EXC-003 | `set_max_delay -datapath_only` | Storage elements (CLK-WR flops) or the macro output | Read path of the storage | Storage output register D pins (CLK-RD) | 1 x the period of `i_clk_rd` (the receiving clock) | All | Bundled data of CDC-003, stable by the pointer protocol; the bound is less than or equal to one `i_clk_rd` period so that a re-captured word is clean (Section 10.4) |
 | EXC-004 | `set_false_path` | Ports `i_full_thr`, `i_empty_thr` | None | All endpoints | Excluded from timing analysis | All | The inputs are static configuration, written once before use and not changed while the FIFO is in use; no timing relationship with `i_clk_wr` or `i_clk_rd` exists in operation |
-| EXC-005 | `set_max_delay -datapath_only` | `req_wr` register (CLK-WR) | None | First stage D pin of the request synchronizer in `m_vlsit_afifo_rd` | 0.9 x the period of `i_clk_wr` (DEC-033) | All | Same rationale as EXC-001 for a 1-bit level |
-| EXC-006 | `set_max_delay -datapath_only` | `ack_rd` register (CLK-RD) | None | First stage D pin of the acknowledge synchronizer in `m_vlsit_afifo_wr` | 0.9 x the period of `i_clk_rd` (DEC-033) | All | Same rationale as EXC-002 for a 1-bit level |
+| EXC-005 | `set_max_delay -datapath_only` | `req_wr` register (CLK-WR) | None | First stage D pin of the request synchronizer in `m_afifo_rd` | 0.9 x the period of `i_clk_wr` (DEC-033) | All | Same rationale as EXC-001 for a 1-bit level |
+| EXC-006 | `set_max_delay -datapath_only` | `ack_rd` register (CLK-RD) | None | First stage D pin of the acknowledge synchronizer in `m_afifo_wr` | 0.9 x the period of `i_clk_rd` (DEC-033) | All | Same rationale as EXC-002 for a 1-bit level |
 
 Do not use a whole-domain `set_false_path` or an unqualified `set_clock_groups -asynchronous` for the two clocks: it would also hide the crossings above from the bounded-delay checks. If `set_clock_groups` is the project policy, the bounded-delay constraints and the CDC analysis shall cover the crossings separately. Illustrative forms (replace the placeholders, confirm the syntax for the tool and version):
 
@@ -1478,16 +1478,16 @@ set_max_delay <bound> -datapath_only \
 | DEC-010 | Each synchronizer bit has its own reset value (vector). | Requester | Section 8 |
 | DEC-011 | No library cell exists. The author creates example cell models, two flavours (asynchronous reset to 0, asynchronous set to 1), pins as in Section 14.4. The cell options are extended by DEC-037. | Requester | Section 14.4, REQ-VER-003 |
 | DEC-012 | The model randomizes the latency of each bit independently. The latency is counted in cycles after the first capturing edge, nominal S-1, with 0, 1, or 2 extra cycles, i.e. S-1, S, S+1 (S = 2: 1, 2, 3; S = 3: 2, 3, 4; S = 4: 3, 4, 5); in edges from the input change the output changes at edge S, S+1, or S+2. If the input changes again during the delay, the new value replaces the pending change and the delay restarts. The model is controlled by plusargs (seed, enable); the plusarg names are the author's choice. | Requester ("as proposed") | REQ-VER-001, Section 10.4 |
-| DEC-013 | The SRAM wrapper and model implement a generic foundry-style one-write-port, one-read-port interface defined by the author (Section 6.2). No vendor datasheet is required. | Requester | `m_vlsit_afifo_ram_macro`, REQ-VER-002 |
+| DEC-013 | The SRAM wrapper and model implement a generic foundry-style one-write-port, one-read-port interface defined by the author (Section 6.2). No vendor datasheet is required. | Requester | `m_afifo_ram_macro`, REQ-VER-002 |
 | DEC-014 | The FIFO array is a separate module, modelled as an SRAM with one write port and one read port so that it can be replaced by an ASIC SRAM macro, and it is instantiated in the top. The top therefore instantiates the write module, the read module, and the array module (this replaces the earlier wording that the top calls only two modules and that the array is called in the write module). | Requester | REQ-FUNC-011, REQ-FUNC-015, REQ-CLK-004, Section 5 |
-| DEC-015 | `document_id` = `VLSIT-AFIFO-SPEC`; verification is a self-checking SystemVerilog testbench without UVM (author's choice as delegated). Technology, libraries, frequency, area, power, MTBF, and synthesis frontend are N/A (not specified). | Requester ("N/A") | Header, Sections 13, 14, 15, 17 |
+| DEC-015 | `document_id` = `AFIFO-SPEC`; verification is a self-checking SystemVerilog testbench without UVM (author's choice as delegated). Technology, libraries, frequency, area, power, MTBF, and synthesis frontend are N/A (not specified). | Requester ("N/A") | Header, Sections 13, 14, 15, 17 |
 | DEC-016 | The full, empty, and threshold flags are combinational from the synchronized pointers. Throughput and minimum-depth targets are N/A. | Requester | REQ-FUNC-018, Section 10.3 |
 | DEC-019 | `$clog2` may be used in the RTL for the derived widths. | Requester | Section 8 |
 | DEC-017 | Timing bounds. EXC-001: `set_max_delay` of 0.9 x the period of the write clock for the write pointer. EXC-002: 0.9 x the period of the read clock for the read pointer. EXC-003: `set_max_delay` of 1 x the period of the receiving (read) clock for the data path between the write and read domains. The static threshold inputs are treated as asynchronous inputs without a synchronizer and excluded from timing by a false path (EXC-004, CDC-004). No `set_min_delay` is required. | Requester | Section 17.1.3 |
 | DEC-018 | The timing exception of the read data path is `set_max_delay` of 1 x the period of the receiving (read) clock (EXC-003); decided together with DEC-017. | Requester | Section 17.1.3 |
 | DEC-020 | The overflow and underflow pulses are registered and appear in the cycle after the rejected request. | Requester | Sections 6.2, 12 |
-| DEC-021 | The macro `VLSIT_SYNTHESIS` (standard spelling) selects the branches of `m_vlsit_afifo_sync`, `m_vlsit_afifo_cell_sync`, and `m_vlsit_afifo_ram_macro`. The branch with the macro is the synthesizable model; the branch without it is the simulation model. A simulation defines the macro to run the synthesizable branch. The synthesis and analysis flows define it. | Requester | REQ-VER-001, REQ-VER-002, REQ-VER-003, REQ-RTL-002, Section 14.1 |
-| DEC-024 | The macro name is `VLSIT_SYNTHESIS`. Its scope is `m_vlsit_afifo_sync`, `m_vlsit_afifo_cell_sync`, and `m_vlsit_afifo_ram_macro`. | Requester | REQ-RTL-002 |
+| DEC-021 | The macro `SYNTHESIS` (standard spelling) selects the branches of `m_afifo_sync`, `m_afifo_cell_sync`, and `m_afifo_ram_macro`. The branch with the macro is the synthesizable model; the branch without it is the simulation model. A simulation defines the macro to run the synthesizable branch. The synthesis and analysis flows define it. | Requester | REQ-VER-001, REQ-VER-002, REQ-VER-003, REQ-RTL-002, Section 14.1 |
+| DEC-024 | The macro name is `SYNTHESIS`. Its scope is `m_afifo_sync`, `m_afifo_cell_sync`, and `m_afifo_ram_macro`. | Requester | REQ-RTL-002 |
 | DEC-022 | (a) Both branches use a synchronous storage read. The read module drives the address of the next read pointer, the storage is read every read-clock cycle, and `o_rd_data` is the storage output. The RTL array has a read register clocked by `i_clk_rd`. There is no memory read enable. | Requester | REQ-FUNC-017, Section 6.2, MEM-001, MEM-002 |
 | DEC-023 | The `set_max_delay` bound relative to the source clock is correct and preserves the Gray property. Consecutive pointer transitions are at least one source period apart and each path is bounded below one source period, so a transition completes before the next begins and the destination sees only valid Gray values at any frequency. No further skew constraint is needed. (The author's earlier concern about the destination period is withdrawn.) | Requester | EXC-001, EXC-002 |
 | DEC-025 | The software reset input is **`i_rst_n_sw`**, an **active-low** level (0 = reset requested), synchronous to the write clock `i_clk_wr`. Idle value 1. It is a control input sampled at the clock, not an asynchronous reset. (The author had proposed active-high `i_sw_rst`; the requester chose active-low and the name `i_sw_reset_n`. The naming rules fix the final spelling: NAM-08 abbreviates "reset" to "rst", and the naming table requires an active-low reset input to be `i_rst_n_<domain>`, so the input is `i_rst_n_sw` ("sw" = software reset source, in the write clock domain) and the busy output is `o_sw_rst_busy`.) | Requester | REQ-SRST-001, Sections 6.2, 7.3, 10.7 |
@@ -1502,18 +1502,18 @@ set_max_delay <bound> -datapath_only \
 | DEC-034 | The flush check is kept: a side is released only when the synchronized pointer of the other side is 0. | Requester ("as proposed") | REQ-SRST-010, Section 10.7.3 |
 | DEC-035 | The software reset does not clear the storage; only the pointers and flags are reset. | Requester ("as proposed") | REQ-SRST-014 |
 | DEC-036 | Both clocks run during the whole software reset; there is no timeout (ASM-006). | Requester ("as proposed") | ASM-006, CC-09 |
-| DEC-037 | The cell wrapper selects its cell by `PARA_AFIFO_CELL_TYPE`: 0 bypass, 1 two D-FF cells in series, 2 one 2-FF cell, 3 one 3-FF cell, 4 one 4-FF cell; the simulation branch has one model per option with the same function. The cell names are the author's choice on the requester's delegation: `VLSIT_CELL_SYNC_DFF_*`, `VLSIT_CELL_SYNC_2FF_*`, `VLSIT_CELL_SYNC_3FF_*`, `VLSIT_CELL_SYNC_4FF_*`. The author also chose, and the requester accepted by decision DEC-039: one wrapper per bit in the synchronizer; default option 2; option 0 is not legal for the pointer crossings; a value above 4 gives the 4-FF cell. | Requester, author's choice | REQ-FUNC-014, REQ-VER-003, Sections 8, 14.4 |
-| DEC-038 | The metastability model lives only in the simulation branch of `m_vlsit_afifo_cell_sync` (one bit, options 1 to 4 of `PARA_AFIFO_CELL_TYPE`), with the semantics of DEC-012 and the plusargs of REQ-VER-001. `m_vlsit_afifo_sync` has no model of its own: it only instantiates `m_vlsit_afifo_cell_sync` for every bit (DEC-039), and the other modules only instantiate `m_vlsit_afifo_sync`. The instance names of cells and macros follow `u_dont_touch_<function>` (REQ-RTL-003). | Requester | REQ-VER-001, REQ-RTL-003, Sections 10.6.4, 14.1, 14.4 |
-| DEC-039 | `m_vlsit_afifo_sync` only instantiates `m_vlsit_afifo_cell_sync`, one per bit. The pure RTL flip-flop chain is removed, and so are the parameters `PARA_AFIFO_SYNC_USE_CELL` and `PARA_AFIFO_SYNC_STAGE`: the number of stages S is set by the cell option `PARA_AFIFO_CELL_TYPE` (0, 2, 2, 3, 4). `m_vlsit_afifo_wr`, `m_vlsit_afifo_rd`, and `m_vlsit_afifo_top` keep only `PARA_AFIFO_CELL_TYPE` (default 2). The macro `VLSIT_SYNTHESIS` no longer selects anything in `m_vlsit_afifo_sync`. The default configuration therefore uses the example cell models until real library cells exist. | Requester | REQ-FUNC-013, REQ-FUNC-014, Sections 8, 14.1, 14.4 |
-| DEC-040 | The example technology cell models are synthesizable RTL under the RTL rules, one module per file in the folder `000_Common/rtl_cells` (`VLSIT_CELL_SYNC_DFF_RN/SN`, `VLSIT_CELL_SYNC_2FF_RN/SN`, `VLSIT_CELL_SYNC_3FF_RN/SN`, `VLSIT_CELL_SYNC_4FF_RN/SN`). Their pins follow the naming rule instead of a library pin style: `i_clk_dst`, `i_rst_n_dst` (RN) or `i_set_n_dst` (SN), `i_d`, `o_q`; the wrapper maps the pins of the real cell when it replaces them. The SRAM model `VLSIT_CELL_SRAM_1W1R` stays simulation-only. | Requester | REQ-VER-003, Section 14.4 |
-| DEC-041 | The SRAM macro model `VLSIT_CELL_SRAM_1W1R` is synthesizable RTL (one module, file `000_Common/rtl_cells/VLSIT_CELL_SRAM_1W1R.sv`, parameters `ADDR_W` and `DATA_W`, bit write mask `BWEB`, read data register `QR`, no reset). Its module name, parameter names, and pin names `CLKW`, `WEB`, `AW`, `DW`, `BWEB`, `CLKR`, `REB`, `AR`, `QR` keep the library-macro style and are exempt from the naming rule; all other rules apply. A read of the address written at the same edge returns the old word; the simulation branch of the wrapper still returns X there. | Requester | REQ-VER-002, Section 6.2 |
-| DEC-042 | The example cell models of DEC-040 (`VLSIT_CELL_SYNC_*`) keep the usual pin names of a library cell, `CK`, `RN` or `SN`, `D`, `Q`, and are exempt from the naming rule for module and pin names, like the SRAM macro model (DEC-041); all other rules apply. This replaces the pin names `i_clk_dst`, `i_rst_n_dst`, `i_set_n_dst`, `i_d`, `o_q` of DEC-040. | Requester | REQ-VER-003, Section 14.4 |
-| DEC-043 | `m_vlsit_afifo_ram_macro` only instantiates `VLSIT_CELL_SRAM_1W1R`. Its simulation branch (behavioral model returning X on a read-write collision) is removed, so the macro model of DEC-041 is used in simulation and in synthesis, and a read of an address written at the same edge returns the old word. The macro `VLSIT_SYNTHESIS` selects branches only in `m_vlsit_afifo_cell_sync`. | Requester | REQ-VER-002, REQ-RTL-002, Sections 6.2, 10.5, 14.1 |
-| DEC-044 | The wrapper modules `m_vlsit_afifo_cell_sync` and `m_vlsit_afifo_ram_macro` are in the folder `rtl_lib`, separate from the FIFO logic in `rtl`; the example cells and the macro model stay in `000_Common/rtl_cells`. Each folder has its own `filelist.f`. | Requester | Section 14.2 |
+| DEC-037 | The cell wrapper selects its cell by `PARA_AFIFO_CELL_TYPE`: 0 bypass, 1 two D-FF cells in series, 2 one 2-FF cell, 3 one 3-FF cell, 4 one 4-FF cell; the simulation branch has one model per option with the same function. The cell names are the author's choice on the requester's delegation: `CELL_SYNC_DFF_*`, `CELL_SYNC_2FF_*`, `CELL_SYNC_3FF_*`, `CELL_SYNC_4FF_*`. The author also chose, and the requester accepted by decision DEC-039: one wrapper per bit in the synchronizer; default option 2; option 0 is not legal for the pointer crossings; a value above 4 gives the 4-FF cell. | Requester, author's choice | REQ-FUNC-014, REQ-VER-003, Sections 8, 14.4 |
+| DEC-038 | The metastability model lives only in the simulation branch of `m_afifo_cell_sync` (one bit, options 1 to 4 of `PARA_AFIFO_CELL_TYPE`), with the semantics of DEC-012 and the plusargs of REQ-VER-001. `m_afifo_sync` has no model of its own: it only instantiates `m_afifo_cell_sync` for every bit (DEC-039), and the other modules only instantiate `m_afifo_sync`. The instance names of cells and macros follow `u_dont_touch_<function>` (REQ-RTL-003). | Requester | REQ-VER-001, REQ-RTL-003, Sections 10.6.4, 14.1, 14.4 |
+| DEC-039 | `m_afifo_sync` only instantiates `m_afifo_cell_sync`, one per bit. The pure RTL flip-flop chain is removed, and so are the parameters `PARA_AFIFO_SYNC_USE_CELL` and `PARA_AFIFO_SYNC_STAGE`: the number of stages S is set by the cell option `PARA_AFIFO_CELL_TYPE` (0, 2, 2, 3, 4). `m_afifo_wr`, `m_afifo_rd`, and `m_afifo_top` keep only `PARA_AFIFO_CELL_TYPE` (default 2). The macro `SYNTHESIS` no longer selects anything in `m_afifo_sync`. The default configuration therefore uses the example cell models until real library cells exist. | Requester | REQ-FUNC-013, REQ-FUNC-014, Sections 8, 14.1, 14.4 |
+| DEC-040 | The example technology cell models are synthesizable RTL under the RTL rules, one module per file in the folder `000_Common/rtl_cells` (`CELL_SYNC_DFF_RN/SN`, `CELL_SYNC_2FF_RN/SN`, `CELL_SYNC_3FF_RN/SN`, `CELL_SYNC_4FF_RN/SN`). Their pins follow the naming rule instead of a library pin style: `i_clk_dst`, `i_rst_n_dst` (RN) or `i_set_n_dst` (SN), `i_d`, `o_q`; the wrapper maps the pins of the real cell when it replaces them. The SRAM model `CELL_SRAM_1W1R` stays simulation-only. | Requester | REQ-VER-003, Section 14.4 |
+| DEC-041 | The SRAM macro model `CELL_SRAM_1W1R` is synthesizable RTL (one module, file `000_Common/rtl_cells/CELL_SRAM_1W1R.sv`, parameters `ADDR_W` and `DATA_W`, bit write mask `BWEB`, read data register `QR`, no reset). Its module name, parameter names, and pin names `CLKW`, `WEB`, `AW`, `DW`, `BWEB`, `CLKR`, `REB`, `AR`, `QR` keep the library-macro style and are exempt from the naming rule; all other rules apply. A read of the address written at the same edge returns the old word; the simulation branch of the wrapper still returns X there. | Requester | REQ-VER-002, Section 6.2 |
+| DEC-042 | The example cell models of DEC-040 (`CELL_SYNC_*`) keep the usual pin names of a library cell, `CK`, `RN` or `SN`, `D`, `Q`, and are exempt from the naming rule for module and pin names, like the SRAM macro model (DEC-041); all other rules apply. This replaces the pin names `i_clk_dst`, `i_rst_n_dst`, `i_set_n_dst`, `i_d`, `o_q` of DEC-040. | Requester | REQ-VER-003, Section 14.4 |
+| DEC-043 | `m_afifo_ram_macro` only instantiates `CELL_SRAM_1W1R`. Its simulation branch (behavioral model returning X on a read-write collision) is removed, so the macro model of DEC-041 is used in simulation and in synthesis, and a read of an address written at the same edge returns the old word. The macro `SYNTHESIS` selects branches only in `m_afifo_cell_sync`. | Requester | REQ-VER-002, REQ-RTL-002, Sections 6.2, 10.5, 14.1 |
+| DEC-044 | The wrapper modules `m_afifo_cell_sync` and `m_afifo_ram_macro` are in the folder `rtl_lib`, separate from the FIFO logic in `rtl`; the example cells and the macro model stay in `000_Common/rtl_cells`. Each folder has its own `filelist.f`. | Requester | Section 14.2 |
 | DEC-045 | The port lists of all RTL modules are aligned in four columns (direction, type, width, name) and declared in functional groups with a comment per group, clock and reset first (REF-003 FIL-05, FIL-06; skill rules R-030, R-031). The earlier grouping by direction (HIE-03) is replaced. The groups of the top are write clock and reset, write interface, software reset, read clock and reset, read interface. | Requester | Section 14.1, Section 6.2 |
 | DEC-046 | The folders `rtl_lib` and `rtl_cells` are moved to `common_rtl/000_Common`. Library wrappers, cells, and macro models of this and of every later IP are written in `000_Common`, not in the folder of the IP. This replaces the location in DEC-044; the content and the roles are unchanged. | Requester | Section 14.2 |
-| DEC-047 | The cell and macro models follow the skill rule R-032: the module name is `VLSIT_CELL_<FUNCTION>`, and the header states that the model is synthesizable RTL and that a real design uses the cell of the synthesis library. The models of this IP are renamed `EX_SYNC_*` to `VLSIT_CELL_SYNC_*` and `EX_SRAM_1W1R` to `VLSIT_CELL_SRAM_1W1R`; pin and parameter names keep the library style (DEC-041, DEC-042). Where an earlier decision names a model by its old name, the new name applies. The basic cells (gates, multiplexers, flip-flops, latches, clock cells) are delivered in the same folder `000_Common/rtl_cells`. | Requester | REQ-VER-003, Section 14.4 |
-| DEC-048 | The metastability model gets the parameter `PARA_AFIFO_CELL_MSYNC_MODE` (0 = single-bit signal, extra output latency 0, 1, or 2 cycles, unchanged; 1 = one bit of a Gray-coded vector: the first stage may capture the old value once, at random, only when the input changed less than half a destination period before the capturing edge, measured from the destination clock), and `m_vlsit_afifo_sync` gets `PARA_AFIFO_SYNC_MSYNC_MODE` (default 1), passed to every cell. Reason: only a flop whose input changes close to the capturing edge can go metastable, and it resolves by the next edge. When a source faster than the destination changes two Gray bits inside one destination period, the earlier bit was stable long enough and is captured cleanly, so a real synchronizer never shows the later change before the earlier one. The output-delay model of mode 0 delays each bit at random regardless of when it changed: the earlier bit could appear after the later one, the synchronized pointer stepped backwards and the FIFO showed empty for one cycle. This artefact made a ready/valid assertion of the VLSIT UFS controller fail on 2026-12-12; an output delay limited to 0 or 1 cycle still failed in that case. Mode 0 keeps the earlier behavior of DEC-012 for single-bit signals; the instances that set no value are unchanged. | Requester (2026-12-12) | REQ-VER-001, Section 10.4, DEC-012 |
+| DEC-047 | The cell and macro models follow the skill rule R-032: the module name is `CELL_<FUNCTION>`, and the header states that the model is synthesizable RTL and that a real design uses the cell of the synthesis library. The models of this IP are renamed `EX_SYNC_*` to `CELL_SYNC_*` and `EX_SRAM_1W1R` to `CELL_SRAM_1W1R`; pin and parameter names keep the library style (DEC-041, DEC-042). Where an earlier decision names a model by its old name, the new name applies. The basic cells (gates, multiplexers, flip-flops, latches, clock cells) are delivered in the same folder `000_Common/rtl_cells`. | Requester | REQ-VER-003, Section 14.4 |
+| DEC-048 | The metastability model gets the parameter `PARA_AFIFO_CELL_MSYNC_MODE` (0 = single-bit signal, extra output latency 0, 1, or 2 cycles, unchanged; 1 = one bit of a Gray-coded vector: the first stage may capture the old value once, at random, only when the input changed less than half a destination period before the capturing edge, measured from the destination clock), and `m_afifo_sync` gets `PARA_AFIFO_SYNC_MSYNC_MODE` (default 1), passed to every cell. Reason: only a flop whose input changes close to the capturing edge can go metastable, and it resolves by the next edge. When a source faster than the destination changes two Gray bits inside one destination period, the earlier bit was stable long enough and is captured cleanly, so a real synchronizer never shows the later change before the earlier one. The output-delay model of mode 0 delays each bit at random regardless of when it changed: the earlier bit could appear after the later one, the synchronized pointer stepped backwards and the FIFO showed empty for one cycle. This artefact made a ready/valid assertion of the UFS controller fail on 2026-12-12; an output delay limited to 0 or 1 cycle still failed in that case. Mode 0 keeps the earlier behavior of DEC-012 for single-bit signals; the instances that set no value are unchanged. | Requester (2026-12-12) | REQ-VER-001, Section 10.4, DEC-012 |
 
 ### 20.3 Open decisions
 
@@ -1539,6 +1539,6 @@ None. Every decision of Section 20.2 is closed.
 
 ## 22. References used to shape this template
 
-The template references of the VLSIT specification template apply. In addition, the following source informed the architecture and is informative (it is not a normative reference):
+The template references of the specification template apply. In addition, the following source informed the architecture and is informative (it is not a normative reference):
 
 1. C. E. Cummings, *Simulation and Synthesis Techniques for Asynchronous FIFO Design*, SNUG San Jose 2002: Gray-pointer asynchronous FIFO with full and empty generation in the write and read domains.

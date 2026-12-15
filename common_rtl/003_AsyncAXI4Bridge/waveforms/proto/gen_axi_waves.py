@@ -1,6 +1,6 @@
 """Generate the waveforms of AsyncAXI4Bridge_Design_Specification.md section 10.3 from the prototype.
 
-Needs iverilog and vvp in PATH (OSS CAD Suite bin and lib) and the skill script vlsit_waveform_svg.py.
+Needs iverilog and vvp in PATH (OSS CAD Suite bin and lib) and the skill script waveform_svg.py.
 Usage: python gen_axi_waves.py [WF-xxx ...]   (no argument: all)
 Writes ../axi_wfNNN_<name>.json and .svg; "sweep" writes ../axi_perf_table.txt (latency and throughput tables of the spec).
 """
@@ -15,8 +15,8 @@ OUT = os.path.dirname(HERE)
 BUILD = os.path.join(HERE, "build")
 os.makedirs(BUILD, exist_ok=True)
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-SVG = os.environ.get("VLSIT_WAVEFORM_SVG",
-                     os.path.expanduser(r"~\.claude\skills\vlsit-asic-ip-microspec\scripts\vlsit_waveform_svg.py"))
+SVG = os.environ.get("WAVEFORM_SVG",
+                     os.path.expanduser(r"~\.claude\skills\asic-ip-microspec\scripts\waveform_svg.py"))
 PY = sys.executable
 
 SIGS = ["clk_s", "clk_m", "rst_s", "rst_m",
@@ -65,19 +65,19 @@ def run_sim(name, ops, hs, hm, nslot, **kw):
     vvp = os.path.join(BUILD, name + ".vvp")
     ps = {"HS": hs, "HM": hm, "DT": dt, "NSLOT": nslot}
     ps.update(kw)
-    cmd = ["iverilog", "-g2012", "-DVLSIT_SYNTHESIS", "-I", BUILD, "-s", "tb_axi_wave", "-o", vvp]
+    cmd = ["iverilog", "-g2012", "-DSYNTHESIS", "-I", BUILD, "-s", "tb_axi_wave", "-o", vvp]
     for k, v in ps.items():
         cmd.append("-Ptb_axi_wave.%s=%s" % (k, v))
     r1 = os.path.join(ROOT, "001_AsyncGrayFIFO", "rtl")
     cm = os.path.join(ROOT, "000_Common")
     files = [os.path.join(HERE, "axi_proto.sv"), os.path.join(HERE, "tb_axi_wave.sv")]
-    files += [os.path.join(r1, f) for f in ("m_vlsit_afifo_mem.sv", "m_vlsit_afifo_sync.sv", "m_vlsit_afifo_rd.sv",
-                                           "m_vlsit_afifo_wr.sv", "m_vlsit_afifo_top.sv")]
-    files += [os.path.join(cm, "rtl_lib", "m_vlsit_afifo_cell_sync.sv"), os.path.join(cm, "rtl_lib", "m_vlsit_afifo_ram_macro.sv"),
-              os.path.join(cm, "rtl_cells", "VLSIT_CELL_SRAM_1W1R.sv")]
+    files += [os.path.join(r1, f) for f in ("m_afifo_mem.sv", "m_afifo_sync.sv", "m_afifo_rd.sv",
+                                           "m_afifo_wr.sv", "m_afifo_top.sv")]
+    files += [os.path.join(cm, "rtl_lib", "m_afifo_cell_sync.sv"), os.path.join(cm, "rtl_lib", "m_afifo_ram_macro.sv"),
+              os.path.join(cm, "rtl_cells", "CELL_SRAM_1W1R.sv")]
     for n in ("DFF", "2FF", "3FF", "4FF"):
         for s in ("RN", "SN"):
-            files.append(os.path.join(cm, "rtl_cells", "VLSIT_CELL_SYNC_%s_%s.sv" % (n, s)))
+            files.append(os.path.join(cm, "rtl_cells", "CELL_SYNC_%s_%s.sv" % (n, s)))
     c = subprocess.run(cmd + files, capture_output=True, text=True)
     if c.returncode:
         raise SystemExit("compile error: " + c.stderr[:1500])

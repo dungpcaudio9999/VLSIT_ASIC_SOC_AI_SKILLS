@@ -1,8 +1,8 @@
 /*
- * Project      : VLSIT Common RTL library
+ * Project      : Common RTL library
  * Author       : Nguyen Quan and Claude Sonnet 5.5 (user)
- * AI Flow      : VLSIT RTL Generator AI Automation Flow
- * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
+ * AI Flow      : RTL Generator AI Automation Flow
+ * AI Flow Page : https://github.com/nguyenquanicd/RTL_Generator_AI_Model
  * Date         : 2026-10-25
  * Description  : Validates and schedules AHB transfers, buffers write bursts, maps attributes,
  *                controls AXI handshakes and returns ordered AHB responses. Reset release at the
@@ -1075,10 +1075,10 @@ module m_ahb2axi_ctrl #(
   );
 
   // Command and payload queues are the only storage for accepted requests and write data.
-  m_vlsit_sfifo_top #(
+  m_sfifo_top #(
     .PARA_SFIFO_DEPTH  (LPARA_CMD_DEPTH),
     .PARA_SFIFO_DATA_W (LPARA_CMD_W)
-  ) u_vlsit_sfifo_top_0 (
+  ) u_sfifo_top_0 (
     .i_clk_wr       (i_clk_core),
     .i_rst_n_wr     (i_rst_n_core),
     .i_wr_en        (w_wr_cmd_wr_en),
@@ -1099,10 +1099,10 @@ module m_ahb2axi_ctrl #(
     .o_underflow    ()
   );
 
-  m_vlsit_sfifo_top #(
+  m_sfifo_top #(
     .PARA_SFIFO_DEPTH  (LPARA_DATA_DEPTH),
     .PARA_SFIFO_DATA_W (LPARA_DATA_W)
-  ) u_vlsit_sfifo_top_1 (
+  ) u_sfifo_top_1 (
     .i_clk_wr       (i_clk_core),
     .i_rst_n_wr     (i_rst_n_core),
     .i_wr_en        (w_wr_data_wr_en),
@@ -1123,10 +1123,10 @@ module m_ahb2axi_ctrl #(
     .o_underflow    ()
   );
 
-  m_vlsit_sfifo_top #(
+  m_sfifo_top #(
     .PARA_SFIFO_DEPTH  (LPARA_CMD_DEPTH),
     .PARA_SFIFO_DATA_W (LPARA_CMD_W)
-  ) u_vlsit_sfifo_top_2 (
+  ) u_sfifo_top_2 (
     .i_clk_wr       (i_clk_core),
     .i_rst_n_wr     (i_rst_n_core),
     .i_wr_en        (w_rd_cmd_wr_en),
@@ -1147,10 +1147,10 @@ module m_ahb2axi_ctrl #(
     .o_underflow    ()
   );
 
-  m_vlsit_sfifo_top #(
+  m_sfifo_top #(
     .PARA_SFIFO_DEPTH  (LPARA_RSP_DEPTH),
     .PARA_SFIFO_DATA_W (LPARA_RD_RSP_W)
-  ) u_vlsit_sfifo_top_3 (
+  ) u_sfifo_top_3 (
     .i_clk_wr       (i_clk_core),
     .i_rst_n_wr     (i_rst_n_core),
     .i_wr_en        (w_rd_rsp_wr_en),
@@ -1171,10 +1171,10 @@ module m_ahb2axi_ctrl #(
     .o_underflow    ()
   );
 
-  m_vlsit_sfifo_top #(
+  m_sfifo_top #(
     .PARA_SFIFO_DEPTH  (LPARA_RSP_DEPTH),
     .PARA_SFIFO_DATA_W (LPARA_WR_RSP_W)
-  ) u_vlsit_sfifo_top_4 (
+  ) u_sfifo_top_4 (
     .i_clk_wr       (i_clk_core),
     .i_rst_n_wr     (i_rst_n_core),
     .i_wr_en        (w_wr_rsp_wr_en),

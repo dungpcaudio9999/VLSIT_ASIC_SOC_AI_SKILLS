@@ -1,6 +1,6 @@
 # Simulated waveforms of the delivered RTL against the specification figures
 
-Produced by `vlsit_gen_sim_waves.py`; the SyncFIFO has no clock-domain crossing, so only the synthesis flow applies.
+Produced by `gen_sim_waves.py`; the SyncFIFO has no clock-domain crossing, so only the synthesis flow applies.
 
 | Waveform ID | Specification figure | Simulated waveform | Result | Note |
 |---|---|---|---|---|

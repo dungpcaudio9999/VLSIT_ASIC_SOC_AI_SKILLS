@@ -1,6 +1,6 @@
 `timescale 1ns/10ps
 //------------------------------------------------------------------------------
-// Demonstration of the synchronizer metastability simulation model (branch without VLSIT_SYNTHESIS).
+// Demonstration of the synchronizer metastability simulation model (branch without SYNTHESIS).
 // Only used to draw the waveform of the specification (not the RTL / model deliverable itself).
 //   S stages (+S=2|3|4), W bits. Every bit has its own random extra delay.
 //   Spec semantics: the latency is counted in destination cycles AFTER the first capturing edge.

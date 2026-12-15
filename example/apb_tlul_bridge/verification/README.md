@@ -12,7 +12,7 @@
 
 ## The 36 assertions / 36 assertion
 
-Sources / Nguồn: APB = Arm IHI 0024 Issue D (`reference/md_doc` of the skill `vlsit-asic-ip-microspec`); TL-UL = OpenTitan TL-UL specification and the `tlul_assert` protocol checker (the names legalAOpcode, sizeMatchesMask... are theirs); BRIDGE = requirement of this design; CROSS = relation between the APB transfer and the TL-UL request and response.
+Sources / Nguồn: APB = Arm IHI 0024 Issue D (`reference/md_doc` of the skill `asic-ip-microspec`); TL-UL = OpenTitan TL-UL specification and the `tlul_assert` protocol checker (the names legalAOpcode, sizeMatchesMask... are theirs); BRIDGE = requirement of this design; CROSS = relation between the APB transfer and the TL-UL request and response.
 
 | ID | Rule / Quy tắc | Source / Nguồn |
 |---|---|---|

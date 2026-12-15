@@ -31,7 +31,7 @@ module tb_wave;
   wire full, full_thr_o, overflow, empty, empty_thr_o, underflow, busy;
   wire [W-1:0] rd_data;
 
-  m_vlsit_sfifo_top #(.PARA_SFIFO_DEPTH(DEPTH), .PARA_SFIFO_DATA_W(W), .PARA_SFIFO_PTR_RETIME(RETIME)) dut (
+  m_sfifo_top #(.PARA_SFIFO_DEPTH(DEPTH), .PARA_SFIFO_DATA_W(W), .PARA_SFIFO_PTR_RETIME(RETIME)) dut (
     .i_clk_wr(clk_wr), .i_rst_n_wr(rst_n_wr), .i_wr_en(wr_en), .i_wr_data(wr_data), .i_full_thr(full_thr),
     .i_rst_n_sw(rst_n_sw), .o_sw_rst_busy(busy), .o_full(full), .o_full_thr(full_thr_o), .o_overflow(overflow),
     .i_clk_rd(clk_rd), .i_rst_n_rd(rst_n_rd), .i_rd_en(rd_en), .i_empty_thr(empty_thr), .o_rd_data(rd_data),

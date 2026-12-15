@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-// Self-checking testbench of m_vlsit_sfifo_top (synchronous-clock FIFO).
+// Self-checking testbench of m_sfifo_top (synchronous-clock FIFO).
 // Source of every check: SyncFIFO_Design_Specification.md (requirement IDs in the assertion names).
 // The RTL was read only for port names, widths and parameters (rule R-023).
 //
@@ -39,7 +39,7 @@ module tb_sfifo;
   wire full, full_thr_o, overflow, empty, empty_thr_o, underflow, busy;
   wire [W-1:0] rd_data;
 
-  m_vlsit_sfifo_top #(.PARA_SFIFO_DEPTH(DEPTH), .PARA_SFIFO_DATA_W(W), .PARA_SFIFO_PTR_RETIME(RETIME),
+  m_sfifo_top #(.PARA_SFIFO_DEPTH(DEPTH), .PARA_SFIFO_DATA_W(W), .PARA_SFIFO_PTR_RETIME(RETIME),
                       .PARA_SFIFO_MEM_USE_MACRO(MACRO)) dut (
     .i_clk_wr(clk_wr), .i_rst_n_wr(rst_n_wr), .i_wr_en(wr_en), .i_wr_data(wr_data), .i_full_thr(full_thr),
     .i_rst_n_sw(rst_n_sw), .o_sw_rst_busy(busy), .o_full(full), .o_full_thr(full_thr_o), .o_overflow(overflow),

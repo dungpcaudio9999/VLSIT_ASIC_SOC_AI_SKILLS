@@ -1,4 +1,4 @@
-# VLSIT terminology and abbreviations / Thuật ngữ và từ viết tắt
+# terminology and abbreviations / Thuật ngữ và từ viết tắt
 
 **EN:** Definitions depend on context. Define the full term at first use, retain exact identifiers and ask when the specification does not resolve an ambiguous abbreviation.
 
@@ -151,7 +151,7 @@
 - SDC means timing constraints in the timing/review workflows. Say Silent Data Corruption explicitly when discussing that reliability meaning. SVF in equivalence guidance is not automatically JTAG Serial Vector Format.
 - NPU/VPU and any unknown abbreviation must be resolved from the specification. Do not silently choose a processor type.
 - C and C++ are programming-language names; do not invent acronym expansions for them.
-- VLSIT, Arm, GHDL, WaveDrom and vendor product labels are names. Do not invent expansions. VC is a tool-family label when naming vendor tools; identify the actual product/version. DC means a named synthesis tool only when that context explicitly says so.
+-, Arm, GHDL, WaveDrom and vendor product labels are names. Do not invent expansions. VC is a tool-family label when naming vendor tools; identify the actual product/version. DC means a named synthesis tool only when that context explicitly says so.
 - R-NNN, RHD, RSC, OCI and V2S labels are project rule identifiers/namespaces. G0-G6 are workflow gate IDs, not protocols. Keep identifiers, signal names, enum values, schema keys and commands unchanged.
 - A protocol pin such as PREADY or PADDR is a standard signal identifier. Describe its role from the exact interface specification instead of inventing an acronym expansion. Version suffixes such as APB4 and AXI4 do not change the base expansion.
 - PASS must name the check that passed. Plan/artifact validation, simulation pass, measured closure (MET), conditional closure (MET_WITH_WAIVERS) and human sign-off are distinct results.

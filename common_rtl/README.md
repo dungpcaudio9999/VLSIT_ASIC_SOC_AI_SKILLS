@@ -1,4 +1,4 @@
-# VLSIT Common RTL
+# Common RTL
 
 ## English
 
@@ -26,11 +26,11 @@ This directory contains reusable ASIC RTL blocks, example cell models, and desig
 
 | Module | Function |
 |---|---|
-| `m_vlsit_rst_sync` | Active-low reset synchronizer with asynchronous assertion and synchronous de-assertion. The selected synchronizer depth is configurable. |
-| `m_vlsit_tie` | Width- and value-configurable tie-high/tie-low output. |
-| `m_vlsit_afifo_cell_sync` | One-bit wrapper selecting a synchronizer cell for the asynchronous FIFO; the non-synthesis branch includes a simulation metastability model. |
-| `m_vlsit_afifo_ram_macro` | Wrapper around the asynchronous FIFO's one-write/one-read SRAM macro. |
-| `m_vlsit_sfifo_ram_macro` | Wrapper around the synchronous FIFO's one-write/one-read SRAM macro. |
+| `m_rst_sync` | Active-low reset synchronizer with asynchronous assertion and synchronous de-assertion. The selected synchronizer depth is configurable. |
+| `m_tie` | Width- and value-configurable tie-high/tie-low output. |
+| `m_afifo_cell_sync` | One-bit wrapper selecting a synchronizer cell for the asynchronous FIFO; the non-synthesis branch includes a simulation metastability model. |
+| `m_afifo_ram_macro` | Wrapper around the asynchronous FIFO's one-write/one-read SRAM macro. |
+| `m_sfifo_ram_macro` | Wrapper around the synchronous FIFO's one-write/one-read SRAM macro. |
 
 `000_Common/rtl_cells` contains **61** synthesizable stand-in models: 52 general logic, sequential, clock, and tie cells; 8 synchronizer cells; and 1 SRAM model. These models support lint, simulation, and generic elaboration. ASIC implementation must map wrappers to the target library cells and memory macros; the example models are not a substitute for those views.
 
@@ -40,8 +40,8 @@ Both FIFO tops provide write/read requests, show-ahead read data, full/empty and
 
 | Design | Clock relationship and structure | Latency | Default storage / rough area estimate | Advantages | Limits |
 |---|---|---|---|---|---|
-| `001_AsyncGrayFIFO/m_vlsit_afifo_top` | Independent, unrelated write/read clocks. Gray pointers cross through synchronizers; top instantiates write control, read control, and dual-clock storage. | Default pointer synchronizer is 2 stages. A new word becomes visible in the read domain after the write-pointer crossing; read storage has 1 read-clock-cycle latency and show-ahead data. Exact time varies with clock phase. | Default depth 8 × width 32 = **256 storage bits** in the RTL-array branch, plus pointer, synchronizer, reset-FSM, and flag state. **Relative estimate: medium, storage-dominated, with more control state than SyncFIFO.** SRAM macro area is library-dependent. | Supports unrelated clocks and includes a coordinated software reset. | More control and synchronizer state; default depth must be a power of two (minimum 2). Requires proper CDC constraints and library synchronizer/memory mapping for production. |
-| `002_SyncFIFO/m_vlsit_sfifo_top` | Related synchronous clocks. Separate write/read control and storage; no asynchronous pointer synchronizer. `PARA_SFIFO_PTR_RETIME` optionally adds a destination-side pointer register. | Read storage latency is 1 read-clock cycle. A write into empty becomes visible after the first later read edge with `PTR_RETIME=0`, or the second with `PTR_RETIME=1`; full release follows the same 1/2-edge choice. | Default depth 8 × width 32 = **256 storage bits** in the RTL-array branch, plus pointer, optional retiming, reset-FSM, and flag state. **Relative estimate: medium, storage-dominated, with less CDC state than AsyncGrayFIFO.** SRAM macro area is library-dependent. | Lower CDC overhead; supports non-power-of-two depths; retiming trades one edge of flag latency for a shorter pointer path. | Do not use as an asynchronous FIFO. Clocks must have a known synchronous relationship. Gap-free streaming is guaranteed only for depth ≥ `4 + 2 × PTR_RETIME`. |
+| `001_AsyncGrayFIFO/m_afifo_top` | Independent, unrelated write/read clocks. Gray pointers cross through synchronizers; top instantiates write control, read control, and dual-clock storage. | Default pointer synchronizer is 2 stages. A new word becomes visible in the read domain after the write-pointer crossing; read storage has 1 read-clock-cycle latency and show-ahead data. Exact time varies with clock phase. | Default depth 8 × width 32 = **256 storage bits** in the RTL-array branch, plus pointer, synchronizer, reset-FSM, and flag state. **Relative estimate: medium, storage-dominated, with more control state than SyncFIFO.** SRAM macro area is library-dependent. | Supports unrelated clocks and includes a coordinated software reset. | More control and synchronizer state; default depth must be a power of two (minimum 2). Requires proper CDC constraints and library synchronizer/memory mapping for production. |
+| `002_SyncFIFO/m_sfifo_top` | Related synchronous clocks. Separate write/read control and storage; no asynchronous pointer synchronizer. `PARA_SFIFO_PTR_RETIME` optionally adds a destination-side pointer register. | Read storage latency is 1 read-clock cycle. A write into empty becomes visible after the first later read edge with `PTR_RETIME=0`, or the second with `PTR_RETIME=1`; full release follows the same 1/2-edge choice. | Default depth 8 × width 32 = **256 storage bits** in the RTL-array branch, plus pointer, optional retiming, reset-FSM, and flag state. **Relative estimate: medium, storage-dominated, with less CDC state than AsyncGrayFIFO.** SRAM macro area is library-dependent. | Lower CDC overhead; supports non-power-of-two depths; retiming trades one edge of flag latency for a shorter pointer path. | Do not use as an asynchronous FIFO. Clocks must have a known synchronous relationship. Gap-free streaming is guaranteed only for depth ≥ `4 + 2 × PTR_RETIME`. |
 
 The 256-bit figure is the payload capacity, not total area. With the default RTL-array branch, synthesis may implement storage with registers and read-selection logic. With the macro branch, the memory compiler/library determines the macro area. The detailed specs define the legal parameter ranges, reset behavior, and flag semantics.
 
@@ -65,7 +65,7 @@ All transaction CRC modules accept a request when `i_ctrl_en` and `o_crc_ready` 
 
 This repository does not include a target standard-cell Liberty file, memory compiler area, process corner, timing constraints, or a completed technology-mapped synthesis report. Therefore this README does **not** claim µm² or a precise NAND2-equivalent count. The tables give reproducible RTL-level proxies: FIFO payload bits, declared CRC state bits, and CRC recurrence-step counts. For implementation area, synthesize with the target library and the intended macro configuration, then report mapped cell area and memory-macro area separately.
 
-The CRC RTL in `003_CRC` passes the VLSIT rule checker and Verilator lint (five tops, zero lint errors/warnings each). It has not been simulated here; no independent approved CRC specification is present in this folder. The CRC source README remains the behavioral reference for the converted modules.
+The CRC RTL in `003_CRC` passes the rule checker and Verilator lint (five tops, zero lint errors/warnings each). It has not been simulated here; no independent approved CRC specification is present in this folder. The CRC source README remains the behavioral reference for the converted modules.
 
 ## Tiếng Việt
 
@@ -93,11 +93,11 @@ Thư mục này chứa các khối RTL ASIC dùng chung, mô hình cell ví dụ
 
 | Module | Chức năng |
 |---|---|
-| `m_vlsit_rst_sync` | Reset synchronizer active-low, assertion bất đồng bộ và de-assertion đồng bộ. Số tầng synchronizer cấu hình được. |
-| `m_vlsit_tie` | Ngõ ra tie-high/tie-low với độ rộng và giá trị cấu hình được. |
-| `m_vlsit_afifo_cell_sync` | Wrapper một bit để chọn synchronizer cell cho FIFO bất đồng bộ; nhánh mô phỏng có mô hình metastability. |
-| `m_vlsit_afifo_ram_macro` | Wrapper cho SRAM macro một cổng ghi, một cổng đọc của asynchronous FIFO. |
-| `m_vlsit_sfifo_ram_macro` | Wrapper cho SRAM macro một cổng ghi, một cổng đọc của synchronous FIFO. |
+| `m_rst_sync` | Reset synchronizer active-low, assertion bất đồng bộ và de-assertion đồng bộ. Số tầng synchronizer cấu hình được. |
+| `m_tie` | Ngõ ra tie-high/tie-low với độ rộng và giá trị cấu hình được. |
+| `m_afifo_cell_sync` | Wrapper một bit để chọn synchronizer cell cho FIFO bất đồng bộ; nhánh mô phỏng có mô hình metastability. |
+| `m_afifo_ram_macro` | Wrapper cho SRAM macro một cổng ghi, một cổng đọc của asynchronous FIFO. |
+| `m_sfifo_ram_macro` | Wrapper cho SRAM macro một cổng ghi, một cổng đọc của synchronous FIFO. |
 
 `000_Common/rtl_cells` có **61** mô hình stand-in có thể tổng hợp: 52 cell logic, tuần tự, clock và tie; 8 synchronizer cell; 1 mô hình SRAM. Các mô hình này phục vụ lint, mô phỏng và elaborate tổng quát. Khi triển khai ASIC, phải ánh xạ wrapper sang cell và memory macro của thư viện đích; mô hình ví dụ không thay thế view của thư viện thật.
 
@@ -107,8 +107,8 @@ Cả hai FIFO top đều có request ghi/đọc, dữ liệu đọc show-ahead, 
 
 | Design | Quan hệ clock và cấu trúc | Latency | Storage mặc định / ước lượng diện tích tương đối | Ưu điểm | Giới hạn |
 |---|---|---|---|---|---|
-| `001_AsyncGrayFIFO/m_vlsit_afifo_top` | Write/read clock độc lập, không đồng bộ. Gray pointer đi qua synchronizer; top ghép khối điều khiển ghi, đọc và storage hai clock. | Synchronizer pointer mặc định 2 tầng. Word mới xuất hiện ở read domain sau khi write pointer đi qua CDC; storage đọc có latency 1 read-clock-cycle và dữ liệu show-ahead. Thời gian thực tế phụ thuộc pha hai clock. | Mặc định depth 8 × width 32 = **256 bit dữ liệu** ở nhánh RTL array, cộng pointer, synchronizer, reset FSM và flag. **Ước lượng tương đối: trung bình, chủ yếu do storage, thêm nhiều điều khiển hơn SyncFIFO.** Diện tích SRAM macro phụ thuộc thư viện. | Dùng được với clock độc lập và có software-reset phối hợp hai miền. | Nhiều trạng thái điều khiển/synchronizer hơn; depth mặc định phải là lũy thừa của 2 (tối thiểu 2). Cần CDC constraint và ánh xạ synchronizer/memory macro đúng cho sản phẩm. |
-| `002_SyncFIFO/m_vlsit_sfifo_top` | Các clock đồng bộ có quan hệ thời gian. Điều khiển ghi/đọc và storage tách riêng; không có asynchronous pointer synchronizer. `PARA_SFIFO_PTR_RETIME` tùy chọn thêm register ở miền nhận pointer. | Storage đọc có latency 1 read-clock-cycle. Word ghi vào FIFO rỗng xuất hiện sau cạnh đọc kế tiếp thứ nhất khi `PTR_RETIME=0`, hoặc thứ hai khi `PTR_RETIME=1`; full giảm theo cùng lựa chọn 1/2 cạnh. | Mặc định depth 8 × width 32 = **256 bit dữ liệu** ở nhánh RTL array, cộng pointer, retiming tùy chọn, reset FSM và flag. **Ước lượng tương đối: trung bình, chủ yếu do storage, ít trạng thái CDC hơn AsyncGrayFIFO.** Diện tích SRAM macro phụ thuộc thư viện. | Ít overhead CDC hơn; hỗ trợ depth không phải lũy thừa của 2; retime đổi thêm một cạnh flag lấy đường pointer ngắn hơn. | Không dùng thay asynchronous FIFO. Hai clock phải có quan hệ đồng bộ đã biết. Chỉ đảm bảo streaming không gián đoạn khi depth ≥ `4 + 2 × PTR_RETIME`. |
+| `001_AsyncGrayFIFO/m_afifo_top` | Write/read clock độc lập, không đồng bộ. Gray pointer đi qua synchronizer; top ghép khối điều khiển ghi, đọc và storage hai clock. | Synchronizer pointer mặc định 2 tầng. Word mới xuất hiện ở read domain sau khi write pointer đi qua CDC; storage đọc có latency 1 read-clock-cycle và dữ liệu show-ahead. Thời gian thực tế phụ thuộc pha hai clock. | Mặc định depth 8 × width 32 = **256 bit dữ liệu** ở nhánh RTL array, cộng pointer, synchronizer, reset FSM và flag. **Ước lượng tương đối: trung bình, chủ yếu do storage, thêm nhiều điều khiển hơn SyncFIFO.** Diện tích SRAM macro phụ thuộc thư viện. | Dùng được với clock độc lập và có software-reset phối hợp hai miền. | Nhiều trạng thái điều khiển/synchronizer hơn; depth mặc định phải là lũy thừa của 2 (tối thiểu 2). Cần CDC constraint và ánh xạ synchronizer/memory macro đúng cho sản phẩm. |
+| `002_SyncFIFO/m_sfifo_top` | Các clock đồng bộ có quan hệ thời gian. Điều khiển ghi/đọc và storage tách riêng; không có asynchronous pointer synchronizer. `PARA_SFIFO_PTR_RETIME` tùy chọn thêm register ở miền nhận pointer. | Storage đọc có latency 1 read-clock-cycle. Word ghi vào FIFO rỗng xuất hiện sau cạnh đọc kế tiếp thứ nhất khi `PTR_RETIME=0`, hoặc thứ hai khi `PTR_RETIME=1`; full giảm theo cùng lựa chọn 1/2 cạnh. | Mặc định depth 8 × width 32 = **256 bit dữ liệu** ở nhánh RTL array, cộng pointer, retiming tùy chọn, reset FSM và flag. **Ước lượng tương đối: trung bình, chủ yếu do storage, ít trạng thái CDC hơn AsyncGrayFIFO.** Diện tích SRAM macro phụ thuộc thư viện. | Ít overhead CDC hơn; hỗ trợ depth không phải lũy thừa của 2; retime đổi thêm một cạnh flag lấy đường pointer ngắn hơn. | Không dùng thay asynchronous FIFO. Hai clock phải có quan hệ đồng bộ đã biết. Chỉ đảm bảo streaming không gián đoạn khi depth ≥ `4 + 2 × PTR_RETIME`. |
 
 Con số 256 bit là dung lượng payload, không phải tổng diện tích. Ở nhánh RTL array mặc định, synthesis có thể ánh xạ storage thành register và logic chọn dữ liệu đọc. Ở nhánh macro, diện tích do memory compiler/thư viện quyết định. Spec chi tiết định nghĩa miền parameter hợp lệ, reset và ý nghĩa các flag.
 
@@ -132,4 +132,4 @@ Các CRC dạng transaction nhận request khi `i_ctrl_en` và `o_crc_ready` cù
 
 Repository không có file Liberty của standard cell đích, diện tích memory compiler, process corner, timing constraint hoặc báo cáo synthesis đã map theo công nghệ. Vì vậy README này **không đưa ra** diện tích µm² hay con số NAND2-equivalent chính xác. Bảng dùng proxy có thể kiểm chứng ở mức RTL: số bit payload FIFO, số bit state CRC khai báo và số bước recurrence CRC. Muốn biết diện tích triển khai, cần synthesis theo thư viện đích và cấu hình macro dự kiến, rồi báo cáo riêng diện tích cell đã map và diện tích memory macro.
 
-CRC RTL trong `003_CRC` đã pass VLSIT rule checker và Verilator lint (5 top, mỗi top 0 lỗi/0 cảnh báo). Chưa chạy mô phỏng tại đây; thư mục chưa có CRC specification độc lập được duyệt. README nguồn CRC vẫn là tài liệu tham chiếu hành vi cho các module đã chuyển đổi.
+CRC RTL trong `003_CRC` đã pass rule checker và Verilator lint (5 top, mỗi top 0 lỗi/0 cảnh báo). Chưa chạy mô phỏng tại đây; thư mục chưa có CRC specification độc lập được duyệt. README nguồn CRC vẫn là tài liệu tham chiếu hành vi cho các module đã chuyển đổi.

@@ -1,5 +1,5 @@
-$ C:\Tools\oss-cad-suite\bin\verilator_bin.exe --lint-only -Wall --top-module m_ahb2axi_top m_ahb2axi_ahb_if.sv m_ahb2axi_axi_if.sv ../../002_SyncFIFO/rtl/m_vlsit_sfifo_mem.sv ../../002_SyncFIFO/rtl/m_vlsit_sfifo_rd.sv ../../002_SyncFIFO/rtl/m_vlsit_sfifo_wr.sv ../../002_SyncFIFO/rtl/m_vlsit_sfifo_top.sv m_ahb2axi_ctrl.sv m_ahb2axi_top.sv
-(cwd <VLSIT_RTL_GENERATOR_REPO>\common_rtl\005_AHB2AXI_Bridge\rtl)
+$ C:\Tools\oss-cad-suite\bin\verilator_bin.exe --lint-only -Wall --top-module m_ahb2axi_top m_ahb2axi_ahb_if.sv m_ahb2axi_axi_if.sv ../../002_SyncFIFO/rtl/m_sfifo_mem.sv ../../002_SyncFIFO/rtl/m_sfifo_rd.sv ../../002_SyncFIFO/rtl/m_sfifo_wr.sv ../../002_SyncFIFO/rtl/m_sfifo_top.sv m_ahb2axi_ctrl.sv m_ahb2axi_top.sv
+(cwd <RTL_GENERATOR_REPO>\common_rtl\005_AHB2AXI_Bridge\rtl)
 
 %Warning-PINCONNECTEMPTY: m_ahb2axi_ctrl.sv:1071:6: Instance pin connected by name with empty reference: 'o_full_thr'
  1071 |     .o_full_thr     (),
@@ -78,14 +78,14 @@ $ C:\Tools\oss-cad-suite\bin\verilator_bin.exe --lint-only -Wall --top-module m_
 %Warning-PINCONNECTEMPTY: m_ahb2axi_ctrl.sv:1178:6: Instance pin connected by name with empty reference: 'o_underflow'
  1178 |     .o_underflow    ()
       |      ^~~~~~~~~~~
-%Warning-UNUSEDSIGNAL: ../../002_SyncFIFO/rtl\m_vlsit_sfifo_wr.sv:101:29: Bits of signal are not used: 'w_addr_ext'[31:1]
-                                                                        : ... note: In instance 'm_ahb2axi_top.u_ahb2axi_ctrl.u_vlsit_sfifo_top_2.u_vlsit_sfifo_wr'
+%Warning-UNUSEDSIGNAL: ../../002_SyncFIFO/rtl\m_sfifo_wr.sv:101:29: Bits of signal are not used: 'w_addr_ext'[31:1]
+                                                                        : ... note: In instance 'm_ahb2axi_top.u_ahb2axi_ctrl.u_sfifo_top_2.u_sfifo_wr'
   101 |   logic [LPARA_ARITH_W-1:0] w_addr_ext;
       |                             ^~~~~~~~~~
                        ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.053
                        ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
-%Warning-UNUSEDSIGNAL: ../../002_SyncFIFO/rtl\m_vlsit_sfifo_rd.sv:96:29: Bits of signal are not used: 'w_addr_ext'[31:1]
-                                                                       : ... note: In instance 'm_ahb2axi_top.u_ahb2axi_ctrl.u_vlsit_sfifo_top_2.u_vlsit_sfifo_rd'
+%Warning-UNUSEDSIGNAL: ../../002_SyncFIFO/rtl\m_sfifo_rd.sv:96:29: Bits of signal are not used: 'w_addr_ext'[31:1]
+                                                                       : ... note: In instance 'm_ahb2axi_top.u_ahb2axi_ctrl.u_sfifo_top_2.u_sfifo_rd'
    96 |   logic [LPARA_ARITH_W-1:0] w_addr_ext;
       |                             ^~~~~~~~~~
 %Error: Exiting due to 27 warning(s)

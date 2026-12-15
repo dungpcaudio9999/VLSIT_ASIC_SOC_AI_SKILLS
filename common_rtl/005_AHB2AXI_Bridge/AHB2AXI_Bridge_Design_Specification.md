@@ -1,12 +1,12 @@
 ---
 document_type: asic_ip_design_specification
-document_id: "VLSIT-AHB2AXI-SPEC"
+document_id: "AHB2AXI-SPEC"
 title: "AHB-to-AXI4 Bridge Design Specification"
 ip_name: "AHB-to-AXI4 Bridge"
 version: "0.1"
 status: "Draft"
 language: "English and Vietnamese; RTL baseline SystemVerilog IEEE 1800-2017"
-rtl_rules: "../../spec_template/VLSIT_RTL_Design_Rule.md (VLSIT v2)"
+rtl_rules: "../../spec_template/RTL_Design_Rule.md (v2)"
 csr_spec: "N/A (no software-visible registers; DEC-CSR-001)"
 ---
 
@@ -94,10 +94,10 @@ IP chuyển giao dịch Full AHB5 Subordinate sang AXI4 Manager trong một mi�
 
 | Ref ID | Document and revision | Applicable clauses | Authority / notes |
 |---|---|---|---|
-| REF-001 | Arm AMBA AHB Protocol Specification, IHI 0033 Version C; converted reference: `vlsit_amba_ahb_ihi0033c.md` (not redistributed) | §§2.2–2.3, 3.1, 3.6–3.10, 5.1, 7, 8, 11, 12 | AHB protocol authority. The Arm AMBA licence applies; redistribution is not confirmed. Official source: https://support.arm.com/documentation/ihi0033/c/. |
-| REF-002 | Arm AMBA AXI and ACE Protocol Specification, IHI 0022 Issue H.c; converted reference: `vlsit_amba_axi_ihi0022hc.md` (not redistributed) | Part A §§A2–A5, A7–A8 | AXI4 protocol authority. AXI4 clauses only; AXI5/ACE are out of scope. Arm AMBA licence applies; redistribution is not confirmed. Official source: https://support.arm.com/documentation/ihi0022/hc/. |
-| REF-003 | VLSIT RTL Design Rules v2, `VLSIT_RTL_Generator_AI_Model/spec_template/VLSIT_RTL_Design_Rule.md` | Naming, hierarchy, single-clock, reset and synthesis rules | Mandatory RTL baseline selected by the designer. |
-| REF-004 | Existing VLSIT `common_rtl/002_SyncFIFO/SyncFIFO_Design_Specification.md` | Synchronous FIFO interface, depth and reset behavior | Internal architectural dependency; both FIFO clock sides are tied to the shared bridge clock. |
+| REF-001 | Arm AMBA AHB Protocol Specification, IHI 0033 Version C; converted reference: `amba_ahb_ihi0033c.md` (not redistributed) | §§2.2–2.3, 3.1, 3.6–3.10, 5.1, 7, 8, 11, 12 | AHB protocol authority. The Arm AMBA licence applies; redistribution is not confirmed. Official source: https://support.arm.com/documentation/ihi0033/c/. |
+| REF-002 | Arm AMBA AXI and ACE Protocol Specification, IHI 0022 Issue H.c; converted reference: `amba_axi_ihi0022hc.md` (not redistributed) | Part A §§A2–A5, A7–A8 | AXI4 protocol authority. AXI4 clauses only; AXI5/ACE are out of scope. Arm AMBA licence applies; redistribution is not confirmed. Official source: https://support.arm.com/documentation/ihi0022/hc/. |
+| REF-003 | RTL Design Rules v2, `RTL_Generator_AI_Model/spec_template/RTL_Design_Rule.md` | Naming, hierarchy, single-clock, reset and synthesis rules | Mandatory RTL baseline selected by the designer. |
+| REF-004 | Existing `common_rtl/002_SyncFIFO/SyncFIFO_Design_Specification.md` | Synchronous FIFO interface, depth and reset behavior | Internal architectural dependency; both FIFO clock sides are tied to the shared bridge clock. |
 | REF-005 | IEEE 1800-2017 SystemVerilog | Synthesizable subset | Subject to REF-003 and the selected synthesis frontend. |
 | REF-006 | Designer decisions DEC-* in §20, dated 2026-10-25 | Product-specific profile and behavior | Authority for product choices that are not prescribed by the protocol standards. |
 
@@ -119,9 +119,9 @@ Tài liệu chuẩn cục bộ được chuyển đổi từ PDF chính thức �
 4. Mapping HPROT sang thuộc tính AXI tại §6.3 là lựa chọn sản phẩm, không phải mapping do Arm quy định.
 5. Không sao chép RTL tham chiếu, nội dung bằng sáng chế hoặc dùng số hiệu năng của nhà cung cấp như cam kết của IP này.
 
-**Naming rule:** VLSIT default naming rule, VLSIT RTL Design Rules v2, section 2 and protocol naming section, path `VLSIT_RTL_Generator_AI_Model/spec_template/VLSIT_RTL_Design_Rule.md`, selected by the user (rule R-026, DEC-NAM-001). Module names use prefix `m_` followed by the function name; protocol ports use `i_ahb_*`, `o_ahb_*`, `i_axi_*`, `o_axi_*`; parameters use prefix `PARA_` followed by uppercase names; active-low reset names use prefix `i_rst_n_` followed by the clock domain; names are at most 30 characters.
+**Naming rule:** default naming rule, RTL Design Rules v2, section 2 and protocol naming section, path `RTL_Generator_AI_Model/spec_template/RTL_Design_Rule.md`, selected by the user (rule R-026, DEC-NAM-001). Module names use prefix `m_` followed by the function name; protocol ports use `i_ahb_*`, `o_ahb_*`, `i_axi_*`, `o_axi_*`; parameters use prefix `PARA_` followed by uppercase names; active-low reset names use prefix `i_rst_n_` followed by the clock domain; names are at most 30 characters.
 
-**Quy tắc naming:** Quy tắc mặc định VLSIT v2 tại mục 2 và mục naming giao thức của file nêu trên, do người dùng chọn. Tên module bắt đầu bằng `m_`, sau đó là tên chức năng; cổng giao thức dùng `i_ahb_*`, `o_ahb_*`, `i_axi_*`, `o_axi_*`; parameter bắt đầu bằng `PARA_` và phần tên viết hoa; reset active-low bắt đầu bằng `i_rst_n_`, sau đó là tên miền clock; tên dài tối đa 30 ký tự.
+**Quy tắc naming:** Quy tắc mặc định v2 tại mục 2 và mục naming giao thức của file nêu trên, do người dùng chọn. Tên module bắt đầu bằng `m_`, sau đó là tên chức năng; cổng giao thức dùng `i_ahb_*`, `o_ahb_*`, `i_axi_*`, `o_axi_*`; parameter bắt đầu bằng `PARA_` và phần tên viết hoa; reset active-low bắt đầu bằng `i_rst_n_`, sau đó là tên miền clock; tên dài tối đa 30 ký tự.
 
 ### 2.3 Compliance declaration
 
@@ -180,7 +180,7 @@ The bridge has one supported top module, `m_ahb2axi_top`, which instantiates `u_
 | `m_ahb2axi_ahb_if` | Captures AHB address/control and corresponding data phases; generates AHB wait, completion and error responses; exchanges normalized requests and status with the controller. / Lấy mẫu pha địa chỉ/điều khiển và pha dữ liệu tương ứng; phát wait, completion, error AHB; trao đổi request/trạng thái đã chuẩn hóa với controller. | `i_clk_core` / `i_rst_n_core` | AHB phase and response state |
 | `m_ahb2axi_ctrl` | Central control module between AHB and AXI interfaces. Validates transfers, schedules requests, maps attributes, assembles eligible write bursts, rotates IDs and coordinates all five FIFOs. / Module điều khiển trung tâm giữa giao diện AHB và AXI. Kiểm tra transfer, lập lịch request, ánh xạ thuộc tính, ghép write burst đủ điều kiện, xoay ID và điều khiển năm FIFO. | `i_clk_core` / `i_rst_n_core` | Bridge control state and five FIFO instances |
 | `m_ahb2axi_axi_if` | Combinationally maps controller requests and AXI channels; reset gates VALID/READY. / Ánh xạ tổ hợp request controller với kênh AXI; reset khóa VALID/READY. | `i_rst_n_core` only; no state / chỉ reset, không có state | None |
-| `m_vlsit_sfifo_top` × 5 | Reused synchronous queues for write command/data, read command, read response and write response. / Năm queue đồng bộ dùng lại cho command/data/response. | Both FIFO clock/reset sides tie to the shared inputs | FIFO storage and pointers |
+| `m_sfifo_top` × 5 | Reused synchronous queues for write command/data, read command, read response and write response. / Năm queue đồng bộ dùng lại cho command/data/response. | Both FIFO clock/reset sides tie to the shared inputs | FIFO storage and pointers |
 | `m_ahb2axi_top` | The single structural top module; connects the fixed AHB/AXI ports to `u_ahb2axi_ctrl`. / Top cấu trúc duy nhất; nối port AHB/AXI cố định vào controller. | `i_clk_core` / `i_rst_n_core` | No pure RTL state |
 
 The hierarchy is: the single top module `m_ahb2axi_top` → `u_ahb2axi_ctrl` → `u_ahb2axi_ahb_if`, `u_ahb2axi_axi_if`, and five FIFO instances. FIFO depths are 2, 16, 2, 2 and 2 entries, respectively. Both clock pins of each FIFO connect to `i_clk_core`, both hardware-reset pins connect to `i_rst_n_core`, and its software-reset input is held inactive. The design has no clock-domain crossing or CDC synchronizer.
@@ -189,9 +189,9 @@ Hierarchy: top duy nhất `m_ahb2axi_top` → `u_ahb2axi_ctrl` → `u_ahb2axi_ah
 
 ### 5.2 Block diagram
 
-![AHB-to-AXI4 RTL module architecture](figures/vlsit_block_diagram.svg)
+![AHB-to-AXI4 RTL module architecture](figures/block_diagram.svg)
 
-The diagram shows the single top module, three functional modules, their internal request/response links and each reused synchronous FIFO instance. The control module sits between the AHB and AXI interface modules. Solid-outline blocks marked **NEW RTL** are modules to write for this IP; gray blocks marked **REUSED RTL** are instances of `m_vlsit_sfifo_top` from `common_rtl/002_SyncFIFO`. The hierarchy and layout are editable in [`figures/vlsit_block_diagram.json`](figures/vlsit_block_diagram.json). / Sơ đồ thể hiện top duy nhất, ba module chức năng, các kết nối request/response nội bộ và từng FIFO đồng bộ dùng lại. Module control nằm giữa hai module giao diện AHB và AXI. Khối **NEW RTL** là module cần viết cho IP; khối xám **REUSED RTL** là instance `m_vlsit_sfifo_top` từ `common_rtl/002_SyncFIFO`. Có thể chỉnh hierarchy và bố cục trong file JSON.
+The diagram shows the single top module, three functional modules, their internal request/response links and each reused synchronous FIFO instance. The control module sits between the AHB and AXI interface modules. Solid-outline blocks marked **NEW RTL** are modules to write for this IP; gray blocks marked **REUSED RTL** are instances of `m_sfifo_top` from `common_rtl/002_SyncFIFO`. The hierarchy and layout are editable in [`figures/block_diagram.json`](figures/block_diagram.json). / Sơ đồ thể hiện top duy nhất, ba module chức năng, các kết nối request/response nội bộ và từng FIFO đồng bộ dùng lại. Module control nằm giữa hai module giao diện AHB và AXI. Khối **NEW RTL** là module cần viết cho IP; khối xám **REUSED RTL** là instance `m_sfifo_top` từ `common_rtl/002_SyncFIFO`. Có thể chỉnh hierarchy và bố cục trong file JSON.
 
 ### 5.3 Transaction and dataflow
 
@@ -241,7 +241,7 @@ The diagram shows the single top module, three functional modules, their interna
 
 ### 6.2 Complete port list
 
-Signal type uses the VLSIT meanings: Clock, Reset, Level, Pulse, Data (valid with qualifier), or Static. Both AHB and AXI interface signals use the rising edge of `i_clk_core`; `i_rst_n_core` is the only reset input. / Signal type theo VLSIT: Clock, Reset, Level, Pulse, Data hoặc Static. Tín hiệu AHB và AXI dùng cạnh lên `i_clk_core`; `i_rst_n_core` là ngõ vào reset duy nhất.
+Signal type uses the meanings: Clock, Reset, Level, Pulse, Data (valid with qualifier), or Static. Both AHB and AXI interface signals use the rising edge of `i_clk_core`; `i_rst_n_core` is the only reset input. / Signal type: Clock, Reset, Level, Pulse, Data hoặc Static. Tín hiệu AHB và AXI dùng cạnh lên `i_clk_core`; `i_rst_n_core` là ngõ vào reset duy nhất.
 
 #### Shared clock and reset / Clock và reset dùng chung
 AHB HCLK and AXI ACLK in their respective standards both map to `i_clk_core`; no separate protocol clock pins are exposed. / HCLK của AHB và ACLK của AXI cùng ánh xạ vào `i_clk_core`; không có chân clock riêng theo giao thức.
@@ -377,7 +377,7 @@ AHB HCLK and AXI ACLK are protocol signal names in their standards. At this IP b
 
 ### 7.2 Clock-domain crossing
 
-There is one clock domain, CLK-CORE. The bridge contains no asynchronous crossing, synchronizer chain, Gray pointer or CDC FIFO. Each `m_vlsit_sfifo_top` write/read clock input is tied to `i_clk_core`; its two reset inputs are tied to `i_rst_n_core`. All paths between bridge logic and FIFO pointers are ordinary single-clock timed paths. / Thiết kế chỉ có một miền clock CLK-CORE. Bridge không có crossing bất đồng bộ, chuỗi synchronizer, Gray pointer hoặc FIFO CDC. Clock ghi/đọc của mỗi `m_vlsit_sfifo_top` cùng nối vào `i_clk_core`; hai reset FIFO cùng nối vào `i_rst_n_core`. Đường giữa logic bridge và pointer FIFO là đường timing đồng bộ thông thường.
+There is one clock domain, CLK-CORE. The bridge contains no asynchronous crossing, synchronizer chain, Gray pointer or CDC FIFO. Each `m_sfifo_top` write/read clock input is tied to `i_clk_core`; its two reset inputs are tied to `i_rst_n_core`. All paths between bridge logic and FIFO pointers are ordinary single-clock timed paths. / Thiết kế chỉ có một miền clock CLK-CORE. Bridge không có crossing bất đồng bộ, chuỗi synchronizer, Gray pointer hoặc FIFO CDC. Clock ghi/đọc của mỗi `m_sfifo_top` cùng nối vào `i_clk_core`; hai reset FIFO cùng nối vào `i_rst_n_core`. Đường giữa logic bridge và pointer FIFO là đường timing đồng bộ thông thường.
 
 ### 7.3 Shared reset and sequencing
 
@@ -402,7 +402,7 @@ No USER sideband or USER-width parameters are defined. AXI address/data/ID width
 
 Không có port USER sideband hoặc parameter độ rộng USER. Độ rộng AXI, depth FIFO và chức năng giao thức không tùy biến ở revision này. Depth nội bộ theo §5.1.
 
-**VLSIT parameter comment contract / Quy ước comment parameter VLSIT:** immediately above each RTL parameter, use `// Parameter Description: ...`, `// Parameter values: ...`, and `// Parameter unit: ...` in that order. / Ngay trên mỗi parameter RTL phải có ba comment theo đúng thứ tự: Description, values, unit.
+**parameter comment contract / Quy ước comment parameter:** immediately above each RTL parameter, use `// Parameter Description: ...`, `// Parameter values: ...`, and `// Parameter unit: ...` in that order. / Ngay trên mỗi parameter RTL phải có ba comment theo đúng thứ tự: Description, values, unit.
 
 ## 9. Data representation and arithmetic
 
@@ -464,7 +464,7 @@ Sáu waveform dưới đây minh họa từng chu kỳ. Người dùng duyệt d
 
 ### 10.5 Memories and storage
 
-The bridge uses five synchronous FIFO payload stores from `m_vlsit_sfifo_top` as listed in §5.1. Write-data storage holds at least one complete 16-beat burst. Command and response stores hold one active transaction. FIFO payload contents need not be reset; pointer and validity state are cleared by the shared reset. Both clock pins and both hardware-reset pins of each FIFO connect to `i_clk_core` and `i_rst_n_core`, respectively. / Bridge dùng năm FIFO đồng bộ `m_vlsit_sfifo_top` như §5.1. FIFO dữ liệu ghi chứa ít nhất một burst 16 beat; FIFO command/response chứa một giao dịch hoạt động. Payload không cần reset; pointer và trạng thái valid được xóa bằng reset dùng chung. Hai clock và hai reset phần cứng của mỗi FIFO cùng nối vào `i_clk_core` và `i_rst_n_core`.
+The bridge uses five synchronous FIFO payload stores from `m_sfifo_top` as listed in §5.1. Write-data storage holds at least one complete 16-beat burst. Command and response stores hold one active transaction. FIFO payload contents need not be reset; pointer and validity state are cleared by the shared reset. Both clock pins and both hardware-reset pins of each FIFO connect to `i_clk_core` and `i_rst_n_core`, respectively. / Bridge dùng năm FIFO đồng bộ `m_sfifo_top` như §5.1. FIFO dữ liệu ghi chứa ít nhất một burst 16 beat; FIFO command/response chứa một giao dịch hoạt động. Payload không cần reset; pointer và trạng thái valid được xóa bằng reset dùng chung. Hai clock và hai reset phần cứng của mỗi FIFO cùng nối vào `i_clk_core` và `i_rst_n_core`.
 
 ## 11. Register and programming model
 
@@ -512,9 +512,9 @@ The theoretical raw line rate is `4 bytes × f_core` per interface before protoc
 
 ### 14.1 Required coding baseline
 
-RTL shall follow VLSIT RTL Design Rules v2: synthesizable SystemVerilog, `logic` signal declarations, no `package`, no plain `always`, no `always_latch`, no `` `define``/`` `undef``, no signed types, `always_comb` and `always_ff` with process prefixes `p_com_` and `p_ff_`, active-low reset names use prefix `i_rst_n_` followed by the clock-domain name, and documented logic sections. All parameters use uppercase `PARA_` names; localparams use uppercase `LPARA_`; enum type names end in `_type_def`. Protocol signal names follow §6.
+RTL shall follow RTL Design Rules v2: synthesizable SystemVerilog, `logic` signal declarations, no `package`, no plain `always`, no `always_latch`, no `` `define``/`` `undef``, no signed types, `always_comb` and `always_ff` with process prefixes `p_com_` and `p_ff_`, active-low reset names use prefix `i_rst_n_` followed by the clock-domain name, and documented logic sections. All parameters use uppercase `PARA_` names; localparams use uppercase `LPARA_`; enum type names end in `_type_def`. Protocol signal names follow §6.
 
-RTL phải theo VLSIT RTL Design Rules v2: SystemVerilog tổng hợp được, khai báo tín hiệu kiểu `logic`, không dùng `package`, `always` thường, `always_latch`, `` `define``/`` `undef`` hoặc kiểu signed; dùng `always_comb`/`always_ff` với prefix process `p_com_`/`p_ff_`; reset active-low dùng prefix `i_rst_n_` kèm tên miền clock; comment mô tả từng khối logic. Parameter viết hoa với `PARA_`; localparam `LPARA_`; tên enum kết thúc `_type_def`. Tên tín hiệu protocol theo §6.
+RTL phải RTL Design Rules v2: SystemVerilog tổng hợp được, khai báo tín hiệu kiểu `logic`, không dùng `package`, `always` thường, `always_latch`, `` `define``/`` `undef`` hoặc kiểu signed; dùng `always_comb`/`always_ff` với prefix process `p_com_`/`p_ff_`; reset active-low dùng prefix `i_rst_n_` kèm tên miền clock; comment mô tả từng khối logic. Parameter viết hoa với `PARA_`; localparam `LPARA_`; tên enum kết thúc `_type_def`. Tên tín hiệu protocol theo §6.
 
 ### 14.2 RTL hierarchy
 
@@ -522,9 +522,9 @@ RTL phải theo VLSIT RTL Design Rules v2: SystemVerilog tổng hợp được, 
 |---|---|---|---|
 | `m_ahb2axi_top` | `m_ahb2axi_top.sv` | Single structural top; fixed AHB/AXI ports | Instantiates only `u_ahb2axi_ctrl` |
 | `m_ahb2axi_ahb_if` | `m_ahb2axi_ahb_if.sv` | AHB protocol phases and AHB responses | One instance in `m_ahb2axi_ctrl`: `u_ahb2axi_ahb_if` |
-| `m_ahb2axi_ctrl` | `m_ahb2axi_ctrl.sv` | The central control module between AHB and AXI interfaces; transfer control, burst handling, attribute mapping and ID rotation | Instantiates one AHB interface, one AXI interface and five FIFO instances `u_vlsit_sfifo_top_0` through `_4` |
+| `m_ahb2axi_ctrl` | `m_ahb2axi_ctrl.sv` | The central control module between AHB and AXI interfaces; transfer control, burst handling, attribute mapping and ID rotation | Instantiates one AHB interface, one AXI interface and five FIFO instances `u_sfifo_top_0` through `_4` |
 | `m_ahb2axi_axi_if` | `m_ahb2axi_axi_if.sv` | AXI channel handshakes and response capture | One instance in `m_ahb2axi_ctrl`: `u_ahb2axi_axi_if` |
-| `m_vlsit_sfifo_top` | Existing `common_rtl/002_SyncFIFO` RTL | Synchronous command/data/response queues | Reused five times; both clock pins tie to `i_clk_core`, both hardware-reset pins tie to `i_rst_n_core` |
+| `m_sfifo_top` | Existing `common_rtl/002_SyncFIFO` RTL | Synchronous command/data/response queues | Reused five times; both clock pins tie to `i_clk_core`, both hardware-reset pins tie to `i_rst_n_core` |
 
 The RTL hierarchy has one top, `m_ahb2axi_top`, and three functional modules: AHB interface, central controller and AXI interface. The top contains only `u_ahb2axi_ctrl`; the controller contains its control RTL plus instances of the two interface modules and five reused FIFOs. Each module is stored in a file with the same basename. Repeated FIFO instance indexes start at zero. / Hierarchy RTL có một top `m_ahb2axi_top` và ba module chức năng: giao diện AHB, controller trung tâm và giao diện AXI. Top chỉ chứa `u_ahb2axi_ctrl`; controller chứa RTL điều khiển cùng các instance của hai module giao diện và năm FIFO dùng lại. Mỗi module nằm trong file trùng tên. Index FIFO bắt đầu từ 0.
 
@@ -628,7 +628,7 @@ Security, safety and reliability obligations beyond the stated attribute mapping
 | REQ-PERF-001 | Conditional buffered-write throughput measurement | TEST-03 |
 | REQ-PERF-002 | Conditional request-issue latency measurement | TEST-07 |
 | REQ-PERF-003 | Unbounded response and READY-stall tests | TEST-07 |
-| REQ-RTL-001 | VLSIT RTL rule checker and hierarchy inspection | Lint/inspection |
+| REQ-RTL-001 | RTL rule checker and hierarchy inspection | Lint/inspection |
 | REQ-REG-001 | Port-list review | TEST-10 |
 | REQ-VER-001 | Verification source review against spec/standards only | Review |
 
@@ -661,7 +661,7 @@ No product-behavior choice remains open. The clock frequency is intentionally TB
 
 | Decision ID | Decision / Quyết định | Source |
 |---|---|---|
-| DEC-NAM-001 | Use VLSIT RTL Design Rules v2 default naming. | User selection |
+| DEC-NAM-001 | Use RTL Design Rules v2 default naming. | User selection |
 | DEC-AHB-001 | Full AHB5 Subordinate, IHI 0033 Version C; HADDR=32, HPROT=7. | User selection |
 | DEC-AXI-001 | AXI4 Manager, IHI 0022 Issue H.c, 32-bit address/data. | User selection |
 | DEC-CLK-001 | AHB, AXI and all FIFO instances use one shared rising-edge clock input `i_clk_core`; frequency remains TBD. | User selection |
@@ -708,5 +708,5 @@ No product-behavior choice remains open. The clock frequency is intentionally TB
 
 ## 22. References used to shape this template
 
-This document follows the VLSIT ASIC IP Design Specification Template and the `vlsit-asic-ip-microspec` writing guide. The product-specific evidence and candidate assessment are in [`research/vlsit_reference_ip_log.md`](research/vlsit_reference_ip_log.md). / Tài liệu theo VLSIT ASIC IP Design Specification Template và hướng dẫn của skill `vlsit-asic-ip-microspec`. Đánh giá IP tham chiếu nằm trong file research log liên kết.
+This document follows the ASIC IP Design Specification Template and the `asic-ip-microspec` writing guide. The product-specific evidence and candidate assessment are in [`research/reference_ip_log.md`](research/reference_ip_log.md). / Tài liệu ASIC IP Design Specification Template và hướng dẫn của skill `asic-ip-microspec`. Đánh giá IP tham chiếu nằm trong file research log liên kết.
 

@@ -1,12 +1,12 @@
 ---
 document_type: asic_ip_design_specification
-document_id: "VLSIT-SFIFO-SPEC"
+document_id: "SFIFO-SPEC"
 title: "Synchronous-Clock FIFO Design Specification"
 ip_name: "Synchronous-Clock FIFO"
 version: "0.1"
 status: "Draft"
 language: "SystemVerilog IEEE 1800-2017"
-rtl_rules: "VLSIT_RTL_Design_Rule.md"
+rtl_rules: "RTL_Design_Rule.md"
 csr_spec: "Not required (no software-visible registers)"
 ---
 
@@ -53,7 +53,7 @@ The interface and the options are inherited from the sibling IP `001_AsyncGrayFI
 
 **Included:**
 
-- Structural top `m_vlsit_sfifo_top` that instantiates the write module, the read module and the FIFO array module.
+- Structural top `m_sfifo_top` that instantiates the write module, the read module and the FIFO array module.
 - Write module (write clock domain): write pointer, full and full-threshold flags, overflow pulse, memory write port, software reset FSM for the write side.
 - Read module (read clock domain): read pointer, empty and empty-threshold flags, underflow pulse, memory read address, software reset FSM for the read side.
 - FIFO array module: a pure RTL array, or a library SRAM with one write port and one read port (replacement branch).
@@ -100,9 +100,9 @@ The interface and the options are inherited from the sibling IP `001_AsyncGrayFI
 
 | Ref ID | Document and revision | Applicable clauses | Authority / notes |
 |---|---|---|---|
-| REF-001 | `VLSIT_RTL_Generator_AI_Model\common_rtl\001_AsyncGrayFIFO\AsyncGrayFIFO_Design_Specification.md`, draft 0.1 (sibling IP) | Interface (6.2), flags and thresholds (10), software reset (10.7), memory (10.5) | Source of the inherited interface and behavior (DEC-002). It is a model, not a protocol: where this specification differs, this specification wins |
+| REF-001 | `RTL_Generator_AI_Model\common_rtl\001_AsyncGrayFIFO\AsyncGrayFIFO_Design_Specification.md`, draft 0.1 (sibling IP) | Interface (6.2), flags and thresholds (10), software reset (10.7), memory (10.5) | Source of the inherited interface and behavior (DEC-002). It is a model, not a protocol: where this specification differs, this specification wins |
 | REF-002 | Decisions of the designer, 2026-10-23 (Section 20) | DEC-001 to DEC-013 | Product behavior: no external product document exists |
-| REF-003 | VLSIT RTL Design Rules v2, `VLSIT_RTL_Generator_AI_Model\spec_template\VLSIT_RTL_Design_Rule.md` | All applicable rules | Mandatory RTL coding, hierarchy, reset, CDC and naming baseline |
+| REF-003 | RTL Design Rules v2, `RTL_Generator_AI_Model\spec_template\RTL_Design_Rule.md` | All applicable rules | Mandatory RTL coding, hierarchy, reset, CDC and naming baseline |
 | REF-004 | IEEE 1800-2017 SystemVerilog | Synthesizable subset | Subject to REF-003 and the selected frontend |
 | REF-005 | Prototype and its logs, `waveforms/proto/` and `waveforms/sfifo_*.txt` | Sections 10.3, 10.4 and 15 | Evidence for the waveforms, the latency and the minimum depth; not the delivered RTL |
 
@@ -116,7 +116,7 @@ No external bus protocol is used, so no document of `reference/md_doc` is cited.
 4. The IP has no registers, so there is no CSR workbook.
 5. Conflicts are resolved through an explicit decision recorded in Section 20.
 
-**Naming rule:** the default naming rule of vlsit-rtl-generator, section 2 of VLSIT_RTL_Design_Rule.md v2 (clauses NAM-01 to NAM-09 and PRT-01), path `VLSIT_RTL_Generator_AI_Model\spec_template\VLSIT_RTL_Design_Rule.md`, version v2, chosen by the designer on 2026-10-23 (answer 1A, rule R-026, DEC-001).
+**Naming rule:** the default naming rule of asic-rtl-generator, section 2 of RTL_Design_Rule.md v2 (clauses NAM-01 to NAM-09 and PRT-01), path `RTL_Generator_AI_Model\spec_template\RTL_Design_Rule.md`, version v2, chosen by the designer on 2026-10-23 (answer 1A, rule R-026, DEC-001).
 
 ### 2.3 Compliance declaration
 
@@ -161,7 +161,7 @@ No external bus protocol is used, so no document of `reference/md_doc` is cited.
 | REQ-PERF-004 | After a read from a full FIFO, o_full shall fall after the first rising edge of i_clk_wr that is strictly later than the read edge (`PARA_SFIFO_PTR_RETIME` = 0), or after the second such edge (`PARA_SFIFO_PTR_RETIME` = 1). | DEC-013 | All configurations | Simulation: TEST-006; waveform WF-006, WF-007 |
 | REQ-PERF-005 | The boundary flags shall be exact in their own domain with no extra latency: o_full shall be 1 in the cycle after the write that stores the last free place, and o_empty shall be 1 in the cycle after the read that takes the last word. | DEC-013 | All configurations | Simulation: TEST-003, TEST-004 |
 | REQ-RTL-001 | The RTL shall comply with REF-003 and shall use the hierarchy of Section 14.2. | REF-003 | All configurations | Lint and rule check: TEST-014 |
-| REQ-RTL-002 | The library SRAM shall be instantiated only inside a wrapper module of `000_Common` (the cell `VLSIT_CELL_SRAM_1W1R`), with the instance name `u_dont_touch_` followed by the function name (REF-003 NAM-09), and shall behave like the array branch from the point of view of Section 10. | DEC-004 | CFG-MACRO | Simulation with both branches: TEST-012; rule check: TEST-014 |
+| REQ-RTL-002 | The library SRAM shall be instantiated only inside a wrapper module of `000_Common` (the cell `CELL_SRAM_1W1R`), with the instance name `u_dont_touch_` followed by the function name (REF-003 NAM-09), and shall behave like the array branch from the point of view of Section 10. | DEC-004 | CFG-MACRO | Simulation with both branches: TEST-012; rule check: TEST-014 |
 | REQ-RTL-003 | The IP shall contain no synchronizer module and no cell wrapper other than the SRAM wrapper. The retiming flop of `PARA_SFIFO_PTR_RETIME` shall be a plain flip-flop of the RTL. | DEC-005, DEC-006 | All configurations | Inspection: TEST-014 |
 | REQ-VER-001 | Every waveform of the waveform plan (Section 10.3) shall exist as an image with its WaveJSON source, and the prototype scripts shall reproduce them. | DEC-011 | All configurations | File check and rerun: TEST-016 |
 | REQ-VER-002 | The scoreboard regression shall cover the depths 2, 3, 5, 8 and 12, both values of `PARA_SFIFO_PTR_RETIME`, and several clock ratios including equal clocks, and shall report no error. | DEC-005 | All configurations | Regression: TEST-017 |
@@ -188,16 +188,16 @@ The IP has a write side in the write clock domain, a read side in the read clock
 
 | Block | Responsibility | Inputs / outputs | Clock/reset domain | State or storage |
 |---|---|---|---|---|
-| m_vlsit_sfifo_wr | Write pointer, write acceptance, full and full-threshold flags, overflow pulse, memory write port, retiming flops of the read pointer and the acknowledge, software reset FSM of the write side with its request and busy flops | Write interface, read pointer and acknowledge from the read side, write pointer and request to the read side, memory write port | CLK-WR / RST-WR | Write pointer, flag flops, FSM state, request, busy, optional retiming flops |
-| m_vlsit_sfifo_rd | Read pointer, read acceptance, empty and empty-threshold flags, underflow pulse, memory read address (address of the next read pointer), retiming flops of the write pointer and the request, software reset FSM of the read side with its acknowledge flop | Read interface, write pointer and request from the write side, read pointer and acknowledge to the write side, memory read port | CLK-RD / RST-RD | Read pointer, flag flops, FSM state, acknowledge, optional retiming flops |
-| m_vlsit_sfifo_mem | Storage: a pure RTL array with a registered read port, or the library SRAM wrapper | Memory write port (CLK-WR), memory read port (CLK-RD) | CLK-WR (write port) and CLK-RD (read port) | Array of `PARA_SFIFO_DEPTH` words, read data register |
-| m_vlsit_sfifo_top | Structural wrapper: interface, parameters, interconnect and the three instances | All ports of Section 6.2 | CLK-WR, CLK-RD | None |
+| m_sfifo_wr | Write pointer, write acceptance, full and full-threshold flags, overflow pulse, memory write port, retiming flops of the read pointer and the acknowledge, software reset FSM of the write side with its request and busy flops | Write interface, read pointer and acknowledge from the read side, write pointer and request to the read side, memory write port | CLK-WR / RST-WR | Write pointer, flag flops, FSM state, request, busy, optional retiming flops |
+| m_sfifo_rd | Read pointer, read acceptance, empty and empty-threshold flags, underflow pulse, memory read address (address of the next read pointer), retiming flops of the write pointer and the request, software reset FSM of the read side with its acknowledge flop | Read interface, write pointer and request from the write side, read pointer and acknowledge to the write side, memory read port | CLK-RD / RST-RD | Read pointer, flag flops, FSM state, acknowledge, optional retiming flops |
+| m_sfifo_mem | Storage: a pure RTL array with a registered read port, or the library SRAM wrapper | Memory write port (CLK-WR), memory read port (CLK-RD) | CLK-WR (write port) and CLK-RD (read port) | Array of `PARA_SFIFO_DEPTH` words, read data register |
+| m_sfifo_top | Structural wrapper: interface, parameters, interconnect and the three instances | All ports of Section 6.2 | CLK-WR, CLK-RD | None |
 
 ### 5.2 Block diagram
 
 ![Block diagram of the synchronous-clock FIFO: write side, read side and storage in the top frame (diagram spec: figures/sfifo_diagram_spec.json). The two pointers and the software reset handshake cross between the sides as timed paths without a synchronizer](figures/sfifo_block_diagram.svg)
 
-*Figure 5-1. Block diagram of the synchronous-clock FIFO: write side, read side and storage in the top frame (diagram spec: figures/sfifo_diagram_spec.json). The two pointers and the software reset handshake cross between the sides as timed paths without a synchronizer. Source: `figures/sfifo_block_diagram.drawio` (draw.io, VLSIT library, drawn by `vlsit_spec_diagram.py`). The frame is the top module, the blocks are its instances, each connector is one interface with its mnemonic, and the two tables under the diagram in the source file describe the blocks and the interfaces.*
+*Figure 5-1. Block diagram of the synchronous-clock FIFO: write side, read side and storage in the top frame (diagram spec: figures/sfifo_diagram_spec.json). The two pointers and the software reset handshake cross between the sides as timed paths without a synchronizer. Source: `figures/sfifo_block_diagram.drawio` (draw.io, library, drawn by `spec_diagram.py`). The frame is the top module, the blocks are its instances, each connector is one interface with its mnemonic, and the two tables under the diagram in the source file describe the blocks and the interfaces.*
 
 ### 5.3 Transaction and dataflow
 
@@ -230,7 +230,7 @@ The IP has a write side in the write clock domain, a read side in the read clock
 
 Port names follow the default naming rule (DEC-001). Widths use `LPARA_*` of Section 8. Every port of every module is listed with its function, clock domain and **signal type**. The legend of the signal types is given after the first table. The top-level port list never depends on a parameter value except for widths (REF-003 PRT-03).
 
-**m_vlsit_sfifo_top**
+**m_sfifo_top**
 
 | Port | Direction | Width | Meaning (function) | Clock domain | Signal type | Reset / idle value | Timing / sampling | Configurations |
 |---|---|---:|---|---|---|---|---|---|
@@ -264,7 +264,7 @@ Port names follow the default naming rule (DEC-001). Widths use `LPARA_*` of Sec
 | Data | A bus with a qualifier | Valid only while or when the qualifier named in the brackets is true |
 | Static | A configuration value | Not changed while the FIFO is in use; no clock domain |
 
-The ports of the internal modules m_vlsit_sfifo_wr, m_vlsit_sfifo_rd, m_vlsit_sfifo_mem and m_vlsit_sfifo_ram_macro are listed in Section 14.2.1 with the same columns.
+The ports of the internal modules m_sfifo_wr, m_sfifo_rd, m_sfifo_mem and m_sfifo_ram_macro are listed in Section 14.2.1 with the same columns.
 
 Test and interrupt ports: none (see Sections 6.4 and 16).
 
@@ -347,7 +347,7 @@ Parameters use `parameter logic [31:0]` with names `PARA_SFIFO_*` with the three
 | PARA_SFIFO_DEPTH | Number of entries | 8 | Any integer of 2 or more, no upper limit (DEC-009) | The derived widths depend on it | Storage size and pointer width |
 | PARA_SFIFO_DATA_W | Data bit width | 32 | 1 or more, no upper limit | None | Width of i_wr_data, o_rd_data and the storage |
 | PARA_SFIFO_PTR_RETIME | Pointer path: 0 = direct, 1 = one retiming flop in the destination domain (DEC-006) | 0 | 0 or 1 | None | Latency of the flags and timing of the crossing paths; the function is the same |
-| PARA_SFIFO_MEM_USE_MACRO | Storage branch: 0 = RTL array, 1 = library SRAM wrapper | 0 | 0 or 1 | The wrapper uses the macro model `VLSIT_CELL_SRAM_1W1R` of `000_Common` until the real macro is mapped | Storage branch |
+| PARA_SFIFO_MEM_USE_MACRO | Storage branch: 0 = RTL array, 1 = library SRAM wrapper | 0 | 0 or 1 | The wrapper uses the macro model `CELL_SRAM_1W1R` of `000_Common` until the real macro is mapped | Storage branch |
 | LPARA_ADDR_W | Address width: clog2(DEPTH) | Derived | At least 1 | `PARA_SFIFO_DEPTH` | Width of the memory addresses |
 | LPARA_PTR_W | Pointer width: clog2(2 x DEPTH) | Derived | At least 2 | `PARA_SFIFO_DEPTH` | Width of the pointers; the pointer counts 0 to 2 x DEPTH - 1 |
 | LPARA_OCC_W | Occupancy width: clog2(DEPTH + 1) | Derived | At least 2 | `PARA_SFIFO_DEPTH` | Width of i_full_thr and i_empty_thr; the occupancy is 0 to DEPTH |
@@ -356,7 +356,7 @@ Parameters use `parameter logic [31:0]` with names `PARA_SFIFO_*` with the three
 |---|---|---|---|---|
 | CFG-BASE | Defaults | Flop array, direct pointers | top → wr, rd, mem | Elaborate, lint, synthesize |
 | CFG-RETIME | `PARA_SFIFO_PTR_RETIME` = 1 | One retiming flop per crossing signal | Same hierarchy | Elaborate, lint, synthesize |
-| CFG-MACRO | `PARA_SFIFO_MEM_USE_MACRO` = 1 | Library SRAM wrapper | `m_vlsit_sfifo_ram_macro` under mem | Elaboration with the macro model |
+| CFG-MACRO | `PARA_SFIFO_MEM_USE_MACRO` = 1 | Library SRAM wrapper | `m_sfifo_ram_macro` under mem | Elaboration with the macro model |
 | CFG-ODD | `PARA_SFIFO_DEPTH` = 5 or 12 | Depth not a power of two | Same hierarchy | Elaborate, lint |
 | CFG-MIN | `PARA_SFIFO_DEPTH` = 2, `PARA_SFIFO_DATA_W` = 1 | Smallest legal instance | Same hierarchy | Elaborate, lint |
 
@@ -381,7 +381,7 @@ All data are unsigned four-state vectors, bit 0 the least significant. The word 
 
 The data path has no mode: the flags alone decide acceptance. Two small FSMs run the software reset (Section 10.7).
 
-**Write reset FSM** (m_vlsit_sfifo_wr, `reg_fsm_srst_current_state`, 3 bits; encodings 5 to 7 recover to RUN):
+**Write reset FSM** (m_sfifo_wr, `reg_fsm_srst_current_state`, 3 bits; encodings 5 to 7 recover to RUN):
 
 | Mode/state | Entry condition | Behavior | Exit condition | Outputs / side effects |
 |---|---|---|---|---|
@@ -391,7 +391,7 @@ The data path has no mode: the flags alone decide acceptance. Two small FSMs run
 | ENUM_ST_HOLD | After PTR | Wait for i_rst_n_sw = 1 | i_rst_n_sw = 1: REL | Request 1 |
 | ENUM_ST_REL | i_rst_n_sw is 1 again | Request dropped; wait for the acknowledge to fall and the read pointer seen as 0 (flush check) | Acknowledge 0 and read pointer 0: RUN | Request 0, o_sw_rst_busy 1 |
 
-**Read reset FSM** (m_vlsit_sfifo_rd, `reg_fsm_srst_current_state`, 2 bits; encoding 3 recovers to RUN):
+**Read reset FSM** (m_sfifo_rd, `reg_fsm_srst_current_state`, 2 bits; encoding 3 recovers to RUN):
 
 | Mode/state | Entry condition | Behavior | Exit condition | Outputs / side effects |
 |---|---|---|---|---|
@@ -512,7 +512,7 @@ The rule of REQ-PERF-002, depth at least 4 + 2 x `PARA_SFIFO_PTR_RETIME`, covers
 | Storage ID | Kind | Depth × width | Ports | Read latency | Write mask | Reset/init | ECC/parity | Implementation |
 |---|---|---|---|---|---|---|---|---|
 | MEM-001 | RTL array with a read register | `PARA_SFIFO_DEPTH` × `PARA_SFIFO_DATA_W` | One write port (CLK-WR), one read port (CLK-RD) | 1 read-clock cycle | None (whole word) | None (resetless payload) | None | Inferred flop array |
-| MEM-002 | Library SRAM, one write port and one read port | 2^LPARA_ADDR_W rows × `PARA_SFIFO_DATA_W` | One write port (CLK-WR), one read port (CLK-RD) | 1 read-clock cycle | None (bit write enable tied to 0) | None | None | Wrapper `m_vlsit_sfifo_ram_macro` in `000_Common/rtl_lib` instantiating the cell `VLSIT_CELL_SRAM_1W1R` as `u_dont_touch_sram`, in every flow (DEC-004) |
+| MEM-002 | Library SRAM, one write port and one read port | 2^LPARA_ADDR_W rows × `PARA_SFIFO_DATA_W` | One write port (CLK-WR), one read port (CLK-RD) | 1 read-clock cycle | None (bit write enable tied to 0) | None | None | Wrapper `m_sfifo_ram_macro` in `000_Common/rtl_lib` instantiating the cell `CELL_SRAM_1W1R` as `u_dont_touch_sram`, in every flow (DEC-004) |
 
 The memory is read in every read-clock cycle at the address of the next read pointer. A read of the address that is written at the same edge returns the old word; the flags make this harmless because the read side takes a word only after the flag fell, and the flag falls together with the output register that holds the new word (Section 5.3). The memory is never invalid at an address that is read with o_empty = 0. Reading the old word during a collision is part of the contract of the memory model of `000_Common`.
 
@@ -609,17 +609,17 @@ No timing closure is claimed from RTL alone. The crossing paths are the critical
 
 ### 14.1 Required coding baseline
 
-The VLSIT RTL Design Rules v2 in VLSIT_RTL_Design_Rule.md (REF-003) are the mandatory RTL coding authority. The RTL complies with them without local exceptions. Items that matter most for this IP: one module per file with the file name equal to the module name; a structural top; ANSI ports with `input wire` and `output logic`; `reg_`, `w_`, `p_ff_` and `p_com_` names; FSM names `reg_fsm_srst_current_state` and `w_fsm_srst_nxt_state` with `ENUM_ST_*` states and a safe recovery of the unused encodings; parameters `PARA_SFIFO_*` with the three PAR-02 comment lines; at most 30 characters per name; cell and macro instances named `u_dont_touch_` followed by the function name; comment lines of at most 100 characters; port layout and grouping of REF-003 FIL-05 and FIL-06. Every flop of the control state has an asynchronous reset; the memory is the only resetless storage (DEC-016). No SVA, testbench or prototype code belongs to the synthesis file list. The library SRAM and its macro model are in `000_Common`, not in the folder of this IP (REQ-RTL-002).
+The RTL Design Rules v2 in RTL_Design_Rule.md (REF-003) are the mandatory RTL coding authority. The RTL complies with them without local exceptions. Items that matter most for this IP: one module per file with the file name equal to the module name; a structural top; ANSI ports with `input wire` and `output logic`; `reg_`, `w_`, `p_ff_` and `p_com_` names; FSM names `reg_fsm_srst_current_state` and `w_fsm_srst_nxt_state` with `ENUM_ST_*` states and a safe recovery of the unused encodings; parameters `PARA_SFIFO_*` with the three PAR-02 comment lines; at most 30 characters per name; cell and macro instances named `u_dont_touch_` followed by the function name; comment lines of at most 100 characters; port layout and grouping of REF-003 FIL-05 and FIL-06. Every flop of the control state has an asynchronous reset; the memory is the only resetless storage (DEC-016). No SVA, testbench or prototype code belongs to the synthesis file list. The library SRAM and its macro model are in `000_Common`, not in the folder of this IP (REQ-RTL-002).
 
 ### 14.2 RTL hierarchy
 
 | Module | Responsibility | Parent / instance | Clock/reset domains | Interface |
 |---|---|---|---|---|
-| m_vlsit_sfifo_top | Structural top: ports, parameters, interconnect, instances | Top | CLK-WR and CLK-RD | All ports of Section 6.2 |
-| m_vlsit_sfifo_wr | Write side and software reset FSM of the write domain | m_vlsit_sfifo_top / u_wr | CLK-WR / RST-WR | Write interface, pointers and handshake, memory write port |
-| m_vlsit_sfifo_rd | Read side and software reset FSM of the read domain | m_vlsit_sfifo_top / u_rd | CLK-RD / RST-RD | Read interface, pointers and handshake, memory read port |
-| m_vlsit_sfifo_mem | Array or SRAM wrapper | m_vlsit_sfifo_top / u_mem | CLK-WR (write port), CLK-RD (read port) | Memory ports |
-| m_vlsit_sfifo_ram_macro | SRAM wrapper (library) in `000_Common/rtl_lib` | m_vlsit_sfifo_mem / u_ram_macro (only when `PARA_SFIFO_MEM_USE_MACRO` = 1) | CLK-WR and CLK-RD | Memory ports with library pin names |
+| m_sfifo_top | Structural top: ports, parameters, interconnect, instances | Top | CLK-WR and CLK-RD | All ports of Section 6.2 |
+| m_sfifo_wr | Write side and software reset FSM of the write domain | m_sfifo_top / u_wr | CLK-WR / RST-WR | Write interface, pointers and handshake, memory write port |
+| m_sfifo_rd | Read side and software reset FSM of the read domain | m_sfifo_top / u_rd | CLK-RD / RST-RD | Read interface, pointers and handshake, memory read port |
+| m_sfifo_mem | Array or SRAM wrapper | m_sfifo_top / u_mem | CLK-WR (write port), CLK-RD (read port) | Memory ports |
+| m_sfifo_ram_macro | SRAM wrapper (library) in `000_Common/rtl_lib` | m_sfifo_mem / u_ram_macro (only when `PARA_SFIFO_MEM_USE_MACRO` = 1) | CLK-WR and CLK-RD | Memory ports with library pin names |
 
 State is owned by wr (write pointer, write flags, write FSM, retiming flops of the read pointer and acknowledge), by rd (read pointer, read flags, read FSM, retiming flops of the write pointer and request) and by mem (storage). There is no register logic and no protocol adapter.
 
@@ -627,30 +627,30 @@ State is owned by wr (write pointer, write flags, write FSM, retiming flops of t
 
 Same columns and signal types as Section 6.2. The legend of the signal types is in Section 6.2.
 
-**m_vlsit_sfifo_wr** (CLK-WR): carries i_clk_wr, i_rst_n_wr, i_wr_en, i_wr_data, i_full_thr, o_full, o_full_thr, o_overflow, i_rst_n_sw and o_sw_rst_busy of the top with the same meaning, plus:
+**m_sfifo_wr** (CLK-WR): carries i_clk_wr, i_rst_n_wr, i_wr_en, i_wr_data, i_full_thr, o_full, o_full_thr, o_overflow, i_rst_n_sw and o_sw_rst_busy of the top with the same meaning, plus:
 
 | Port | Direction | Width | Meaning (function) | Clock domain | Signal type | Reset / idle value | Timing / sampling | Configurations |
 |---|---|---:|---|---|---|---|---|---|
-| i_rd_ptr | Input | LPARA_PTR_W | Read pointer from m_vlsit_sfifo_rd | CLK-RD launch, used in CLK-WR | Data (valid at every edge; a flop output of the other domain) | Not applicable | Timed path: used directly by the flag logic, or captured by one flop when `PARA_SFIFO_PTR_RETIME` = 1 | All |
-| o_wr_ptr | Output | LPARA_PTR_W | Write pointer register, launched toward m_vlsit_sfifo_rd | CLK-WR | Data (flop output; changes at the edge that accepts a write) | 0 | Updated at the write-clock edge that accepts a write | All |
+| i_rd_ptr | Input | LPARA_PTR_W | Read pointer from m_sfifo_rd | CLK-RD launch, used in CLK-WR | Data (valid at every edge; a flop output of the other domain) | Not applicable | Timed path: used directly by the flag logic, or captured by one flop when `PARA_SFIFO_PTR_RETIME` = 1 | All |
+| o_wr_ptr | Output | LPARA_PTR_W | Write pointer register, launched toward m_sfifo_rd | CLK-WR | Data (flop output; changes at the edge that accepts a write) | 0 | Updated at the write-clock edge that accepts a write | All |
 | o_mem_wr_en | Output | 1 | Memory write enable: 1 when a write is accepted | CLK-WR | Level (combinational in the cycle of the accepted request) | 0 | The memory stores at the same edge as the pointer increments | All |
 | o_mem_wr_addr | Output | LPARA_ADDR_W | Memory write address: the write pointer modulo the depth | CLK-WR | Data (valid with o_mem_wr_en) | 0 | Derived from the pointer register | All |
 | o_mem_wr_data | Output | PARA_SFIFO_DATA_W | Memory write data: a copy of i_wr_data | CLK-WR | Data (valid with o_mem_wr_en) | Not applicable | Same cycle as i_wr_data | All |
 | o_req_wr | Output | 1 | Software reset request register, launched toward the read side | CLK-WR | Level (flop output) | 0 | Set with the busy flop, cleared when REL starts | All |
 | i_ack_rd | Input | 1 | Software reset acknowledge from the read side | CLK-RD launch, used in CLK-WR | Level (flop output of the other domain) | Not applicable | Timed path; one retiming flop when `PARA_SFIFO_PTR_RETIME` = 1 | All |
 
-**m_vlsit_sfifo_rd** (CLK-RD): carries i_clk_rd, i_rst_n_rd, i_rd_en, i_empty_thr, o_rd_data, o_empty, o_empty_thr and o_underflow of the top with the same meaning, plus:
+**m_sfifo_rd** (CLK-RD): carries i_clk_rd, i_rst_n_rd, i_rd_en, i_empty_thr, o_rd_data, o_empty, o_empty_thr and o_underflow of the top with the same meaning, plus:
 
 | Port | Direction | Width | Meaning (function) | Clock domain | Signal type | Reset / idle value | Timing / sampling | Configurations |
 |---|---|---:|---|---|---|---|---|---|
-| i_wr_ptr | Input | LPARA_PTR_W | Write pointer from m_vlsit_sfifo_wr | CLK-WR launch, used in CLK-RD | Data (valid at every edge; a flop output of the other domain) | Not applicable | Timed path: used directly by the flag logic, or captured by one flop when `PARA_SFIFO_PTR_RETIME` = 1 | All |
-| o_rd_ptr | Output | LPARA_PTR_W | Read pointer register, launched toward m_vlsit_sfifo_wr | CLK-RD | Data (flop output; changes at the edge that accepts a read) | 0 | Updated at the read-clock edge that accepts a read | All |
+| i_wr_ptr | Input | LPARA_PTR_W | Write pointer from m_sfifo_wr | CLK-WR launch, used in CLK-RD | Data (valid at every edge; a flop output of the other domain) | Not applicable | Timed path: used directly by the flag logic, or captured by one flop when `PARA_SFIFO_PTR_RETIME` = 1 | All |
+| o_rd_ptr | Output | LPARA_PTR_W | Read pointer register, launched toward m_sfifo_wr | CLK-RD | Data (flop output; changes at the edge that accepts a read) | 0 | Updated at the read-clock edge that accepts a read | All |
 | o_mem_rd_addr | Output | LPARA_ADDR_W | Memory read address: the next read pointer modulo the depth (show-ahead) | CLK-RD | Data (valid every cycle; the memory is read in every cycle) | 0 | Combinational from the pointer and i_rd_en | All |
 | i_mem_rd_data | Input | PARA_SFIFO_DATA_W | Memory read data (output register of the memory) | CLK-RD | Data (valid one cycle after the address) | Not applicable | Registered inside the memory | All |
 | i_req_wr | Input | 1 | Software reset request from the write side | CLK-WR launch, used in CLK-RD | Level (flop output of the other domain) | Not applicable | Timed path; one retiming flop when `PARA_SFIFO_PTR_RETIME` = 1 | All |
 | o_ack_rd | Output | 1 | Software reset acknowledge register, launched toward the write side | CLK-RD | Level (flop output) | 0 | 1 from the edge that leaves RST until the edge that leaves ACK | All |
 
-**m_vlsit_sfifo_mem**:
+**m_sfifo_mem**:
 
 | Port | Direction | Width | Meaning (function) | Clock domain | Signal type | Reset / idle value | Timing / sampling | Configurations |
 |---|---|---:|---|---|---|---|---|---|
@@ -662,7 +662,7 @@ Same columns and signal types as Section 6.2. The legend of the signal types is 
 | i_rd_addr | Input | LPARA_ADDR_W | Read address, sampled in every read-clock cycle | CLK-RD | Data (valid every cycle) | Not applicable | Sampled at the read-port clock | All |
 | o_rd_data | Output | PARA_SFIFO_DATA_W | Read data: the word of the read address one read-clock cycle later | CLK-RD | Data (registered; valid one cycle after the address) | Not defined (not reset) | A word written at the same edge is not seen: the register keeps the old word, which the flags hide | All |
 
-**m_vlsit_sfifo_ram_macro** (wrapper in `000_Common/rtl_lib`, instantiated by m_vlsit_sfifo_mem when `PARA_SFIFO_MEM_USE_MACRO` = 1; pin names follow the library style of the cell `VLSIT_CELL_SRAM_1W1R` and are exempt from the naming rule as in `001_AsyncGrayFIFO`, DEC-004):
+**m_sfifo_ram_macro** (wrapper in `000_Common/rtl_lib`, instantiated by m_sfifo_mem when `PARA_SFIFO_MEM_USE_MACRO` = 1; pin names follow the library style of the cell `CELL_SRAM_1W1R` and are exempt from the naming rule as in `001_AsyncGrayFIFO`, DEC-004):
 
 | Port | Direction | Width | Meaning (function) | Clock domain | Signal type | Reset / idle value | Timing / sampling | Configurations |
 |---|---|---:|---|---|---|---|---|---|
@@ -679,7 +679,7 @@ Same columns and signal types as Section 6.2. The legend of the signal types is 
 
 | Item | Value / source |
 |---|---|
-| Top / source file list | m_vlsit_sfifo_top, the four design files of Section 14.2, and the wrapper and cell of `000_Common` for CFG-MACRO |
+| Top / source file list | m_sfifo_top, the four design files of Section 14.2, and the wrapper and cell of `000_Common` for CFG-MACRO |
 | Frontend version and options | Recorded per run (REF-003 SCP-02) |
 | Parameters/configuration | CFG-BASE, CFG-RETIME, CFG-MACRO, CFG-ODD, CFG-MIN |
 | Libraries/corners | Chosen by the integrator (OI-001) |
@@ -770,8 +770,8 @@ The SDC delivered with the IP is the executable form of the tables below. The So
 
 | Clock ID | Port / source object | Primary/generated and master | Period, waveform, phase / ratio | Latency / uncertainty / transition | Clock group / mode | Constraint source |
 |---|---|---|---|---|---|---|
-| CLK-WR | i_clk_wr | Primary or generated from the common source | Set by the integrator | Set by the integrator | Related to CLK-RD; one analysis, no asynchronous group | `m_vlsit_sfifo_top.sdc` (delivered with the RTL) |
-| CLK-RD | i_clk_rd | Primary or generated from the same source | Any rational ratio to CLK-WR, fixed phase | Set by the integrator | Related to CLK-WR | `m_vlsit_sfifo_top.sdc` |
+| CLK-WR | i_clk_wr | Primary or generated from the common source | Set by the integrator | Set by the integrator | Related to CLK-RD; one analysis, no asynchronous group | `m_sfifo_top.sdc` (delivered with the RTL) |
+| CLK-RD | i_clk_rd | Primary or generated from the same source | Any rational ratio to CLK-WR, fixed phase | Set by the integrator | Related to CLK-WR | `m_sfifo_top.sdc` |
 
 The two clocks shall be defined so that STA knows their common period and phase (for example as generated clocks of one master, or as primary clocks with waveforms of one common least-common-multiple period). STA then times every path from CLK-WR to CLK-RD and back between the nearest launch and capture edges.
 
@@ -779,13 +779,13 @@ The two clocks shall be defined so that STA knows their common period and phase 
 
 | Interface / port group | Direction | Reference clock | External min / max delay | Input transition / output load | IP timing budget | Mode / condition | Constraint source |
 |---|---|---|---|---|---|---|---|
-| i_wr_en, i_wr_data | Input | CLK-WR | Set by the integrator | Set by the integrator | i_wr_en goes through the acceptance logic to the write pointer, the flags and the memory write enable; i_wr_data to the memory | Functional | `m_vlsit_sfifo_top.sdc` |
-| i_rd_en | Input | CLK-RD | Set by the integrator | Set by the integrator | i_rd_en goes through the acceptance logic to the read pointer, the flags and the memory read address (the next-pointer address) | Functional | `m_vlsit_sfifo_top.sdc` |
-| i_rst_n_sw | Input | CLK-WR | Set by the integrator | Set by the integrator | Zero-latency block: a combinational path to o_full, o_full_thr and the acceptance logic inside CLK-WR | Functional | `m_vlsit_sfifo_top.sdc` |
-| o_full, o_full_thr, o_overflow, o_sw_rst_busy | Output | CLK-WR | Set by the integrator | Set by the integrator | Flop output through at most one gate (the block term) | Functional | `m_vlsit_sfifo_top.sdc` |
-| o_empty, o_empty_thr, o_underflow, o_rd_data | Output | CLK-RD | Set by the integrator | Set by the integrator | Flop output through at most one gate; o_rd_data is the memory output register | Functional | `m_vlsit_sfifo_top.sdc` |
-| i_full_thr, i_empty_thr | Input | none (static) | Not applicable | Set by the integrator | Excluded from timing (EXC-001) | Functional | `m_vlsit_sfifo_top.sdc` |
-| Crossing paths: write pointer and request (CLK-WR to CLK-RD), read pointer and acknowledge (CLK-RD to CLK-WR) | Internal | CLK-WR and CLK-RD | Not applicable | Not applicable | **PTR_RETIME = 0:** flop, occupancy subtraction and comparison, flag flop, within the shortest interval between a launch edge and the next capture edge of the other clock. **PTR_RETIME = 1:** flop to flop only | Functional | `m_vlsit_sfifo_top.sdc` |
+| i_wr_en, i_wr_data | Input | CLK-WR | Set by the integrator | Set by the integrator | i_wr_en goes through the acceptance logic to the write pointer, the flags and the memory write enable; i_wr_data to the memory | Functional | `m_sfifo_top.sdc` |
+| i_rd_en | Input | CLK-RD | Set by the integrator | Set by the integrator | i_rd_en goes through the acceptance logic to the read pointer, the flags and the memory read address (the next-pointer address) | Functional | `m_sfifo_top.sdc` |
+| i_rst_n_sw | Input | CLK-WR | Set by the integrator | Set by the integrator | Zero-latency block: a combinational path to o_full, o_full_thr and the acceptance logic inside CLK-WR | Functional | `m_sfifo_top.sdc` |
+| o_full, o_full_thr, o_overflow, o_sw_rst_busy | Output | CLK-WR | Set by the integrator | Set by the integrator | Flop output through at most one gate (the block term) | Functional | `m_sfifo_top.sdc` |
+| o_empty, o_empty_thr, o_underflow, o_rd_data | Output | CLK-RD | Set by the integrator | Set by the integrator | Flop output through at most one gate; o_rd_data is the memory output register | Functional | `m_sfifo_top.sdc` |
+| i_full_thr, i_empty_thr | Input | none (static) | Not applicable | Set by the integrator | Excluded from timing (EXC-001) | Functional | `m_sfifo_top.sdc` |
+| Crossing paths: write pointer and request (CLK-WR to CLK-RD), read pointer and acknowledge (CLK-RD to CLK-WR) | Internal | CLK-WR and CLK-RD | Not applicable | Not applicable | **PTR_RETIME = 0:** flop, occupancy subtraction and comparison, flag flop, within the shortest interval between a launch edge and the next capture edge of the other clock. **PTR_RETIME = 1:** flop to flop only | Functional | `m_sfifo_top.sdc` |
 
 The crossing paths are the critical paths of the IP. When the clock ratio makes the interval between a launch edge and a capture edge very small, `PARA_SFIFO_PTR_RETIME` = 1 shall be used or the ratio changed. Required max transition, max capacitance and max fanout follow the project defaults.
 
@@ -826,40 +826,40 @@ No false path, multicycle path, maximum delay or clock group is set on the cross
 
 | Requirement ID | RTL module/location | Test/property | Verification method / analysis | Configuration |
 |---|---|---|---|---|
-| REQ-FUNC-001 | m_vlsit_sfifo_wr | TEST-002, SVA-001, COV-005 | Simulation, assertion | All |
-| REQ-FUNC-002 | m_vlsit_sfifo_rd | TEST-002, SVA-002, COV-005 | Simulation, assertion | All |
-| REQ-FUNC-003 | m_vlsit_sfifo_wr, m_vlsit_sfifo_rd, m_vlsit_sfifo_mem | TEST-002, TEST-017, SVA-008 | Scoreboard simulation | All |
-| REQ-FUNC-004 | m_vlsit_sfifo_wr | TEST-003, SVA-001, SVA-005, SVA-011, COV-001 | Simulation, assertion, coverage | All |
-| REQ-FUNC-005 | m_vlsit_sfifo_rd | TEST-004, SVA-002, SVA-004, COV-002 | Simulation, assertion, coverage | All |
-| REQ-FUNC-006 | m_vlsit_sfifo_wr, m_vlsit_sfifo_rd | TEST-008, SVA-011, COV-004 | Simulation, coverage | CFG-ODD, CFG-BASE |
-| REQ-FUNC-007 | m_vlsit_sfifo_wr, m_vlsit_sfifo_rd | TEST-005 | Simulation | All |
-| REQ-FUNC-008 | m_vlsit_sfifo_wr | TEST-003, SVA-006 | Simulation, assertion | All |
-| REQ-FUNC-009 | m_vlsit_sfifo_rd | TEST-004, SVA-007 | Simulation, assertion | All |
-| REQ-FUNC-010 | m_vlsit_sfifo_wr, m_vlsit_sfifo_rd | TEST-002, TEST-003, TEST-004, SVA-003 | Simulation, assertion | All |
-| REQ-IF-001 | m_vlsit_sfifo_top | TEST-014 | Lint, review | All |
-| REQ-IF-002 | m_vlsit_sfifo_wr, m_vlsit_sfifo_rd | TEST-014 | Static structural check | All |
-| REQ-IF-003 | m_vlsit_sfifo_mem, m_vlsit_sfifo_rd | TEST-002, TEST-014 | Simulation, inspection | All |
+| REQ-FUNC-001 | m_sfifo_wr | TEST-002, SVA-001, COV-005 | Simulation, assertion | All |
+| REQ-FUNC-002 | m_sfifo_rd | TEST-002, SVA-002, COV-005 | Simulation, assertion | All |
+| REQ-FUNC-003 | m_sfifo_wr, m_sfifo_rd, m_sfifo_mem | TEST-002, TEST-017, SVA-008 | Scoreboard simulation | All |
+| REQ-FUNC-004 | m_sfifo_wr | TEST-003, SVA-001, SVA-005, SVA-011, COV-001 | Simulation, assertion, coverage | All |
+| REQ-FUNC-005 | m_sfifo_rd | TEST-004, SVA-002, SVA-004, COV-002 | Simulation, assertion, coverage | All |
+| REQ-FUNC-006 | m_sfifo_wr, m_sfifo_rd | TEST-008, SVA-011, COV-004 | Simulation, coverage | CFG-ODD, CFG-BASE |
+| REQ-FUNC-007 | m_sfifo_wr, m_sfifo_rd | TEST-005 | Simulation | All |
+| REQ-FUNC-008 | m_sfifo_wr | TEST-003, SVA-006 | Simulation, assertion | All |
+| REQ-FUNC-009 | m_sfifo_rd | TEST-004, SVA-007 | Simulation, assertion | All |
+| REQ-FUNC-010 | m_sfifo_wr, m_sfifo_rd | TEST-002, TEST-003, TEST-004, SVA-003 | Simulation, assertion | All |
+| REQ-IF-001 | m_sfifo_top | TEST-014 | Lint, review | All |
+| REQ-IF-002 | m_sfifo_wr, m_sfifo_rd | TEST-014 | Static structural check | All |
+| REQ-IF-003 | m_sfifo_mem, m_sfifo_rd | TEST-002, TEST-014 | Simulation, inspection | All |
 | REQ-CLK-001 | All modules | TEST-011, TEST-017, COV-003 | Simulation with several ratios | All |
-| REQ-CLK-002 | m_vlsit_sfifo_top | TEST-014, TEST-015 | Structural check, STA review | All |
-| REQ-CLK-003 | m_vlsit_sfifo_wr, m_vlsit_sfifo_rd | TEST-006, TEST-015 | Simulation, STA review | CFG-BASE, CFG-RETIME |
-| REQ-RESET-001 | m_vlsit_sfifo_wr, m_vlsit_sfifo_rd | TEST-001 | Reset test | All |
-| REQ-RESET-002 | m_vlsit_sfifo_top | TEST-001, TEST-011 | Simulation | All |
-| REQ-SRST-001 | m_vlsit_sfifo_wr | TEST-009 | Simulation | All |
-| REQ-SRST-002 | m_vlsit_sfifo_wr | TEST-009, SVA-009 | Simulation, assertion | All |
-| REQ-SRST-003 | m_vlsit_sfifo_rd | TEST-009, SVA-009 | Simulation, assertion | All |
-| REQ-SRST-004 | m_vlsit_sfifo_wr, m_vlsit_sfifo_rd | TEST-009, COV-006 | Simulation, coverage | All |
-| REQ-SRST-005 | m_vlsit_sfifo_wr, m_vlsit_sfifo_rd | TEST-009 | Simulation | All |
-| REQ-SRST-006 | m_vlsit_sfifo_wr | TEST-009, SVA-010 | Simulation, assertion | All |
-| REQ-SRST-007 | m_vlsit_sfifo_wr, m_vlsit_sfifo_rd | TEST-001, TEST-010, COV-006 | Simulation | All |
-| REQ-SRST-008 | m_vlsit_sfifo_wr | TEST-010, COV-006 | Simulation, coverage | All |
-| REQ-PARAM-001 | m_vlsit_sfifo_top | TEST-013 | Elaboration | CFG-MIN, CFG-ODD |
-| REQ-PERF-001 | m_vlsit_sfifo_wr, m_vlsit_sfifo_rd | TEST-007 | Simulation | All |
-| REQ-PERF-002 | m_vlsit_sfifo_wr, m_vlsit_sfifo_rd | TEST-007 | Simulation, depth sweep | CFG-BASE, CFG-RETIME |
-| REQ-PERF-003 | m_vlsit_sfifo_rd | TEST-006 | Simulation | CFG-BASE, CFG-RETIME |
-| REQ-PERF-004 | m_vlsit_sfifo_wr | TEST-006 | Simulation | CFG-BASE, CFG-RETIME |
-| REQ-PERF-005 | m_vlsit_sfifo_wr, m_vlsit_sfifo_rd | TEST-003, TEST-004, TEST-007 | Simulation | All |
+| REQ-CLK-002 | m_sfifo_top | TEST-014, TEST-015 | Structural check, STA review | All |
+| REQ-CLK-003 | m_sfifo_wr, m_sfifo_rd | TEST-006, TEST-015 | Simulation, STA review | CFG-BASE, CFG-RETIME |
+| REQ-RESET-001 | m_sfifo_wr, m_sfifo_rd | TEST-001 | Reset test | All |
+| REQ-RESET-002 | m_sfifo_top | TEST-001, TEST-011 | Simulation | All |
+| REQ-SRST-001 | m_sfifo_wr | TEST-009 | Simulation | All |
+| REQ-SRST-002 | m_sfifo_wr | TEST-009, SVA-009 | Simulation, assertion | All |
+| REQ-SRST-003 | m_sfifo_rd | TEST-009, SVA-009 | Simulation, assertion | All |
+| REQ-SRST-004 | m_sfifo_wr, m_sfifo_rd | TEST-009, COV-006 | Simulation, coverage | All |
+| REQ-SRST-005 | m_sfifo_wr, m_sfifo_rd | TEST-009 | Simulation | All |
+| REQ-SRST-006 | m_sfifo_wr | TEST-009, SVA-010 | Simulation, assertion | All |
+| REQ-SRST-007 | m_sfifo_wr, m_sfifo_rd | TEST-001, TEST-010, COV-006 | Simulation | All |
+| REQ-SRST-008 | m_sfifo_wr | TEST-010, COV-006 | Simulation, coverage | All |
+| REQ-PARAM-001 | m_sfifo_top | TEST-013 | Elaboration | CFG-MIN, CFG-ODD |
+| REQ-PERF-001 | m_sfifo_wr, m_sfifo_rd | TEST-007 | Simulation | All |
+| REQ-PERF-002 | m_sfifo_wr, m_sfifo_rd | TEST-007 | Simulation, depth sweep | CFG-BASE, CFG-RETIME |
+| REQ-PERF-003 | m_sfifo_rd | TEST-006 | Simulation | CFG-BASE, CFG-RETIME |
+| REQ-PERF-004 | m_sfifo_wr | TEST-006 | Simulation | CFG-BASE, CFG-RETIME |
+| REQ-PERF-005 | m_sfifo_wr, m_sfifo_rd | TEST-003, TEST-004, TEST-007 | Simulation | All |
 | REQ-RTL-001 | All modules | TEST-014 | Lint, rule check | All |
-| REQ-RTL-002 | m_vlsit_sfifo_mem, m_vlsit_sfifo_ram_macro | TEST-012, TEST-014 | Simulation, rule check | CFG-MACRO |
+| REQ-RTL-002 | m_sfifo_mem, m_sfifo_ram_macro | TEST-012, TEST-014 | Simulation, rule check | CFG-MACRO |
 | REQ-RTL-003 | All modules | TEST-014 | Inspection | All |
 | REQ-VER-001 | Verification source set | TEST-016 | File check | All |
 | REQ-VER-002 | Verification source set | TEST-017 | Regression | CFG-BASE, CFG-RETIME |
@@ -872,7 +872,7 @@ No false path, multicycle path, maximum delay or clock group is set on the cross
 |---|---|---|---|---|
 | OI-001 | Open item | Frequency, area and power targets, libraries and corners are not given | Section 13 goals and Section 17 budgets | Needs the integrator |
 | OI-002 | Open item | The minimum depth for gap-free streaming was measured on a prototype for 14 clock ratios only | REQ-PERF-002 states 4 + 2 x `PARA_SFIFO_PTR_RETIME` as a sufficient condition | Re-measure on the RTL (TEST-007) and for the ratios of the product |
-| OI-003 | Open item | The SRAM wrapper `m_vlsit_sfifo_ram_macro` does not exist yet in `000_Common/rtl_lib` | CFG-MACRO cannot be built until it is written (DEC-004) | Create it with the RTL |
+| OI-003 | Open item | The SRAM wrapper `m_sfifo_ram_macro` does not exist yet in `000_Common/rtl_lib` | CFG-MACRO cannot be built until it is written (DEC-004) | Create it with the RTL |
 
 ### 20.2 Assumptions, dependencies and decisions
 
@@ -882,10 +882,10 @@ No false path, multicycle path, maximum delay or clock group is set on the cross
 | ASM-002 | Assumption | The two hardware resets are asserted together and released synchronously to their own clocks, outside the IP | Section 7.3 | Open; integration check |
 | ASM-003 | Assumption | The thresholds are static while the FIFO is in use | Section 6.2; EXC-001 | Open; integration check |
 | ASM-004 | Assumption | The controller holds off writes while o_sw_rst_busy is 1 and i_rst_n_sw is 0 | REQ-SRST-002 | Open; integration check |
-| DEC-001 | Decision | The naming rule is the default of the skill `vlsit-rtl-generator` (VLSIT_RTL_Design_Rule.md v2, section 2) | Every name of the specification | Confirmed by the designer, 2026-10-23 (answer 1A) |
+| DEC-001 | Decision | The naming rule is the default of the skill `asic-rtl-generator` (RTL_Design_Rule.md v2, section 2) | Every name of the specification | Confirmed by the designer, 2026-10-23 (answer 1A) |
 | DEC-002 | Decision | The interface and the options are inherited from `001_AsyncGrayFIFO`, without the clock-domain crossing: one clock domain per side, binary pointers, thresholds, overflow and underflow pulses, software reset | Sections 6 and 10 | Confirmed by the designer, 2026-10-23 (answer 2A) |
 | DEC-003 | Decision | The read is show-ahead: o_rd_data is always the word at the read pointer, with no valid output | Section 10.5; REQ-FUNC-002 | Confirmed by the designer, 2026-10-23 (answer 3A) |
-| DEC-004 | Decision | The storage is a separate module with an RTL array and a library SRAM branch; the depth is any integer of 2 or more; the SRAM wrapper is a new module `m_vlsit_sfifo_ram_macro` in `000_Common/rtl_lib` (the cell `VLSIT_CELL_SRAM_1W1R` is reused) | Section 10.5; OI-003 | Confirmed by the designer, 2026-10-23 (round 1 answer 4A, depth clarification, round 3 answer 2B) |
+| DEC-004 | Decision | The storage is a separate module with an RTL array and a library SRAM branch; the depth is any integer of 2 or more; the SRAM wrapper is a new module `m_sfifo_ram_macro` in `000_Common/rtl_lib` (the cell `CELL_SRAM_1W1R` is reused) | Section 10.5; OI-003 | Confirmed by the designer, 2026-10-23 (round 1 answer 4A, depth clarification, round 3 answer 2B) |
 | DEC-005 | Decision | The write and read clocks have different frequencies but are synchronous to each other, any rational ratio; the IP has no synchronizer and the paths between the domains are timed paths | Sections 1, 7, 17 | Confirmed by the designer, 2026-10-23 (answer 1A of round 2 and the statement of round 1) |
 | DEC-006 | Decision | A parameter `PARA_SFIFO_PTR_RETIME` selects the direct pointer path (0) or one retiming flop in the destination domain (1) | REQ-CLK-003; Section 10.4 | Confirmed by the designer, 2026-10-23 (answer 2D of round 2) |
 | DEC-007 | Decision | The reset scheme is inherited: hardware resets i_rst_n_wr and i_rst_n_rd, software reset i_rst_n_sw with o_sw_rst_busy and a four-phase handshake; the crossing of the handshake signals is direct | Sections 7.3 and 10.7 | Confirmed by the designer, 2026-10-23 (answer 3A of round 2) |
@@ -895,7 +895,7 @@ No false path, multicycle path, maximum delay or clock group is set on the cross
 | DEC-011 | Decision | The waveform plan is the proposed list of the author with the back-to-back waveforms asked by the designer, 15 waveforms from a prototype simulation | Section 10.3 | Confirmed by the designer, 2026-10-23 (answer 3 of round 3); the split into 15 figures is the author's |
 | DEC-012 | Decision | Continuous write and continuous read have only the initial latency and no gap (gap-free streaming) | REQ-PERF-001, REQ-PERF-002 | Required by the designer, 2026-10-23 |
 | DEC-013 | Decision | The flags are flip-flops computed from the next pointer values (look-ahead): exact boundaries in the own domain, one destination edge of latency for the other side; the empty flag and the memory output register load at the same edge | Sections 5.1, 10.6 | Confirmed by the designer, 2026-10-23 (answer 1A of round 4) |
-| DEC-014 | Decision | Names: top `m_vlsit_sfifo_top`, modules `m_vlsit_sfifo_wr`, `m_vlsit_sfifo_rd`, `m_vlsit_sfifo_mem`, parameters `PARA_SFIFO_*` | All names | Author's choice; to be confirmed by the designer |
+| DEC-014 | Decision | Names: top `m_sfifo_top`, modules `m_sfifo_wr`, `m_sfifo_rd`, `m_sfifo_mem`, parameters `PARA_SFIFO_*` | All names | Author's choice; to be confirmed by the designer |
 | DEC-015 | Decision | The pointers count modulo two times the depth (one wrap bit), so the full and empty cases are told apart for any depth | REQ-FUNC-006; Section 9 | Author's choice; to be confirmed by the designer |
 | DEC-016 | Decision | The memory content is resetless payload; every other flop is reset asynchronously | Section 7.3 | Author's choice (REF-003 SEQ-04); to be confirmed by the designer |
 | DEC-017 | Decision | The software reset handshake signals (request, acknowledge) and the flush check follow `PARA_SFIFO_PTR_RETIME` like the pointers | Section 10.7 | Author's choice; to be confirmed by the designer |
@@ -906,9 +906,9 @@ No false path, multicycle path, maximum delay or clock group is set on the cross
 | DEC-022 | Decision | A read of the address that is written at the same edge returns the old word; the flags hide it | Section 10.5 | Author's choice, as in `001_AsyncGrayFIFO` (DEC-041 there); to be confirmed by the designer |
 | DEC-023 | Decision | The gap-free depth rule 4 + 2 x `PARA_SFIFO_PTR_RETIME` is stated as a measured sufficient condition | REQ-PERF-002; OI-002 | Author's choice from the prototype sweep; to be confirmed by the designer |
 | DEC-024 | Decision | After reset the o_full_thr flop is 0 until the first clock edge after release; the first cycle may show 0 even if i_full_thr is 0 | Section 10.6 | Author's choice; to be confirmed by the designer |
-| DEP-001 | Dependency | `000_Common`: the cell `VLSIT_CELL_SRAM_1W1R` and the new wrapper `m_vlsit_sfifo_ram_macro` (OI-003) | CFG-MACRO | Integration |
+| DEP-001 | Dependency | `000_Common`: the cell `CELL_SRAM_1W1R` and the new wrapper `m_sfifo_ram_macro` (OI-003) | CFG-MACRO | Integration |
 | DEP-002 | Dependency | A clock source that provides two related clocks, and a reset controller for each domain | REQ-CLK-001, REQ-RESET-002 | Integration |
-| DEP-003 | Dependency | The prototype scripts of `waveforms/proto/` need iverilog, vvp, Python 3, and the skill script `vlsit_waveform_svg.py` | REQ-VER-001 | Tool setup |
+| DEP-003 | Dependency | The prototype scripts of `waveforms/proto/` need iverilog, vvp, Python 3, and the skill script `waveform_svg.py` | REQ-VER-001 | Tool setup |
 
 ## 21. Glossary
 
@@ -928,8 +928,8 @@ No false path, multicycle path, maximum delay or clock group is set on the cross
 
 ## 22. References used to shape this template
 
-1. `VLSIT_RTL_Generator_AI_Model\common_rtl\001_AsyncGrayFIFO\AsyncGrayFIFO_Design_Specification.md`: the interface, flags and software reset inherited by this IP.
-2. `VLSIT_RTL_Generator_AI_Model\spec_template\VLSIT_RTL_Design_Rule.md` v2: naming, hierarchy and coding rules.
-3. `VLSIT_RTL_Generator_AI_Model\spec_template\VLSIT_ASIC_IP_Design_Specification_Template.md`: structure of this document.
+1. `RTL_Generator_AI_Model\common_rtl\001_AsyncGrayFIFO\AsyncGrayFIFO_Design_Specification.md`: the interface, flags and software reset inherited by this IP.
+2. `RTL_Generator_AI_Model\spec_template\RTL_Design_Rule.md` v2: naming, hierarchy and coding rules.
+3. `RTL_Generator_AI_Model\spec_template\ASIC_IP_Design_Specification_Template.md`: structure of this document.
 4. `research/reference_ip_log.md`: reference-IP research of this design; no qualified public IP was found.
 5. `waveforms/proto/`: the prototype and the scripts that produced the waveforms, the latency table, the minimum-depth table and the regression result.

@@ -1,12 +1,12 @@
 ---
 document_type: asic_ip_design_specification
-document_id: "VLSIT-APB-TLUL-BRIDGE-SPEC"
+document_id: "APB-TLUL-BRIDGE-SPEC"
 title: "APB4 to TL-UL Bridge Design Specification"
 ip_name: "m_apb_tlul_bridge"
 version: "0.1"
 status: "Draft"
 language: "SystemVerilog IEEE 1800-2017"
-rtl_rules: "VLSIT_RTL_Design_Rule.md"
+rtl_rules: "RTL_Design_Rule.md"
 csr_spec: "Not required (no software-visible registers)"
 ---
 
@@ -82,11 +82,11 @@ The design goals are low latency and clean timing: the TL-UL request is launched
 
 | Ref ID | Document and revision | Applicable clauses | Authority / notes |
 |---|---|---|---|
-| REF-001 | Arm AMBA APB Protocol Specification, IHI 0024 Issue D (ID041221), APB4 signal set (`../../.claude/skills/vlsit-asic-ip-microspec/reference/md_doc/vlsit_apb_amba_apb_ihi0024d.md`; licensed, local copy only, not redistributed) | Chapter 2 signals; 3.1 write transfers; 3.2 write strobes; 3.3 read transfers; 3.4 error response; 4.1 operating states; Appendix A signal validity | Protocol authority for APB4. Issue D covers APB2 to APB5; only the Issue C (APB4) signals PPROT and PSTRB are used |
-| REF-002 | OpenTitan TL-UL bus specification, lowRISC/opentitan commit ee5f4a1 (`../../.claude/skills/vlsit-asic-ip-microspec/reference/md_doc/vlsit_tilelink_ul_opentitan_tlul.md`) | Signals; usage of source, opcode, size and mask; explicit error cases; timing diagrams | Protocol authority for the TL-UL profile |
-| REF-003 | VLSIT RTL Design Rules v2, VLSIT_RTL_Design_Rule.md | All applicable rules | Mandatory RTL coding, hierarchy, reset, CDC and naming baseline |
+| REF-001 | Arm AMBA APB Protocol Specification, IHI 0024 Issue D (ID041221), APB4 signal set (`../../.claude/skills/asic-ip-microspec/reference/md_doc/apb_amba_apb_ihi0024d.md`; licensed, local copy only, not redistributed) | Chapter 2 signals; 3.1 write transfers; 3.2 write strobes; 3.3 read transfers; 3.4 error response; 4.1 operating states; Appendix A signal validity | Protocol authority for APB4. Issue D covers APB2 to APB5; only the Issue C (APB4) signals PPROT and PSTRB are used |
+| REF-002 | OpenTitan TL-UL bus specification, lowRISC/opentitan commit ee5f4a1 (`../../.claude/skills/asic-ip-microspec/reference/md_doc/tilelink_ul_opentitan_tlul.md`) | Signals; usage of source, opcode, size and mask; explicit error cases; timing diagrams | Protocol authority for the TL-UL profile |
+| REF-003 | RTL Design Rules v2, RTL_Design_Rule.md | All applicable rules | Mandatory RTL coding, hierarchy, reset, CDC and naming baseline |
 | REF-004 | IEEE 1800-2017 SystemVerilog | Synthesizable subset | Subject to REF-003 and the selected frontend |
-| REF-005 | OpenTitan TL-UL protocol checker, lowRISC/opentitan commit f6298b3 (`../../.claude/skills/vlsit-asic-ip-microspec/reference/md_doc/vlsit_tilelink_ul_protocol_checker.md`) | Channel A and channel D checks | Source of the protocol assertions of section 15 |
+| REF-005 | OpenTitan TL-UL protocol checker, lowRISC/opentitan commit f6298b3 (`../../.claude/skills/asic-ip-microspec/reference/md_doc/tilelink_ul_protocol_checker.md`) | Channel A and channel D checks | Source of the protocol assertions of section 15 |
 | REF-006 | SiFive TileLink Specification 1.7.1 | Sections 4.6, 5.4, 6.2 | Base protocol of REF-002; not downloaded, see OI-003 |
 
 ### 2.2 Source-of-truth and conflict handling
@@ -182,7 +182,7 @@ Internal interface between the two modules (all wires, no register crosses the b
 
 ![Block diagram of m_apb_tlul_bridge](figures/block_diagram.svg)
 
-*Figure 5-1. Source: `figures/block_diagram.json`, generated as TikZ (`figures/block_diagram.tex`) by `scripts/vlsit_block_diagram.py`.*
+*Figure 5-1. Source: `figures/block_diagram.json`, generated as TikZ (`figures/block_diagram.tex`) by `scripts/block_diagram.py`.*
 
 ### 5.3 Transaction and dataflow
 
@@ -502,7 +502,7 @@ No timing closure is claimed from RTL alone. The early-launch choice puts the le
 
 ### 14.1 Required coding baseline
 
-The VLSIT RTL Design Rules v2 in VLSIT_RTL_Design_Rule.md (REF-003) are the mandatory RTL coding authority. The RTL complies with it without local exceptions. Items that matter most for this IP: one module per file with the file name equal to the module name; a structural top (HIE-02); ANSI ports with `input wire` and `output logic`; `reg_`, `w_`, `p_ff_`, `p_com_` names; FSM names `reg_fsm_apb_current_state`, `w_fsm_apb_nxt_state`, `reg_fsm_tlul_current_state`, `w_fsm_tlul_nxt_state` with `ENUM_ST_*` members (ENM-04, ENM-05); parameters `PARA_*` with the three PAR-02 comment lines; at most 30 characters per name (NAM-07); comment lines of at most 100 characters; every flip-flop, including the payload registers, has the asynchronous reset of section 7.3 (SEQ-04, DEC-013).
+The RTL Design Rules v2 in RTL_Design_Rule.md (REF-003) are the mandatory RTL coding authority. The RTL complies with it without local exceptions. Items that matter most for this IP: one module per file with the file name equal to the module name; a structural top (HIE-02); ANSI ports with `input wire` and `output logic`; `reg_`, `w_`, `p_ff_`, `p_com_` names; FSM names `reg_fsm_apb_current_state`, `w_fsm_apb_nxt_state`, `reg_fsm_tlul_current_state`, `w_fsm_tlul_nxt_state` with `ENUM_ST_*` members (ENM-04, ENM-05); parameters `PARA_*` with the three PAR-02 comment lines; at most 30 characters per name (NAM-07); comment lines of at most 100 characters; every flip-flop, including the payload registers, has the asynchronous reset of section 7.3 (SEQ-04, DEC-013).
 
 ### 14.2 RTL hierarchy
 
@@ -713,7 +713,7 @@ The SDC delivered with the IP is the executable form of the tables below. The So
 | TBD-002 | Open decision | Frequency, area and power targets depend on library and corner | Section 13 goals | Needs the integrator |
 | OI-001 | Open item | Bus integrity: REF-002 lists the integrity scheme as "To be filled in", yet OpenTitan devices that check command integrity may return d_error for a request whose a_user carries no valid integrity | The bridge may be unusable against such a device (every access gets PSLVERR) | Check the target device configuration before integration |
 | OI-002 | Open item | Whether an APB master can ever issue a first Access cycle without a preceding Setup phase in the target SoC (ASM-001) | A hang would result | Integration check |
-| OI-003 | Open item | The base TileLink specification (REF-006) is not in `../../.claude/skills/vlsit-asic-ip-microspec/reference/md_doc` | REF-005 section references are not cross-checked | User to supply the PDF |
+| OI-003 | Open item | The base TileLink specification (REF-006) is not in `../../.claude/skills/asic-ip-microspec/reference/md_doc` | REF-005 section references are not cross-checked | User to supply the PDF |
 | OI-004 | Open item | Clock frequency range | Sections 7.1 and 17.1.1 | Needs the integrator |
 
 ## 21. Glossary
@@ -734,8 +734,8 @@ The SDC delivered with the IP is the executable form of the tables below. The So
 
 ## 22. References used to shape this template
 
-1. Arm AMBA APB Protocol Specification, IHI 0024 Issue D, `../../.claude/skills/vlsit-asic-ip-microspec/reference/md_doc/vlsit_apb_amba_apb_ihi0024d.md` (licensed, local use only): signals, transfers, error response, operating states, signal validity.
-2. OpenTitan TL-UL bus specification, `../../.claude/skills/vlsit-asic-ip-microspec/reference/md_doc/vlsit_tilelink_ul_opentitan_tlul.md` (Apache-2.0, lowRISC): signals, opcodes, errors, timing diagrams.
-3. OpenTitan TL-UL protocol checker, `../../.claude/skills/vlsit-asic-ip-microspec/reference/md_doc/vlsit_tilelink_ul_protocol_checker.md` (Apache-2.0, lowRISC): checks used in section 15.3.
-4. VLSIT ASIC IP Design Specification Template and VLSIT RTL Design Rules v2: structure and coding baseline.
+1. Arm AMBA APB Protocol Specification, IHI 0024 Issue D, `../../.claude/skills/asic-ip-microspec/reference/md_doc/apb_amba_apb_ihi0024d.md` (licensed, local use only): signals, transfers, error response, operating states, signal validity.
+2. OpenTitan TL-UL bus specification, `../../.claude/skills/asic-ip-microspec/reference/md_doc/tilelink_ul_opentitan_tlul.md` (Apache-2.0, lowRISC): signals, opcodes, errors, timing diagrams.
+3. OpenTitan TL-UL protocol checker, `../../.claude/skills/asic-ip-microspec/reference/md_doc/tilelink_ul_protocol_checker.md` (Apache-2.0, lowRISC): checks used in section 15.3.
+4. ASIC IP Design Specification Template and RTL Design Rules v2: structure and coding baseline.
 5. Reference-IP research of this design: `research/reference_ip_log.md` (no qualified reference IP was found).

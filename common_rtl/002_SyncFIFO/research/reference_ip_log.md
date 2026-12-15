@@ -1,6 +1,6 @@
 # Reference IP research log - Synchronous-Clock FIFO
 
-Date: 2026-10-23. Tool: `vlsit_ip_search.py search ... --source both` (GitHub and Gitee). Rules: R-010 (evidence filter), R-011 (Chinese-language sources), R-012 (no copy of reference IP).
+Date: 2026-10-23. Tool: `ip_search.py search ... --source both` (GitHub and Gitee). Rules: R-010 (evidence filter), R-011 (Chinese-language sources), R-012 (no copy of reference IP).
 
 ## Queries
 

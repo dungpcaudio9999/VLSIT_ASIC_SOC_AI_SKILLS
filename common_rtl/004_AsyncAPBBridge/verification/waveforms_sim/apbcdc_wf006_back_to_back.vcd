@@ -184,7 +184,7 @@ $var parameter 32 Z" PARA_APBCDC_HS_TYPE $end
 $var parameter 32 [" PARA_APBCDC_USER_DATA_W $end
 $var parameter 32 \" PARA_APBCDC_USER_REQ_W $end
 $var parameter 32 ]" PARA_APBCDC_USER_RESP_W $end
-$scope module u_vlsit_apbcdc_mst $end
+$scope module u_apbcdc_mst $end
 $var wire 16 ^" i_apb_paddr [15:0] $end
 $var wire 4 _" i_apb_pauser [3:0] $end
 $var wire 1 J i_apb_penable $end
@@ -259,7 +259,7 @@ $var parameter 32 2# PARA_APBCDC_SYNC_RST_VAL $end
 $var parameter 32 3# PARA_APBCDC_SYNC_W $end
 $scope begin gen_bit_cell[0] $end
 $var parameter 2 4# gen_bit $end
-$scope module u_vlsit_apbcdc_cell_sync $end
+$scope module u_apbcdc_cell_sync $end
 $var wire 1 C i_clk_dst $end
 $var wire 1 s i_rst_n_dst $end
 $var wire 1 m" o_q $end
@@ -300,7 +300,7 @@ $upscope $end
 $scope begin p_ff_resp_payload $end
 $upscope $end
 $upscope $end
-$scope module u_vlsit_apbcdc_slv $end
+$scope module u_apbcdc_slv $end
 $var wire 4 =# i_apb_pbuser [3:0] $end
 $var wire 16 ># i_apb_prdata [15:0] $end
 $var wire 1 w i_apb_pready $end
@@ -375,7 +375,7 @@ $var parameter 32 o# PARA_APBCDC_SYNC_RST_VAL $end
 $var parameter 32 p# PARA_APBCDC_SYNC_W $end
 $scope begin gen_bit_cell[0] $end
 $var parameter 2 q# gen_bit $end
-$scope module u_vlsit_apbcdc_cell_sync $end
+$scope module u_apbcdc_cell_sync $end
 $var wire 1 D i_clk_dst $end
 $var wire 1 E" i_d $end
 $var wire 1 t i_rst_n_dst $end
@@ -413,7 +413,7 @@ $var parameter 32 {# PARA_APBCDC_SYNC_RST_VAL $end
 $var parameter 32 |# PARA_APBCDC_SYNC_W $end
 $scope begin gen_bit_cell[0] $end
 $var parameter 2 }# gen_bit $end
-$scope module u_vlsit_apbcdc_cell_sync $end
+$scope module u_apbcdc_cell_sync $end
 $var wire 1 D i_clk_dst $end
 $var wire 1 B" i_d $end
 $var wire 1 t i_rst_n_dst $end

@@ -1,6 +1,6 @@
 # Reference IP research log - Asynchronous AXI bridge
 
-Date: 2026-10-25. Tool: `vlsit_ip_search.py search ... --source both` (GitHub and Gitee). Rules: R-010 (evidence filter), R-011 (Chinese-language sources), R-012 (no copy of reference IP).
+Date: 2026-10-25. Tool: `ip_search.py search ... --source both` (GitHub and Gitee). Rules: R-010 (evidence filter), R-011 (Chinese-language sources), R-012 (no copy of reference IP).
 
 ## Queries
 
@@ -28,7 +28,7 @@ None. No candidate is qualified under R-010, so none is used, and no code was do
 
 ## Findings that shaped the specification
 
-None from public IP. The specification is built on the sibling IP `001_AsyncGrayFIFO` of this repository (each channel is one asynchronous Gray FIFO) and on the converted AXI standard `vlsit_axi_amba_axi_ihi0022h_c.md` (Arm IHI 0022 issue H.c).
+None from public IP. The specification is built on the sibling IP `001_AsyncGrayFIFO` of this repository (each channel is one asynchronous Gray FIFO) and on the converted AXI standard `axi_amba_axi_ihi0022h_c.md` (Arm IHI 0022 issue H.c).
 
 ## What was not done
 

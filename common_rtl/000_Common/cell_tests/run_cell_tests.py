@@ -1,11 +1,11 @@
-"""Run the unit tests of the basic cells VLSIT_CELL_* (needs iverilog and vvp on PATH).
+"""Run the unit tests of the basic cells CELL_* (needs iverilog and vvp on PATH).
 
 Usage:  python run_cell_tests.py
 """
 import glob, os, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CELLS = sorted(glob.glob(os.path.join(HERE, '..', 'rtl_cells', 'VLSIT_CELL_*.sv')))
+CELLS = sorted(glob.glob(os.path.join(HERE, '..', 'rtl_cells', 'CELL_*.sv')))
 rc = 0
 with tempfile.TemporaryDirectory() as tmp:
     for tb in ('tb_cells_comb.sv', 'tb_cells_seq.sv'):

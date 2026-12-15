@@ -1,4 +1,4 @@
-"""Run the tests of m_vlsit_rst_sync and m_vlsit_tie in both flows (needs iverilog and vvp on PATH).
+"""Run the tests of m_rst_sync and m_tie in both flows (needs iverilog and vvp on PATH).
 
 Usage:  python run_lib_tests.py
 """
@@ -6,12 +6,12 @@ import glob, os, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 COMMON = os.path.abspath(os.path.join(HERE, '..'))
-SRC = [os.path.join(COMMON, 'rtl_lib', 'm_vlsit_rst_sync.sv'), os.path.join(COMMON, 'rtl_lib', 'm_vlsit_tie.sv')]
-SRC += sorted(glob.glob(os.path.join(COMMON, 'rtl_cells', 'VLSIT_CELL_*.sv')))
+SRC = [os.path.join(COMMON, 'rtl_lib', 'm_rst_sync.sv'), os.path.join(COMMON, 'rtl_lib', 'm_tie.sv')]
+SRC += sorted(glob.glob(os.path.join(COMMON, 'rtl_cells', 'CELL_*.sv')))
 # (testbench, defines, plusargs)
-RUNS = [('tb_rst_sync.sv', ['-DVLSIT_SYNTHESIS'], []),
+RUNS = [('tb_rst_sync.sv', ['-DSYNTHESIS'], []),
         ('tb_rst_sync.sv', [], ['+RSTSYNC_MSYNC_EN=0']),
-        ('tb_tie.sv', ['-DVLSIT_SYNTHESIS'], []), ('tb_tie.sv', [], [])]
+        ('tb_tie.sv', ['-DSYNTHESIS'], []), ('tb_tie.sv', [], [])]
 RUNS += [('tb_rst_sync.sv', [], ['+RSTSYNC_MSYNC_SEED=%d' % s]) for s in (1, 2, 3, 11, 12345)]
 rc = 0
 with tempfile.TemporaryDirectory() as tmp:

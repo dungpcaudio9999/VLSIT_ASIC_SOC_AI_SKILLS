@@ -16,9 +16,9 @@ OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else 'out')
 WORK = os.path.join(OUT, '_work')
 os.makedirs(WORK, exist_ok=True)
 
-RTL = [os.path.join(IP, 'rtl', f) for f in ('m_vlsit_afifo_mem.sv', 'm_vlsit_afifo_sync.sv', 'm_vlsit_afifo_rd.sv',
-                                              'm_vlsit_afifo_wr.sv', 'm_vlsit_afifo_top.sv')]
-RTL += [os.path.join(COMMON, 'rtl_lib', f) for f in ('m_vlsit_afifo_cell_sync.sv', 'm_vlsit_afifo_ram_macro.sv')]
+RTL = [os.path.join(IP, 'rtl', f) for f in ('m_afifo_mem.sv', 'm_afifo_sync.sv', 'm_afifo_rd.sv',
+                                              'm_afifo_wr.sv', 'm_afifo_top.sv')]
+RTL += [os.path.join(COMMON, 'rtl_lib', f) for f in ('m_afifo_cell_sync.sv', 'm_afifo_ram_macro.sv')]
 RTL += sorted(glob.glob(os.path.join(COMMON, 'rtl_cells', '*.sv')))
 
 def run(cmd, cwd):
@@ -35,7 +35,7 @@ for scen, macro, extra, vcd in runs:
     vvp = os.path.join(WORK, vcd.replace('.vcd', '.vvp'))
     if os.path.exists(vvp):
         os.remove(vvp)
-    cmd = ['iverilog', '-g2012', '-DVLSIT_SYNTHESIS', '-o', vvp, f'-Ptb_fifo_wave.SCEN={scen}', f'-Ptb_fifo_wave.USE_MACRO={macro}']
+    cmd = ['iverilog', '-g2012', '-DSYNTHESIS', '-o', vvp, f'-Ptb_fifo_wave.SCEN={scen}', f'-Ptb_fifo_wave.USE_MACRO={macro}']
     cmd += [f'-Ptb_fifo_wave.{x}' for x in extra] + [os.path.join(HERE, 'tb_fifo_wave.sv')] + RTL
     run(cmd, WORK)
     run(['vvp', vvp, f'+VCD={vcd}'], WORK)

@@ -1,6 +1,6 @@
 # Simulated waveforms of the delivered RTL against the specification figures
 
-Produced by `vlsit_gen_sim_waves.py` (synthesis branch, `-DVLSIT_SYNTHESIS`). The metastability branch is run for the assertions only, because its latency differs from the figure by design (R-034).
+Produced by `gen_sim_waves.py` (synthesis branch, `-DSYNTHESIS`). The metastability branch is run for the assertions only, because its latency differs from the figure by design (R-034).
 
 | Waveform ID | Specification figure | Simulated waveform | Result | Note |
 |---|---|---|---|---|

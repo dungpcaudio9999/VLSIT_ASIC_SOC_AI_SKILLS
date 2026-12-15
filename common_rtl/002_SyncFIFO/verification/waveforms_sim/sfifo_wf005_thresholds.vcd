@@ -87,7 +87,7 @@ $var parameter 32 ] PARA_SFIFO_DATA_W $end
 $var parameter 32 ^ PARA_SFIFO_DEPTH $end
 $var parameter 32 _ PARA_SFIFO_MEM_USE_MACRO $end
 $var parameter 32 ` PARA_SFIFO_PTR_RETIME $end
-$scope module u_vlsit_sfifo_mem $end
+$scope module u_sfifo_mem $end
 $var wire 1 6 i_clk_rd $end
 $var wire 1 7 i_clk_wr $end
 $var wire 8 a o_rd_data [7:0] $end
@@ -107,7 +107,7 @@ $scope begin p_ff_wr_port $end
 $upscope $end
 $upscope $end
 $upscope $end
-$scope module u_vlsit_sfifo_rd $end
+$scope module u_sfifo_rd $end
 $var wire 1 6 i_clk_rd $end
 $var wire 4 j i_empty_thr [3:0] $end
 $var wire 8 k i_mem_rd_data [7:0] $end
@@ -167,7 +167,7 @@ $upscope $end
 $scope begin p_ff_rptr $end
 $upscope $end
 $upscope $end
-$scope module u_vlsit_sfifo_wr $end
+$scope module u_sfifo_wr $end
 $var wire 1 X i_ack_rd $end
 $var wire 1 7 i_clk_wr $end
 $var wire 4 -" i_full_thr [3:0] $end

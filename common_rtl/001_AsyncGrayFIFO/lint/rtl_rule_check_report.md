@@ -1,14 +1,14 @@
 # RTL rule check
 
-Files: m_vlsit_afifo_mem.sv, m_vlsit_afifo_rd.sv, m_vlsit_afifo_sync.sv, m_vlsit_afifo_top.sv, m_vlsit_afifo_wr.sv, m_vlsit_afifo_cell_sync.sv, m_vlsit_afifo_ram_macro.sv
+Files: m_afifo_mem.sv, m_afifo_rd.sv, m_afifo_sync.sv, m_afifo_top.sv, m_afifo_wr.sv, m_afifo_cell_sync.sv, m_afifo_ram_macro.sv
 
 | Level | Rule | File:line | Finding |
 |---|---|---|---|
-| WARN | HIE-02 | m_vlsit_afifo_cell_sync.sv:21 | module has instances and also logic; a structural top should contain instances only (HIE-02) |
-| WARN | HIE-02 | m_vlsit_afifo_mem.sv:16 | module has instances and also logic; a structural top should contain instances only (HIE-02) |
-| WARN | HIE-02 | m_vlsit_afifo_rd.sv:17 | module has instances and also logic; a structural top should contain instances only (HIE-02) |
-| WARN | HIE-02 | m_vlsit_afifo_wr.sv:17 | module has instances and also logic; a structural top should contain instances only (HIE-02) |
-| WARN | R-027 | m_vlsit_afifo_cell_sync.sv:87 | lines 87-183: simulation-only branch of `VLSIT_SYNTHESIS` is excluded from the RTL rules (spec DEC-021 and REQ-RTL-002, rule R-027): it is never synthesized, so the design rules were NOT checked in these lines; it is covered by simulation only |
+| WARN | HIE-02 | m_afifo_cell_sync.sv:21 | module has instances and also logic; a structural top should contain instances only (HIE-02) |
+| WARN | HIE-02 | m_afifo_mem.sv:16 | module has instances and also logic; a structural top should contain instances only (HIE-02) |
+| WARN | HIE-02 | m_afifo_rd.sv:17 | module has instances and also logic; a structural top should contain instances only (HIE-02) |
+| WARN | HIE-02 | m_afifo_wr.sv:17 | module has instances and also logic; a structural top should contain instances only (HIE-02) |
+| WARN | R-027 | m_afifo_cell_sync.sv:87 | lines 87-183: simulation-only branch of `SYNTHESIS` is excluded from the RTL rules (spec DEC-021 and REQ-RTL-002, rule R-027): it is never synthesized, so the design rules were NOT checked in these lines; it is covered by simulation only |
 
 Rules failed: none
 Rules warned: HIE-02, R-027

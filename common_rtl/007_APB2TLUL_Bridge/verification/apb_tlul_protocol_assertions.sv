@@ -11,11 +11,11 @@
 // flip-flops of the design update, like a concurrent assertion would.
 //
 // Sources (the document and clause are in the name of each assertion):
-//   APB  : Arm IHI 0024 Issue D (../../.claude/skills/vlsit-asic-ip-microspec/reference/md_doc/vlsit_apb_amba_apb_ihi0024d.md): 3.1 write
+//   APB  : Arm IHI 0024 Issue D (../../.claude/skills/asic-ip-microspec/reference/md_doc/apb_amba_apb_ihi0024d.md): 3.1 write
 //          transfers, 3.2 write strobes, 3.3 read transfers, 3.4 error response, 4.1 operating
 //          states, Appendix A signal validity.
-//   TL-UL: OpenTitan TL-UL specification (vlsit_tilelink_ul_opentitan_tlul.md) and the OpenTitan
-//          protocol checker tlul_assert (vlsit_tilelink_ul_protocol_checker.md); the check names
+//   TL-UL: OpenTitan TL-UL specification (tilelink_ul_opentitan_tlul.md) and the OpenTitan
+//          protocol checker tlul_assert (tilelink_ul_protocol_checker.md); the check names
 //          legalAOpcode, sizeMatchesMask, ... are the names used there.
 //   BRIDGE: requirements of this design (m_apb_tlul_bridge_Design_Specification.md).
 //   CROSS: the relation between an APB transfer and its TL-UL request and response.

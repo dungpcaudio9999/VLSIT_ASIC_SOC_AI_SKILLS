@@ -4,7 +4,7 @@
 // depth for gap-free streaming. It is not the delivered RTL (the RTL is generated later from the spec).
 // Write and read clocks have different frequencies but are synchronous to each other.
 
-module m_vlsit_sfifo_wr #(
+module m_sfifo_wr #(
   parameter logic [31:0] PARA_SFIFO_DEPTH = 8,
   parameter logic [31:0] PARA_SFIFO_DATA_W = 32,
   parameter logic [31:0] PARA_SFIFO_PTR_RETIME = 0,
@@ -112,7 +112,7 @@ module m_vlsit_sfifo_wr #(
   end
 endmodule
 
-module m_vlsit_sfifo_rd #(
+module m_sfifo_rd #(
   parameter logic [31:0] PARA_SFIFO_DEPTH = 8,
   parameter logic [31:0] PARA_SFIFO_DATA_W = 32,
   parameter logic [31:0] PARA_SFIFO_PTR_RETIME = 0,
@@ -207,7 +207,7 @@ module m_vlsit_sfifo_rd #(
   end
 endmodule
 
-module m_vlsit_sfifo_mem #(
+module m_sfifo_mem #(
   parameter logic [31:0] PARA_SFIFO_DEPTH = 8,
   parameter logic [31:0] PARA_SFIFO_DATA_W = 32,
   localparam logic [31:0] LPARA_ADDR_W = $clog2(PARA_SFIFO_DEPTH)
@@ -231,7 +231,7 @@ module m_vlsit_sfifo_mem #(
   assign o_rd_data = reg_rd_data;
 endmodule
 
-module m_vlsit_sfifo_top #(
+module m_sfifo_top #(
   parameter logic [31:0] PARA_SFIFO_DEPTH = 8,
   parameter logic [31:0] PARA_SFIFO_DATA_W = 32,
   parameter logic [31:0] PARA_SFIFO_PTR_RETIME = 0,
@@ -263,7 +263,7 @@ module m_vlsit_sfifo_top #(
   logic [LPARA_ADDR_W-1:0] w_mem_wr_addr, w_mem_rd_addr;
   logic [PARA_SFIFO_DATA_W-1:0] w_mem_wr_data, w_mem_rd_data;
 
-  m_vlsit_sfifo_wr #(.PARA_SFIFO_DEPTH(PARA_SFIFO_DEPTH), .PARA_SFIFO_DATA_W(PARA_SFIFO_DATA_W),
+  m_sfifo_wr #(.PARA_SFIFO_DEPTH(PARA_SFIFO_DEPTH), .PARA_SFIFO_DATA_W(PARA_SFIFO_DATA_W),
                      .PARA_SFIFO_PTR_RETIME(PARA_SFIFO_PTR_RETIME)) u_wr (
     .i_clk_wr(i_clk_wr), .i_rst_n_wr(i_rst_n_wr), .i_wr_en(i_wr_en), .i_wr_data(i_wr_data),
     .i_full_thr(i_full_thr), .o_full(o_full), .o_full_thr(o_full_thr), .o_overflow(o_overflow),
@@ -271,14 +271,14 @@ module m_vlsit_sfifo_top #(
     .i_rd_ptr(w_rd_ptr), .o_wr_ptr(w_wr_ptr), .o_mem_wr_en(w_mem_wr_en), .o_mem_wr_addr(w_mem_wr_addr),
     .o_mem_wr_data(w_mem_wr_data));
 
-  m_vlsit_sfifo_rd #(.PARA_SFIFO_DEPTH(PARA_SFIFO_DEPTH), .PARA_SFIFO_DATA_W(PARA_SFIFO_DATA_W),
+  m_sfifo_rd #(.PARA_SFIFO_DEPTH(PARA_SFIFO_DEPTH), .PARA_SFIFO_DATA_W(PARA_SFIFO_DATA_W),
                      .PARA_SFIFO_PTR_RETIME(PARA_SFIFO_PTR_RETIME)) u_rd (
     .i_clk_rd(i_clk_rd), .i_rst_n_rd(i_rst_n_rd), .i_rd_en(i_rd_en), .i_empty_thr(i_empty_thr),
     .o_rd_data(o_rd_data), .o_empty(o_empty), .o_empty_thr(o_empty_thr), .o_underflow(o_underflow),
     .i_req_wr(w_req_wr), .o_ack_rd(w_ack_rd), .i_wr_ptr(w_wr_ptr), .o_rd_ptr(w_rd_ptr),
     .o_mem_rd_addr(w_mem_rd_addr), .i_mem_rd_data(w_mem_rd_data));
 
-  m_vlsit_sfifo_mem #(.PARA_SFIFO_DEPTH(PARA_SFIFO_DEPTH), .PARA_SFIFO_DATA_W(PARA_SFIFO_DATA_W)) u_mem (
+  m_sfifo_mem #(.PARA_SFIFO_DEPTH(PARA_SFIFO_DEPTH), .PARA_SFIFO_DATA_W(PARA_SFIFO_DATA_W)) u_mem (
     .i_clk_wr(i_clk_wr), .i_wr_en(w_mem_wr_en), .i_wr_addr(w_mem_wr_addr), .i_wr_data(w_mem_wr_data),
     .i_clk_rd(i_clk_rd), .i_rd_addr(w_mem_rd_addr), .o_rd_data(w_mem_rd_data));
 endmodule

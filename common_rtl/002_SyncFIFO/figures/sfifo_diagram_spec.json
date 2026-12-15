@@ -11,20 +11,20 @@
  "top": {
   "frame_label": [
    "TOP",
-   "(m_vlsit_sfifo_top)"
+   "(m_sfifo_top)"
   ],
   "block_label": [
    "TOP",
-   "(m_vlsit_sfifo_top)"
+   "(m_sfifo_top)"
   ],
   "block_row": [
-   "TOP (m_vlsit_sfifo_top)",
+   "TOP (m_sfifo_top)",
    "Synchronous-clock FIFO.",
    "Section 14.2"
   ]
  },
  "frame_row": [
-  "TOP (m_vlsit_sfifo_top) frame",
+  "TOP (m_sfifo_top) frame",
   "Structural top of the FIFO that moves words between two synchronous clocks of different frequency. It joins the write side, the read side and the storage and holds no logic of its own. The two pointers cross between the sides as timed paths with no synchronizer.",
   "Section 14.2"
  ],
@@ -40,12 +40,12 @@
    "key": "W",
    "label": [
     "u_wr",
-    "(m_vlsit_sfifo_wr)"
+    "(m_sfifo_wr)"
    ],
    "width": 240,
    "row": 0,
    "col": 0,
-   "row_name": "u_wr (m_vlsit_sfifo_wr)",
+   "row_name": "u_wr (m_sfifo_wr)",
    "function": "Write side in the write clock domain. It owns the write pointer, accepts a write when the FIFO is not full and no software reset blocks it, and keeps the full and full-threshold flags exact by computing them from the next pointers. It raises a one-cycle overflow pulse for a rejected write, drives the memory write port, and runs the write half of the four-phase software reset sequence.",
    "source": "Section 14.2"
   },
@@ -53,12 +53,12 @@
    "key": "R",
    "label": [
     "u_rd",
-    "(m_vlsit_sfifo_rd)"
+    "(m_sfifo_rd)"
    ],
    "width": 240,
    "row": 0,
    "col": 2,
-   "row_name": "u_rd (m_vlsit_sfifo_rd)",
+   "row_name": "u_rd (m_sfifo_rd)",
    "function": "Read side in the read clock domain. It owns the read pointer, accepts a read when the FIFO is not empty and no software reset blocks it, and keeps the empty and empty-threshold flags exact by computing them from the next pointers. It addresses the storage with the next read pointer so that the output already shows the following word (show-ahead), raises a one-cycle underflow pulse for a rejected read, and runs the read half of the software reset sequence.",
    "source": "Section 14.2"
   },
@@ -66,12 +66,12 @@
    "key": "M",
    "label": [
     "u_mem",
-    "(m_vlsit_sfifo_mem)"
+    "(m_sfifo_mem)"
    ],
    "width": 240,
    "row": 1,
    "col": 1,
-   "row_name": "u_mem (m_vlsit_sfifo_mem)",
+   "row_name": "u_mem (m_sfifo_mem)",
    "function": "Storage of the FIFO: one write port in the write clock domain and one read port in the read clock domain with a registered output. It is a flop array by default or a library SRAM behind a wrapper. The content is not reset; it is consumed only after the write pointer proved that the entry was written.",
    "source": "Section 14.2"
   }

@@ -4,7 +4,7 @@
 // It is not the delivered RTL (the RTL is generated later from the specification).
 // mst = requester side (the bridge is the APB completer), slv = completer side (the bridge is the APB requester).
 
-module m_vlsit_apbcdc_sync #(
+module m_apbcdc_sync #(
   parameter integer W = 1,
   parameter integer STAGES = 2
 ) (
@@ -24,7 +24,7 @@ module m_vlsit_apbcdc_sync #(
   assign o_data = (STAGES == 0) ? i_data : reg_sh[STAGES-1];
 endmodule
 
-module m_vlsit_apbcdc_mst #(
+module m_apbcdc_mst #(
   parameter integer ADDR_W = 16,
   parameter integer DATA_W = 16,
   parameter integer APB5 = 0,
@@ -66,7 +66,7 @@ module m_vlsit_apbcdc_mst #(
   logic [REQ_W-1:0] reg_req_pld;
   logic w_ack_s, w_setup, w_rsp_ev;
 
-  m_vlsit_apbcdc_sync #(.W(1), .STAGES(STAGES)) u_sync_ack (
+  m_apbcdc_sync #(.W(1), .STAGES(STAGES)) u_sync_ack (
     .i_clk_dst(i_clk_mst), .i_rst_n_dst(i_rst_n_mst), .i_data(i_ack), .o_data(w_ack_s));
 
   assign w_setup = i_apb_psel & ~i_apb_penable;
@@ -119,7 +119,7 @@ module m_vlsit_apbcdc_mst #(
   assign o_wakeup = reg_wakeup;
 endmodule
 
-module m_vlsit_apbcdc_slv #(
+module m_apbcdc_slv #(
   parameter integer ADDR_W = 16,
   parameter integer DATA_W = 16,
   parameter integer APB5 = 0,
@@ -161,9 +161,9 @@ module m_vlsit_apbcdc_slv #(
   logic [RSP_W-1:0] reg_rsp_pld;
   logic w_req_s, w_wk_s, w_ev;
 
-  m_vlsit_apbcdc_sync #(.W(1), .STAGES(STAGES)) u_sync_req (
+  m_apbcdc_sync #(.W(1), .STAGES(STAGES)) u_sync_req (
     .i_clk_dst(i_clk_slv), .i_rst_n_dst(i_rst_n_slv), .i_data(i_req), .o_data(w_req_s));
-  m_vlsit_apbcdc_sync #(.W(1), .STAGES(STAGES)) u_sync_wk (
+  m_apbcdc_sync #(.W(1), .STAGES(STAGES)) u_sync_wk (
     .i_clk_dst(i_clk_slv), .i_rst_n_dst(i_rst_n_slv), .i_data(i_wakeup), .o_data(w_wk_s));
 
   assign w_ev = (HS == 0) ? (w_req_s != reg_ack) : w_req_s;
@@ -214,7 +214,7 @@ module m_vlsit_apbcdc_slv #(
   assign o_rsp_pld = reg_rsp_pld;
 endmodule
 
-module m_vlsit_apbcdc_top #(
+module m_apbcdc_top #(
   parameter integer ADDR_W = 16,
   parameter integer DATA_W = 16,
   parameter integer APB5 = 0,
@@ -266,10 +266,10 @@ module m_vlsit_apbcdc_top #(
   logic [REQ_W-1:0] w_req_pld;
   logic [RSP_W-1:0] w_rsp_pld;
 
-  m_vlsit_apbcdc_mst #(.ADDR_W(ADDR_W), .DATA_W(DATA_W), .APB5(APB5), .UREQ_W(UREQ_W), .UDAT_W(UDAT_W),
+  m_apbcdc_mst #(.ADDR_W(ADDR_W), .DATA_W(DATA_W), .APB5(APB5), .UREQ_W(UREQ_W), .UDAT_W(UDAT_W),
                        .URSP_W(URSP_W), .HS(HS), .STAGES(STAGES)) u_mst (.*,
     .o_req(w_req), .o_req_pld(w_req_pld), .o_wakeup(w_wakeup), .i_ack(w_ack), .i_rsp_pld(w_rsp_pld));
-  m_vlsit_apbcdc_slv #(.ADDR_W(ADDR_W), .DATA_W(DATA_W), .APB5(APB5), .UREQ_W(UREQ_W), .UDAT_W(UDAT_W),
+  m_apbcdc_slv #(.ADDR_W(ADDR_W), .DATA_W(DATA_W), .APB5(APB5), .UREQ_W(UREQ_W), .UDAT_W(UDAT_W),
                        .URSP_W(URSP_W), .HS(HS), .STAGES(STAGES)) u_slv (.*,
     .i_req(w_req), .i_req_pld(w_req_pld), .i_wakeup(w_wakeup), .o_ack(w_ack), .o_rsp_pld(w_rsp_pld));
 endmodule

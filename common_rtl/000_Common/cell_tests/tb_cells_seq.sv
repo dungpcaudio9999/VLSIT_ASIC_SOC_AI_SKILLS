@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 //------------------------------------------------------------------------------
-// Random test of the sequential cells VLSIT_CELL_* (flip-flops, latches, clock gate) against a
+// Random test of the sequential cells CELL_* (flip-flops, latches, clock gate) against a
 // reference model written in the testbench. The data inputs change 2 ns after a clock edge or
 // edge-time, the asynchronous reset and set pulse at random times, and every output is compared
 // at 4 ns and at 1 ns after the clock edges. Verification code: not part of the cell file set.
@@ -18,19 +18,19 @@ module tb_cells_seq;
   // ---------------- DUTs
   wire q_dff, q_dff_rn, q_dff_sn, q_dff_rsn, q_dffe, q_dffe_rn, q_sdff, q_sdff_rn, q_dffn, q_dffn_rn;
   wire q_lat_h, q_lat_l, q_icg;
-  VLSIT_CELL_DFF     u_dff     (.CK(CK), .D(D), .Q(q_dff));
-  VLSIT_CELL_DFF_RN  u_dff_rn  (.CK(CK), .RN(RN), .D(D), .Q(q_dff_rn));
-  VLSIT_CELL_DFF_SN  u_dff_sn  (.CK(CK), .SN(SN), .D(D), .Q(q_dff_sn));
-  VLSIT_CELL_DFF_RSN u_dff_rsn (.CK(CK), .RN(RN), .SN(SN), .D(D), .Q(q_dff_rsn));
-  VLSIT_CELL_DFFE    u_dffe    (.CK(CK), .D(D), .E(E), .Q(q_dffe));
-  VLSIT_CELL_DFFE_RN u_dffe_rn (.CK(CK), .RN(RN), .D(D), .E(E), .Q(q_dffe_rn));
-  VLSIT_CELL_SDFF    u_sdff    (.CK(CK), .D(D), .SE(SE), .SI(SI), .Q(q_sdff));
-  VLSIT_CELL_SDFF_RN u_sdff_rn (.CK(CK), .RN(RN), .D(D), .SE(SE), .SI(SI), .Q(q_sdff_rn));
-  VLSIT_CELL_DFFN    u_dffn    (.CK(CK), .D(D), .Q(q_dffn));
-  VLSIT_CELL_DFFN_RN u_dffn_rn (.CK(CK), .RN(RN), .D(D), .Q(q_dffn_rn));
-  VLSIT_CELL_LAT_H   u_lat_h   (.G(G), .D(D), .Q(q_lat_h));
-  VLSIT_CELL_LAT_L   u_lat_l   (.G(G), .D(D), .Q(q_lat_l));
-  VLSIT_CELL_ICG     u_icg     (.CK(CK), .E(E), .TE(TE), .Q(q_icg));
+  CELL_DFF     u_dff     (.CK(CK), .D(D), .Q(q_dff));
+  CELL_DFF_RN  u_dff_rn  (.CK(CK), .RN(RN), .D(D), .Q(q_dff_rn));
+  CELL_DFF_SN  u_dff_sn  (.CK(CK), .SN(SN), .D(D), .Q(q_dff_sn));
+  CELL_DFF_RSN u_dff_rsn (.CK(CK), .RN(RN), .SN(SN), .D(D), .Q(q_dff_rsn));
+  CELL_DFFE    u_dffe    (.CK(CK), .D(D), .E(E), .Q(q_dffe));
+  CELL_DFFE_RN u_dffe_rn (.CK(CK), .RN(RN), .D(D), .E(E), .Q(q_dffe_rn));
+  CELL_SDFF    u_sdff    (.CK(CK), .D(D), .SE(SE), .SI(SI), .Q(q_sdff));
+  CELL_SDFF_RN u_sdff_rn (.CK(CK), .RN(RN), .D(D), .SE(SE), .SI(SI), .Q(q_sdff_rn));
+  CELL_DFFN    u_dffn    (.CK(CK), .D(D), .Q(q_dffn));
+  CELL_DFFN_RN u_dffn_rn (.CK(CK), .RN(RN), .D(D), .Q(q_dffn_rn));
+  CELL_LAT_H   u_lat_h   (.G(G), .D(D), .Q(q_lat_h));
+  CELL_LAT_L   u_lat_l   (.G(G), .D(D), .Q(q_lat_l));
+  CELL_ICG     u_icg     (.CK(CK), .E(E), .TE(TE), .Q(q_icg));
 
   // ---------------- reference models
   reg r_dff, r_dff_rn, r_dff_sn, r_dff_rsn, r_dffe, r_dffe_rn, r_sdff, r_sdff_rn, r_dffn, r_dffn_rn;

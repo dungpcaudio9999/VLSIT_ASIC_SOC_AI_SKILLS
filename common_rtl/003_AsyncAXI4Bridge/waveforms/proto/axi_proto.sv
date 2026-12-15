@@ -1,11 +1,11 @@
 `timescale 1ns/1ps
 // Prototype of the asynchronous AXI bridge of AsyncAXI4Bridge_Design_Specification.md.
 // It exists only to produce the waveforms of the specification. It is not the delivered RTL.
-// Every channel is one asynchronous Gray FIFO of 001_AsyncGrayFIFO (m_vlsit_afifo_top). The payload is the
+// Every channel is one asynchronous Gray FIFO of 001_AsyncGrayFIFO (m_afifo_top). The payload is the
 // concatenation of all fields of the channel; a field that is not enabled is forced to 0 at the input.
 // The ports use the maximum widths (LEN 8 bits, LOCK 2 bits); AXI3 uses the low bits only.
 
-module m_vlsit_axi_cdc_chan #(
+module m_axi_cdc_chan #(
   parameter logic [31:0] PARA_PLD_W = 8,
   parameter logic [31:0] PARA_DEPTH = 4,
   parameter logic [31:0] PARA_CELL_TYPE = 2,
@@ -29,7 +29,7 @@ module m_vlsit_axi_cdc_chan #(
   assign o_src_ready = ~w_full;
   assign o_dst_valid = ~w_empty;
 
-  m_vlsit_afifo_top #(.PARA_AFIFO_DEPTH(PARA_DEPTH), .PARA_AFIFO_DATA_W(PARA_PLD_W),
+  m_afifo_top #(.PARA_AFIFO_DEPTH(PARA_DEPTH), .PARA_AFIFO_DATA_W(PARA_PLD_W),
                       .PARA_AFIFO_CELL_TYPE(PARA_CELL_TYPE), .PARA_AFIFO_MEM_USE_MACRO(0)) u_fifo (
     .i_clk_wr(i_clk_src), .i_rst_n_wr(i_rst_n_src), .i_wr_en(i_src_valid), .i_wr_data(i_src_pld),
     .i_full_thr(w_full_thr), .o_full(w_full), .o_full_thr(), .o_overflow(),
@@ -38,7 +38,7 @@ module m_vlsit_axi_cdc_chan #(
     .o_rd_data(o_dst_pld), .o_empty(w_empty), .o_empty_thr(), .o_underflow());
 endmodule
 
-module m_vlsit_axi_cdc_top #(
+module m_axi_cdc_top #(
   parameter logic [31:0] PARA_AXI_ADDR_W = 16,
   parameter logic [31:0] PARA_AXI_DATA_W = 16,
   parameter logic [31:0] PARA_AXI_ID_W = 4,
@@ -124,31 +124,31 @@ module m_vlsit_axi_cdc_top #(
   wire [7:0] len_aw = a3 ? {4'b0, i_axi_awlen[3:0]} : i_axi_awlen;
   wire [7:0] len_ar = a3 ? {4'b0, i_axi_arlen[3:0]} : i_axi_arlen;
 
-  m_vlsit_axi_cdc_chan #(.PARA_PLD_W(AW_W), .PARA_DEPTH(PARA_AXI_AW_DEPTH), .PARA_CELL_TYPE(PARA_AXI_CELL_TYPE)) u_aw (
+  m_axi_cdc_chan #(.PARA_PLD_W(AW_W), .PARA_DEPTH(PARA_AXI_AW_DEPTH), .PARA_CELL_TYPE(PARA_AXI_CELL_TYPE)) u_aw (
     .i_clk_src(i_clk_sub), .i_rst_n_src(i_rst_n_sub), .i_src_valid(i_axi_awvalid), .o_src_ready(o_axi_awready),
     .i_src_pld({i_axi_awuser & awu_en, i_axi_awregion & reg_en, i_axi_awqos & qos_en, i_axi_awprot,
                 i_axi_awcache, lock_aw, i_axi_awburst, i_axi_awsize, len_aw, i_axi_awaddr, i_axi_awid}),
     .i_clk_dst(i_clk_mgr), .i_rst_n_dst(i_rst_n_mgr), .o_dst_valid(o_axi_awvalid), .i_dst_ready(i_axi_awready),
     .o_dst_pld({o_axi_awuser, o_axi_awregion, o_axi_awqos, o_axi_awprot, o_axi_awcache, o_axi_awlock, o_axi_awburst,
                 o_axi_awsize, o_axi_awlen, o_axi_awaddr, o_axi_awid}));
-  m_vlsit_axi_cdc_chan #(.PARA_PLD_W(W_W), .PARA_DEPTH(PARA_AXI_W_DEPTH), .PARA_CELL_TYPE(PARA_AXI_CELL_TYPE)) u_w (
+  m_axi_cdc_chan #(.PARA_PLD_W(W_W), .PARA_DEPTH(PARA_AXI_W_DEPTH), .PARA_CELL_TYPE(PARA_AXI_CELL_TYPE)) u_w (
     .i_clk_src(i_clk_sub), .i_rst_n_src(i_rst_n_sub), .i_src_valid(i_axi_wvalid), .o_src_ready(o_axi_wready),
     .i_src_pld({i_axi_wuser & wu_en, i_axi_wlast, i_axi_wstrb, i_axi_wdata, wid_in}),
     .i_clk_dst(i_clk_mgr), .i_rst_n_dst(i_rst_n_mgr), .o_dst_valid(o_axi_wvalid), .i_dst_ready(i_axi_wready),
     .o_dst_pld({o_axi_wuser, o_axi_wlast, o_axi_wstrb, o_axi_wdata, o_axi_wid}));
-  m_vlsit_axi_cdc_chan #(.PARA_PLD_W(B_W), .PARA_DEPTH(PARA_AXI_B_DEPTH), .PARA_CELL_TYPE(PARA_AXI_CELL_TYPE)) u_b (
+  m_axi_cdc_chan #(.PARA_PLD_W(B_W), .PARA_DEPTH(PARA_AXI_B_DEPTH), .PARA_CELL_TYPE(PARA_AXI_CELL_TYPE)) u_b (
     .i_clk_src(i_clk_mgr), .i_rst_n_src(i_rst_n_mgr), .i_src_valid(i_axi_bvalid), .o_src_ready(o_axi_bready),
     .i_src_pld({i_axi_buser & bu_en, i_axi_bresp, i_axi_bid}),
     .i_clk_dst(i_clk_sub), .i_rst_n_dst(i_rst_n_sub), .o_dst_valid(o_axi_bvalid), .i_dst_ready(i_axi_bready),
     .o_dst_pld({o_axi_buser, o_axi_bresp, o_axi_bid}));
-  m_vlsit_axi_cdc_chan #(.PARA_PLD_W(AR_W), .PARA_DEPTH(PARA_AXI_AR_DEPTH), .PARA_CELL_TYPE(PARA_AXI_CELL_TYPE)) u_ar (
+  m_axi_cdc_chan #(.PARA_PLD_W(AR_W), .PARA_DEPTH(PARA_AXI_AR_DEPTH), .PARA_CELL_TYPE(PARA_AXI_CELL_TYPE)) u_ar (
     .i_clk_src(i_clk_sub), .i_rst_n_src(i_rst_n_sub), .i_src_valid(i_axi_arvalid), .o_src_ready(o_axi_arready),
     .i_src_pld({i_axi_aruser & aru_en, i_axi_arregion & reg_en, i_axi_arqos & qos_en, i_axi_arprot,
                 i_axi_arcache, lock_ar, i_axi_arburst, i_axi_arsize, len_ar, i_axi_araddr, i_axi_arid}),
     .i_clk_dst(i_clk_mgr), .i_rst_n_dst(i_rst_n_mgr), .o_dst_valid(o_axi_arvalid), .i_dst_ready(i_axi_arready),
     .o_dst_pld({o_axi_aruser, o_axi_arregion, o_axi_arqos, o_axi_arprot, o_axi_arcache, o_axi_arlock, o_axi_arburst,
                 o_axi_arsize, o_axi_arlen, o_axi_araddr, o_axi_arid}));
-  m_vlsit_axi_cdc_chan #(.PARA_PLD_W(R_W), .PARA_DEPTH(PARA_AXI_R_DEPTH), .PARA_CELL_TYPE(PARA_AXI_CELL_TYPE)) u_r (
+  m_axi_cdc_chan #(.PARA_PLD_W(R_W), .PARA_DEPTH(PARA_AXI_R_DEPTH), .PARA_CELL_TYPE(PARA_AXI_CELL_TYPE)) u_r (
     .i_clk_src(i_clk_mgr), .i_rst_n_src(i_rst_n_mgr), .i_src_valid(i_axi_rvalid), .o_src_ready(o_axi_rready),
     .i_src_pld({i_axi_ruser & ru_en, i_axi_rlast, i_axi_rresp, i_axi_rdata, i_axi_rid}),
     .i_clk_dst(i_clk_sub), .i_rst_n_dst(i_rst_n_sub), .o_dst_valid(o_axi_rvalid), .i_dst_ready(i_axi_rready),

@@ -1,8 +1,8 @@
 /*
  * Project      : VLSI Technology - AI RTL generator
  * Author       : Nguyen Quan and Claude (user)
- * AI Flow      : VLSIT RTL Generator AI Automation Flow
- * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
+ * AI Flow      : RTL Generator AI Automation Flow
+ * AI Flow Page : https://github.com/nguyenquanicd/RTL_Generator_AI_Model
  * Date         : 2026-10-18
  * Description  : APB4 completer side of the APB to TL-UL bridge. It detects the Setup phase and
  *                checks the request, launches it to the TL-UL side and returns the completion.

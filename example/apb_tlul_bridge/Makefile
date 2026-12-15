@@ -8,7 +8,7 @@
 #   make help          list every target
 #   make info          show the detected OS, tools and versions
 #   make all           check + lint + sim + sim-narrow
-#   make check         VLSIT RTL rule check of rtl/           -> sanity/rtl_check_report.md
+#   make check         RTL rule check of rtl/           -> sanity/rtl_check_report.md
 #   make lint          Verilator and slang lint of rtl/       -> sanity/lint_verilator.log, lint_slang.log
 #   make sim           testbench, default parameters          -> sanity/sim_default.log
 #   make sim-narrow    testbench, PARA_ADDR_W=16, PARA_SRC_W=1, PARA_SRC_ID=1 -> sanity/sim_narrow.log
@@ -28,8 +28,8 @@
 #   * Icarus Verilog 12+ (iverilog, vvp) for the simulation; Verilator and/or slang for the lint.
 #     The OSS CAD Suite (https://github.com/YosysHQ/oss-cad-suite-build) contains all of them.
 #   * Python 3 (standard library only) for the check and lint scripts of the skill
-#     vlsit-rtl-generator, found by the relative path SKILL below (this folder is example/apb_tlul_bridge
-#     of the repository VLSIT_CODEX_CLAUDE_SKILLS).
+#     asic-rtl-generator, found by the relative path SKILL below (this folder is example/apb_tlul_bridge
+#     of the repository CODEX_CLAUDE_SKILLS).
 #
 # WINDOWS EXAMPLE
 #   make all                                   (OSS CAD Suite expected in C:/Tools/oss-cad-suite)
@@ -82,9 +82,9 @@ endif
 # -----------------------------------------------------------------------------
 # 2. Files and options
 # -----------------------------------------------------------------------------
-SKILL     := ../../.claude/skills/vlsit-rtl-generator/scripts
-CHECK_PY  := $(SKILL)/vlsit_rtl_check.py
-LINT_PY   := $(SKILL)/vlsit_lint_rtl.py
+SKILL     := ../../.claude/skills/asic-rtl-generator/scripts
+CHECK_PY  := $(SKILL)/rtl_check.py
+LINT_PY   := $(SKILL)/lint_rtl.py
 
 TOP       := m_apb_tlul_bridge
 TB_TOP    := tb_apb_tlul_bridge

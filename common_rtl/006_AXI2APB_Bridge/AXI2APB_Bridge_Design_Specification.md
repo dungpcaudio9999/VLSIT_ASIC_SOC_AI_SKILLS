@@ -1,11 +1,11 @@
 ---
 document_type: asic_ip_design_specification
-document_id: "VLSIT-AXI2APB-SPEC"
+document_id: "AXI2APB-SPEC"
 title: "AXI2APB Bridge Design Specification"
 version: "0.1"
 status: "Draft"
 language: "English and Vietnamese; RTL baseline SystemVerilog IEEE 1800-2017"
-rtl_rules: "../../spec_template/VLSIT_RTL_Design_Rule.md (VLSIT v2)"
+rtl_rules: "../../spec_template/RTL_Design_Rule.md (v2)"
 csr_spec: "N/A (no software-visible registers; DEC-CSR-001)"
 ---
 
@@ -78,9 +78,9 @@ Convert transactions from one AXI4 Manager into ordered APB4 transfers through o
 |---|---|---|---|
 | REF-001 | Arm AMBA AXI and ACE Protocol Specification, IHI 0022H.c | A3.1–A3.4, A4.3–A4.7, A5.1–A5.2, A6, A7.2.3 | AXI4 authority; licensed source retained outside this folder. |
 | REF-002 | Arm AMBA APB Protocol Specification, IHI 0024 Issue D | APB4 profile; §§2.1, 3.1–3.5 | APB authority; APB5-only signals excluded. |
-| REF-003 | VLSIT RTL Design Rules v2, ../../spec_template/VLSIT_RTL_Design_Rule.md | All applicable rules | Mandatory RTL baseline. |
+| REF-003 | RTL Design Rules v2, ../../spec_template/RTL_Design_Rule.md | All applicable rules | Mandatory RTL baseline. |
 | REF-004 | IEEE 1800-2017 SystemVerilog | Synthesizable subset | Subject to REF-003 and frontend support. |
-| REF-005 | Approved product decisions recorded in this document and vlsit_qa_log.md | Section 20 | Product behavior. |
+| REF-005 | Approved product decisions recorded in this document and qa_log.md | Section 20 | Product behavior. |
 
 Arm standards are licensed references and are not copied here. Citations identify source clauses without reproducing text. / Tiêu chuẩn Arm có giấy phép, không sao chép vào đây. Dẫn chiếu điều khoản để nhận diện nguồn, không sao chép nội dung.
 
@@ -88,7 +88,7 @@ Arm standards are licensed references and are not copied here. Citations identif
 
 The selected standards define protocol behavior; this specification defines the bridge profile and product choices. A product choice cannot weaken a protocol requirement. / Tiêu chuẩn đã chọn xác định hành vi giao thức; tài liệu này xác định profile bridge và lựa chọn sản phẩm. Lựa chọn sản phẩm không được làm yếu yêu cầu chuẩn.
 
-**Naming rule:** VLSIT RTL Design Rules v2 at ../../spec_template/VLSIT_RTL_Design_Rule.md, the default rule used by the VLSIT RTL generator. Top module: m_axi2apb_bridge. / **Quy tắc tên:** VLSIT RTL Design Rules v2 tại đường dẫn trên, là rule mặc định của RTL generator. Module top: m_axi2apb_bridge.
+**Naming rule:** RTL Design Rules v2 at ../../spec_template/RTL_Design_Rule.md, the default rule used by the RTL generator. Top module: m_axi2apb_bridge. / **Quy tắc tên:** RTL Design Rules v2 tại đường dẫn trên, là rule mặc định của RTL generator. Module top: m_axi2apb_bridge.
 
 ### 2.3 Compliance declaration
 
@@ -152,9 +152,9 @@ The RTL hierarchy has one structural top and three child modules. The top contai
 
 The enclosing frame is the top module `m_axi2apb_bridge`; each solid module box inside it is one child RTL module. Dashed side panels show the top-level AXI4/APB4 port bundles and are not RTL modules. The APB decoder, default error Completer, and peripheral Completers are outside this RTL hierarchy. / Khung ngoài là top `m_axi2apb_bridge`; mỗi khối module nét liền bên trong là một RTL module con. Hai bảng nét đứt hai bên mô tả nhóm port AXI4/APB4 và không phải RTL module. Decoder APB, default error Completer và các Completer ngoại vi nằm ngoài hierarchy RTL này.
 
-![AXI2APB RTL module hierarchy](figures/vlsit_block_diagram.svg)
+![AXI2APB RTL module hierarchy](figures/block_diagram.svg)
 
-Editable vector source: [figures/vlsit_block_diagram.svg](figures/vlsit_block_diagram.svg). / File vector SVG có thể chỉnh sửa tại đường dẫn trên.
+Editable vector source: [figures/block_diagram.svg](figures/block_diagram.svg). / File vector SVG có thể chỉnh sửa tại đường dẫn trên.
 
 ### 5.3 Transaction and dataflow
 
@@ -405,7 +405,7 @@ Frequency, throughput, completion latency, area and power targets are unspecifie
 
 ### 14.1 Required coding baseline
 
-VLSIT RTL Design Rules v2 is mandatory. Use one synthesizable module per .sv file with matching filename; structural top; ANSI ports with input wire, output logic and inout wire only for pad wrappers; rule-compliant names; unsigned four-state logic; explicit widths; always_comb/always_ff only; named connections; and logic-section comments. Prohibit package, plain always, always_latch, two-state/signed types, define/undef, latches, multiple drivers and unsynthesizable test code. / Bắt buộc VLSIT RTL Design Rules v2. Mỗi file .sv có một module trùng tên file; top cấu trúc; port ANSI dùng input wire, output logic và chỉ dùng inout wire cho wrapper pad; tên theo rule; logic 4-state unsigned; độ rộng tường minh; chỉ always_comb/always_ff; named connection và comment từng phần. Cấm package, always thường, always_latch, kiểu 2-state/signed, define/undef, latch, nhiều driver và mã test không tổng hợp.
+RTL Design Rules v2 is mandatory. Use one synthesizable module per .sv file with matching filename; structural top; ANSI ports with input wire, output logic and inout wire only for pad wrappers; rule-compliant names; unsigned four-state logic; explicit widths; always_comb/always_ff only; named connections; and logic-section comments. Prohibit package, plain always, always_latch, two-state/signed types, define/undef, latches, multiple drivers and unsynthesizable test code. / Bắt buộc RTL Design Rules v2. Mỗi file .sv có một module trùng tên file; top cấu trúc; port ANSI dùng input wire, output logic và chỉ dùng inout wire cho wrapper pad; tên theo rule; logic 4-state unsigned; độ rộng tường minh; chỉ always_comb/always_ff; named connection và comment từng phần. Cấm package, always thường, always_latch, kiểu 2-state/signed, define/undef, latch, nhiều driver và mã test không tổng hợp.
 
 ### 14.2 RTL hierarchy
 
@@ -421,11 +421,11 @@ VLSIT RTL Design Rules v2 is mandatory. Use one synthesizable module per .sv fil
 | Item | Value / source |
 |---|---|
 | Top / source file list | `m_axi2apb_bridge`; one matching source file per module listed in 14.2 |
-| Frontend version and options | Tool-independent IEEE 1800-2017 synthesizable subset; apply VLSIT RTL Design Rules v2; select exact frontend/options during SoC integration |
+| Frontend version and options | Tool-independent IEEE 1800-2017 synthesizable subset; apply RTL Design Rules v2; select exact frontend/options during SoC integration |
 | Parameters/configuration | CFG-BASE; PARA_AXI_ID_W=4 |
 | Libraries/corners | No target Liberty/DB/LEF is present under `common_rtl`; no shared RTL cell wrapper is needed for this single-clock bridge; select the physical library/corner in SoC PPA |
 | Memory flow | No macro assumed |
-| Lint rule configuration | VLSIT RTL Design Rules v2; run the VLSIT RTL checker and available Verilator/slang lint flow; no project-specific waivers |
+| Lint rule configuration | RTL Design Rules v2; run the RTL checker and available Verilator/slang lint flow; no project-specific waivers |
 
 ## 15. Verification specification
 
@@ -564,7 +564,7 @@ No exceptions are approved. A later exception requires exact endpoints, mode, ra
 
 | ID | Type | Assumption / dependency / unresolved decision | Technical impact / version / configuration | Resolution / status |
 |---|---|---|---|---|
-| DEC-001 | Decision | VLSIT RTL Design Rules v2 default. | Naming and RTL baseline. | User approved. |
+| DEC-001 | Decision | RTL Design Rules v2 default. | Naming and RTL baseline. | User approved. |
 | DEC-002 | Decision | AXI4 H.c Subordinate to APB4 D Manager; one external APB port/decoder. | Interface profile. | User approved. |
 | DEC-003 | Decision | Shared clock, 32-bit widths, single global transaction, round-robin, with no IP-specific frequency limit. | No CDC; SoC STA defines the operating target. | User approved. |
 | DEC-004 | Decision | FIXED/INCR/WRAP; legal lengths; 1/2/4-byte; PSTRB/PPROT. | Conversion profile. | User approved. |
@@ -576,9 +576,9 @@ No exceptions are approved. A later exception requires exact endpoints, mode, ra
 | DEC-010 | Decision | ID width 1–16, default 4; echo IDs. | Parameterized ID ports. | User approved. |
 | DEC-011 | Decision | Use a hand-laid SVG vector diagram with module boxes and port bundles. | Replaces the overlapping draw.io diagram; the SVG is the editable source. | Updated per user request on 2026-10-25. |
 | DEC-012 | Decision | Fix the RTL hierarchy as one structural top plus read sequencer, write sequencer, and one controller module that combines AR/AW arbitration with APB control. | Each module has a matching source file and a named top-level instance. | User directed merging `m_axi2apb_arb` into `m_axi2apb_apb_ctrl` on 2026-10-25. |
-| DEC-013 | Decision | No target physical library is present in `common_rtl`; keep bridge logic technology-independent and defer the Liberty/corner choice to SoC PPA. Do not instantiate shared wrappers or cell stand-ins because this bridge has no internal synchronizer or memory macro. | `VLSIT_CELL_*` files are RTL stand-in models, not a production standard-cell library. | User directed no internal synchronizer; inventory found no `.lib`, `.db`, or `.lef`. |
-| DEC-014 | Decision | Generate only portable synthesizable IEEE 1800-2017 RTL under VLSIT RTL Design Rules v2; defer the exact frontend and options to SoC integration. | Avoids tool-specific RTL without a project frontend selection. | User selected the portable baseline on 2026-10-25. |
-| DEC-015 | Decision | Use VLSIT v2 rule checks and the available Verilator/slang lint flow without project-specific waivers. | Any lint finding must be fixed or reported under the skill rules. | User approved on 2026-10-25. |
+| DEC-013 | Decision | No target physical library is present in `common_rtl`; keep bridge logic technology-independent and defer the Liberty/corner choice to SoC PPA. Do not instantiate shared wrappers or cell stand-ins because this bridge has no internal synchronizer or memory macro. | `CELL_*` files are RTL stand-in models, not a production standard-cell library. | User directed no internal synchronizer; inventory found no `.lib`, `.db`, or `.lef`. |
+| DEC-014 | Decision | Generate only portable synthesizable IEEE 1800-2017 RTL under RTL Design Rules v2; defer the exact frontend and options to SoC integration. | Avoids tool-specific RTL without a project frontend selection. | User selected the portable baseline on 2026-10-25. |
+| DEC-015 | Decision | Use v2 rule checks and the available Verilator/slang lint flow without project-specific waivers. | Any lint finding must be fixed or reported under the skill rules. | User approved on 2026-10-25. |
 | DEC-016 | Decision | Use a single active-low reset synchronous to CLK-AXI; do not instantiate an internal clock/reset synchronizer. | The SoC supplies a reset already synchronous to CLK-AXI and coordinates reset with the AXI Manager/APB fabric. | User directed one synchronous clock domain and no internal synchronizer on 2026-10-25. |
 | DEC-017 | Decision | Assume the AXI Manager follows AXI4 WLAST/AWLEN and WSTRB rules; do not define RTL recovery for malformed write traffic. | Malformed writes are outside the guaranteed profile; APB side effects and recovery are unspecified. | User selected the legal-manager assumption on 2026-10-25. |
 | ASM-001 | Assumption | Reset cancels local state without replay/rollback. | Requires coordinated system reset. | Integration confirmation needed. |
@@ -610,7 +610,7 @@ No exceptions are approved. A later exception requires exact endpoints, mode, ra
 
 ## 22. References used to shape this template
 
-This specification follows the VLSIT ASIC IP Design Specification Template and microspec writing guide. Protocol claims use REF-001/002. Reference-IP assessment is in [research/vlsit_reference_ip_log.md](research/vlsit_reference_ip_log.md). / Đặc tả theo VLSIT template và hướng dẫn microspec. Nội dung giao thức dựa REF-001/002. Đánh giá IP tham chiếu ở research log.
+This specification follows the ASIC IP Design Specification Template and microspec writing guide. Protocol claims use REF-001/002. Reference-IP assessment is in [research/reference_ip_log.md](research/reference_ip_log.md). / Đặc tả template và hướng dẫn microspec. Nội dung giao thức dựa REF-001/002. Đánh giá IP tham chiếu ở research log.
 
 
 

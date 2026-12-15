@@ -45,7 +45,7 @@
 <text x="8" y="289" fill="#222">rd gray, synchronized</text>
 <path d="M171.0,278 L1245.0,278 L1248.0,285.0 L1245.0,292 L171.0,292 L168.0,285.0 Z" fill="#dbe8ff" stroke="#1f5fbf"/>
 <text x="708.0" y="289" text-anchor="middle" fill="#111">110</text>
-<rect x="0" y="296" width="1268" height="22" fill="#f1f1f1"/><text x="8" y="311" font-weight="bold" fill="#444">SRAM MACRO (VLSIT_CELL_SRAM_1W1R)</text>
+<rect x="0" y="296" width="1268" height="22" fill="#f1f1f1"/><text x="8" y="311" font-weight="bold" fill="#444">SRAM MACRO (CELL_SRAM_1W1R)</text>
 <text x="8" y="333" fill="#222">WEB (active low)</text>
 <path d="M168.0,322 L348.0,322 L348.0,322 L348.0,336 L548.0,336 L548.0,336 L548.0,322 L1248.0,322" fill="none" stroke="#2b8a3e" stroke-width="1.5"/>
 <text x="8" y="355" fill="#222">AW</text>

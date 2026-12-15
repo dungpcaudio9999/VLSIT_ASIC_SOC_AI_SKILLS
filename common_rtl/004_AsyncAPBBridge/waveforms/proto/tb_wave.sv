@@ -44,7 +44,7 @@ module tb_wave;
   logic [DW-1:0] s_prdata;
   logic [3:0] s_pruser, s_pbuser;
 
-  m_vlsit_apbcdc_top #(.ADDR_W(AW), .DATA_W(DW), .APB5(APB5), .HS(HS), .STAGES(STAGES)) dut (
+  m_apbcdc_top #(.ADDR_W(AW), .DATA_W(DW), .APB5(APB5), .HS(HS), .STAGES(STAGES)) dut (
     .i_clk_mst(clk_mst), .i_rst_n_mst(rst_n_mst), .i_apb_psel(m_psel), .i_apb_penable(m_penable),
     .i_apb_pwrite(m_pwrite), .i_apb_paddr(m_paddr), .i_apb_pprot(m_pprot), .i_apb_pstrb(m_pstrb),
     .i_apb_pwdata(m_pwdata), .i_apb_pwakeup(m_pwakeup), .i_apb_pauser(m_pauser), .i_apb_pwuser(m_pwuser),

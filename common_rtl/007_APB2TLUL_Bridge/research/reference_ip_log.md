@@ -28,7 +28,7 @@ None. No candidate is QUALIFIED under R-010, so none is used and no code was dow
 
 ## Findings that shaped the specification
 
-None from reference IP. The design relies on the protocol documents in `../../.claude/skills/vlsit-asic-ip-microspec/reference/md_doc/` (TL-UL from OpenTitan, APB from Arm IHI 0024 Issue D) and on decisions agreed with the user.
+None from reference IP. The design relies on the protocol documents in `../../.claude/skills/asic-ip-microspec/reference/md_doc/` (TL-UL from OpenTitan, APB from Arm IHI 0024 Issue D) and on decisions agreed with the user.
 
 ## What was not done
 

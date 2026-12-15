@@ -12,10 +12,10 @@ Files: m_crc_initial_value.sv, m_crc_parallel.sv, m_crc_parallel_crcw.sv, m_crc_
 | WARN | PAR-03 | m_crc_parallel_full.sv:81 | literal 8 may be a magic number (P10); name it with a parameter, localparam or enum member |
 | WARN | PAR-03 | m_crc_parallel_full.sv:83 | literal 8 may be a magic number (P10); name it with a parameter, localparam or enum member |
 | WARN | PAR-03 | m_crc_parallel_full.sv:85 | literal 8 may be a magic number (P10); name it with a parameter, localparam or enum member |
-| WARN | R-027 | m_crc_initial_value.sv:36 | lines 36-41: simulation-only branch of `VLSIT_SYNTHESIS` is excluded from the RTL rules (spec DEC-021 and REQ-RTL-002, rule R-027): it is never synthesized, so the design rules were NOT checked in these lines; it is covered by simulation only |
-| WARN | R-027 | m_crc_parallel.sv:35 | lines 35-40: simulation-only branch of `VLSIT_SYNTHESIS` is excluded from the RTL rules (spec DEC-021 and REQ-RTL-002, rule R-027): it is never synthesized, so the design rules were NOT checked in these lines; it is covered by simulation only |
-| WARN | R-027 | m_crc_parallel_crcw.sv:42 | lines 42-51: simulation-only branch of `VLSIT_SYNTHESIS` is excluded from the RTL rules (spec DEC-021 and REQ-RTL-002, rule R-027): it is never synthesized, so the design rules were NOT checked in these lines; it is covered by simulation only |
-| WARN | R-027 | m_crc_parallel_full.sv:41 | lines 41-48: simulation-only branch of `VLSIT_SYNTHESIS` is excluded from the RTL rules (spec DEC-021 and REQ-RTL-002, rule R-027): it is never synthesized, so the design rules were NOT checked in these lines; it is covered by simulation only |
+| WARN | R-027 | m_crc_initial_value.sv:36 | lines 36-41: simulation-only branch of `SYNTHESIS` is excluded from the RTL rules (spec DEC-021 and REQ-RTL-002, rule R-027): it is never synthesized, so the design rules were NOT checked in these lines; it is covered by simulation only |
+| WARN | R-027 | m_crc_parallel.sv:35 | lines 35-40: simulation-only branch of `SYNTHESIS` is excluded from the RTL rules (spec DEC-021 and REQ-RTL-002, rule R-027): it is never synthesized, so the design rules were NOT checked in these lines; it is covered by simulation only |
+| WARN | R-027 | m_crc_parallel_crcw.sv:42 | lines 42-51: simulation-only branch of `SYNTHESIS` is excluded from the RTL rules (spec DEC-021 and REQ-RTL-002, rule R-027): it is never synthesized, so the design rules were NOT checked in these lines; it is covered by simulation only |
+| WARN | R-027 | m_crc_parallel_full.sv:41 | lines 41-48: simulation-only branch of `SYNTHESIS` is excluded from the RTL rules (spec DEC-021 and REQ-RTL-002, rule R-027): it is never synthesized, so the design rules were NOT checked in these lines; it is covered by simulation only |
 
 Rules failed: none
 Rules warned: PAR-03, R-027

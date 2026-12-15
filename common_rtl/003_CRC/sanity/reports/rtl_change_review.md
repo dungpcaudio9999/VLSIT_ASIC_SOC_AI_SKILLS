@@ -1,4 +1,4 @@
-# RTL Change Review — CRC VLSIT Restyling — plan version 2
+# RTL Change Review — CRC Restyling — plan version 2
 
 Status: Version 2 approved and implemented; static validation complete
 
@@ -6,12 +6,12 @@ Status: Version 2 approved and implemented; static validation complete
 
 - RTL root: external source repository (local path omitted).
 - Output root: `common_rtl/003_CRC/`.
-- Rule source: the supplied VLSIT RTL Design Rule (v2; local path omitted).
+- Rule source: the supplied RTL Design Rule (v2; local path omitted).
 - Old specification: no separate approved design specification was supplied. The source README documents behavior, but this review treats it as descriptive context, not an independent normative specification.
 - Selected modules: `crc`, `crcInitialValue`, `crcParallel`, `crcParallelCrcW`, and `crcParallelFull`. They are five independent alternatives; no RTL module instantiates another.
 - Scope: restyle the five existing modules into one-module-per-`.sv` files under `003_CRC/rtl`, with a generated `filelist.f`. No algorithm or cycle behavior change is planned.
 - Existing state: `crcCalculator` already has user-visible modifications from prior work. This plan preserves those files. The destination repository currently has an untracked `common_rtl` tree; `common_rtl/003_CRC` did not exist when this plan was prepared.
-- Header values: Project `VLSIT Common RTL library`; Author `Nguyen Quan and Claude Sonnet 5.5 (user)`, matching existing RTL headers in `common_rtl`.
+- Header values: Project `Common RTL library`; Author `Nguyen Quan and Claude Sonnet 5.5 (user)`, matching existing RTL headers in `common_rtl`.
 - Baseline snapshot: a temporary task-start copy of the five design modules and two serial-CRC include files, excluding testbenches; used for metrics and removed after comparison.
 - Analysis limit: the five design modules are legacy `.v` files. The first whole-tree checker scan included testbench files; the design-only checker scan below is the valid baseline.
 
@@ -19,7 +19,7 @@ Status: Version 2 approved and implemented; static validation complete
 
 | ID | Requested outcome | Current source evidence | Planned result |
 |---|---|---|---|
-| UR-1 | Apply the VLSIT ASIC RTL rules | Five `.v` modules use plain `always`, legacy names, non-ANSI ports, and `reg`/`wire` declarations | Deliver five `.sv` modules with VLSIT naming, typed ports, `logic`, `always_comb`/`always_ff`, comments, and explicit sizing while preserving logic. Add internal state names where the checker requires `reg_*`. |
+| UR-1 | Apply the ASIC RTL rules | Five `.v` modules use plain `always`, legacy names, non-ANSI ports, and `reg`/`wire` declarations | Deliver five `.sv` modules with naming, typed ports, `logic`, `always_comb`/`always_ff`, comments, and explicit sizing while preserving logic. Add internal state names where the checker requires `reg_*`. |
 | UR-2 | Put the CRC RTL in `common_rtl` following its existing layout | Existing IP folders place RTL under `NNN_<IP>/rtl` and keep a `filelist.f` there | Add `common_rtl/003_CRC/rtl/` and generate its `filelist.f` using the skill script |
 | UR-3 | Preserve the current CRC design behavior | Current source and `crcCalculator/README.md` describe five CRC implementations; no separate approved specification is available | Preserve the checked-in configurations, state transitions, reset behavior, latency, and CRC recurrence; do not fix or reinterpret behavior during restyling |
 
@@ -45,7 +45,7 @@ The source currently defines both `CRC_CTRL_POLY` and `CRC_CHECKER`, so the seri
 
 | Existing source | Proposed output | Planned edits and reason |
 |---|---|---|
-| `serialCrcCal/crc.v`, `serialCrcCal/crc_define.h`, `serialCrcCal/crc_parameter.h` | `003_CRC/rtl/m_crc_serial.sv` | Convert configured serial CRC to ANSI ports and VLSIT names/types/processes; replace active macro-selected interface with its checked-in enabled configuration; remove include/macro dependencies. |
+| `serialCrcCal/crc.v`, `serialCrcCal/crc_define.h`, `serialCrcCal/crc_parameter.h` | `003_CRC/rtl/m_crc_serial.sv` | Convert configured serial CRC to ANSI ports and names/types/processes; replace active macro-selected interface with its checked-in enabled configuration; remove include/macro dependencies. |
 | `crcInitialValue/crcInitialValue.v` | `003_CRC/rtl/m_crc_initial_value.sv` | Convert header, parameters, ports, state and logic declarations, processes, and generate/function syntax to the rule. |
 | `crcParallel/crcParallel.v` | `003_CRC/rtl/m_crc_parallel.sv` | Convert header, parameters, ports, declarations, processes, and generated CRC recurrence to the rule. |
 | `crcParallelCrcW/crcParallelCrcW.v` | `003_CRC/rtl/m_crc_parallel_crcw.sv` | Convert header, parameters, ports, declarations, processes, counter, and generated recurrence to the rule. |
@@ -74,12 +74,12 @@ This is a new output set so the original source remains available as the baselin
 
 ## 6. Open questions, assumptions, and risks
 
-1. Header values confirmed by the designer as matching existing `common_rtl` RTL: Project `VLSIT Common RTL library`; Author `Nguyen Quan and Claude Sonnet 5.5 (user)`.
+1. Header values confirmed by the designer as matching existing `common_rtl` RTL: Project `Common RTL library`; Author `Nguyen Quan and Claude Sonnet 5.5 (user)`.
 2. The serial module currently compiles with both optional features enabled by `crc_define.h`. This plan fixes the output interface to that checked-in configuration. Macro-disabled builds are not preserved.
 3. Module and port renames break source compatibility with existing integrations and testbenches until their instantiations are updated.
-4. Direct overrides of derived width parameters become unavailable because the VLSIT rule requires dependent widths to be localparams.
+4. Direct overrides of derived width parameters become unavailable because the rule requires dependent widths to be localparams.
 5. No independent CRC design specification was supplied; this conversion can preserve source-observable behavior but cannot establish conformance to an external CRC standard or prove correctness.
-6. The first VLSIT checker run on the new files found 29 errors and 46 warnings. All errors were FIL-05 port alignment or NAM-TBL sequential-state naming. Version 2 fixes alignment and proposes the state aliases above. The checker also reported abbreviation, comment, structural-literal, and permitted R-027 simulation-branch warnings; the final report will classify each.
+6. The first checker run on the new files found 29 errors and 46 warnings. All errors were FIL-05 port alignment or NAM-TBL sequential-state naming. Version 2 fixes alignment and proposes the state aliases above. The checker also reported abbreviation, comment, structural-literal, and permitted R-027 simulation-branch warnings; the final report will classify each.
 7. The user approved version 2, including the eight aliases. The output interfaces, module count, hierarchy, and number of sequential state elements remain unchanged from version 1.
 
 ## 7. Validation results
@@ -90,13 +90,13 @@ The approved checks were run after implementation. No simulation or testbench ru
 |---|---|---|
 | Original RTL rule baseline | Expected legacy failures | Five original design files: 222 errors and 29 warnings before conversion. |
 | Original RTL lint baseline | Pass | Five original tops: 0 errors and 7 warnings total. Findings are listed in the baseline summary above. |
-| VLSIT RTL rules | Pass | `vlsit_rtl_check.py check`: 5 files, 0 errors, 12 warnings. Clean IDs include NAM-TBL, FIL-05, FIL-06, SEQ-01, TYP-02, PAR-01, and PAR-02. |
+| RTL rules | Pass | `rtl_check.py check`: 5 files, 0 errors, 12 warnings. Clean IDs include NAM-TBL, FIL-05, FIL-06, SEQ-01, TYP-02, PAR-01, and PAR-02. |
 | Rule warnings | Classified | Eight PAR-03 warnings identify the architectural 8-bit byte mapping in input reflection. Four R-027 warnings identify parameter-checking simulation branches excluded from synthesis. No CMT-01 warnings remain. |
 | Filelist | Pass | Generated compile-order filelists per independent top, then combined into `rtl/filelist.f`, which lists all five alternatives. |
 | Verilator lint | Pass | Each of the five tops linted using the shared filelist: 0 errors and 0 warnings per top. Logs are in `sanity/logs/lint_verilator*.log`. |
 | RTL code-change metric | 182.66% | Metrics script: 467 baseline code lines, 386 added, 467 deleted. The script treats all renamed output files as new and original paths as removed, so this measures path-level churn, not behavioral difference. |
 
-The serial module uses the checked-in configuration with polynomial control and residue checking enabled. The simulation-only parameter guards were not evaluated by Verilator because the lint flow defines `VLSIT_SYNTHESIS`. The later simulations are recorded in `sanity/reports/simulation_report.md`; they check the documented behavior but do not claim conformance to a named CRC standard or equivalence to an independent approved specification.
+The serial module uses the checked-in configuration with polynomial control and residue checking enabled. The simulation-only parameter guards were not evaluated by Verilator because the lint flow defines `SYNTHESIS`. The later simulations are recorded in `sanity/reports/simulation_report.md`; they check the documented behavior but do not claim conformance to a named CRC standard or equivalence to an independent approved specification.
 
 ## 8. Approval record
 

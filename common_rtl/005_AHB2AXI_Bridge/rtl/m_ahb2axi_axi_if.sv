@@ -1,8 +1,8 @@
 /*
- * Project      : VLSIT Common RTL library
+ * Project      : Common RTL library
  * Author       : Nguyen Quan and Claude Sonnet 5.5 (user)
- * AI Flow      : VLSIT RTL Generator AI Automation Flow
- * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
+ * AI Flow      : RTL Generator AI Automation Flow
+ * AI Flow Page : https://github.com/nguyenquanicd/RTL_Generator_AI_Model
  * Date         : 2026-10-25
  * Description  : AXI4 manager boundary. It maps controller request and response channels to the
  *                fixed AXI4 pins without adding buffering or READY-dependent output logic.

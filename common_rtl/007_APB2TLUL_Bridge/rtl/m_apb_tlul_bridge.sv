@@ -1,8 +1,8 @@
 /*
  * Project      : VLSI Technology - AI RTL generator
  * Author       : Nguyen Quan and Claude (user)
- * AI Flow      : VLSIT RTL Generator AI Automation Flow
- * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
+ * AI Flow      : RTL Generator AI Automation Flow
+ * AI Flow Page : https://github.com/nguyenquanicd/RTL_Generator_AI_Model
  * Date         : 2026-10-18
  * Description  : Structural top of the APB4 to TL-UL bridge: an APB4 completer on one side and a
  *                TL-UL host on the other, in one clock domain, changing outputs come from flops.

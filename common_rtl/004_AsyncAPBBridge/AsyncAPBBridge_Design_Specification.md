@@ -1,12 +1,12 @@
 ---
 document_type: asic_ip_design_specification
-document_id: "VLSIT-APBCDC-SPEC"
+document_id: "APBCDC-SPEC"
 title: "Asynchronous APB Bridge Design Specification"
 ip_name: "Asynchronous APB Bridge"
 version: "0.1"
 status: "Draft"
 language: "SystemVerilog IEEE 1800-2017"
-rtl_rules: "VLSIT_RTL_Design_Rule.md"
+rtl_rules: "RTL_Design_Rule.md"
 csr_spec: "Not required (no software-visible registers)"
 ---
 
@@ -14,7 +14,7 @@ csr_spec: "Not required (no software-visible registers)"
 
 > **Purpose:** Normative design contract for architecture, RTL, verification, DFT, and physical integration of this IP.
 >
-> **Status of this draft:** The decisions DEC-001 to DEC-014 were taken by the designer on 2026-10-25. The decisions DEC-015 to DEC-028 are choices of the author of this draft that the designer has not yet confirmed (Section 20); the RTL in `rtl/` was written with them as stated. The figures of Section 10.3, the latency table and the first regression of this document come from a throw-away prototype (`waveforms/proto/`); Section 15.1 records what was then reproduced on the delivered RTL. The SDC file `constraints/m_vlsit_apbcdc_top.sdc` was executed only with stub commands (`constraints/check_sdc.py`); it was not run in a sign-off tool (open item OI-004).
+> **Status of this draft:** The decisions DEC-001 to DEC-014 were taken by the designer on 2026-10-25. The decisions DEC-015 to DEC-028 are choices of the author of this draft that the designer has not yet confirmed (Section 20); the RTL in `rtl/` was written with them as stated. The figures of Section 10.3, the latency table and the first regression of this document come from a throw-away prototype (`waveforms/proto/`); Section 15.1 records what was then reproduced on the delivered RTL. The SDC file `constraints/m_apbcdc_top.sdc` was executed only with stub commands (`constraints/check_sdc.py`); it was not run in a sign-off tool (open item OI-004).
 >
 > Requirement terms: **shall** = mandatory and testable; **should** = recommended; **may** = optional.
 
@@ -74,7 +74,7 @@ The handshake is selectable: a **two-phase (toggle)** handshake or a **four-phas
 | Item | Specification |
 |---|---|
 | Target SoC / product class | Generic ASIC and FPGA-independent RTL library block (`common_rtl`) |
-| Technology / library assumptions | Standard-cell library; synchronizer cells `VLSIT_CELL_SYNC_*` of `000_Common` stand in for the library cells |
+| Technology / library assumptions | Standard-cell library; synchronizer cells `CELL_SYNC_*` of `000_Common` stand in for the library cells |
 | Operating modes and workload | Register access (single APB transfers) between two unrelated clock domains |
 | Security / privilege context | `PPROT` is forwarded unchanged; the bridge takes no access-control decision |
 | External dependencies | One reset per domain, asserted together and released synchronously to its own clock, made outside the IP; the cell wrapper and cell models of `000_Common` |
@@ -98,11 +98,11 @@ The handshake is selectable: a **two-phase (toggle)** handshake or a **four-phas
 
 | Ref ID | Document and revision | Applicable clauses | Authority / notes |
 |---|---|---|---|
-| REF-001 | AMBA APB Protocol Specification, Arm IHI 0024 Issue D (ID041221), converted file `reference/md_doc/vlsit_apb_amba_apb_ihi0024d.md` of the skill `vlsit-asic-ip-microspec` | 2.1 (signals), 3.1 write transfers, 3.2 write strobes, 3.3 read transfers, 3.4 error response, 3.5 protection, 3.6 wake-up signaling, 3.7 user signaling, 4.1 operating states, Appendix A signal validity | Authority for every APB statement. APB4 = the signal set of Issue C (`PPROT`, `PSTRB`); APB5 = Issue D additions. The parity chapter (5) is not used (DEC-003). The licence forbids redistribution; the converted file is kept out of version control |
+| REF-001 | AMBA APB Protocol Specification, Arm IHI 0024 Issue D (ID041221), converted file `reference/md_doc/apb_amba_apb_ihi0024d.md` of the skill `asic-ip-microspec` | 2.1 (signals), 3.1 write transfers, 3.2 write strobes, 3.3 read transfers, 3.4 error response, 3.5 protection, 3.6 wake-up signaling, 3.7 user signaling, 4.1 operating states, Appendix A signal validity | Authority for every APB statement. APB4 = the signal set of Issue C (`PPROT`, `PSTRB`); APB5 = Issue D additions. The parity chapter (5) is not used (DEC-003). The licence forbids redistribution; the converted file is kept out of version control |
 | REF-002 | Decisions of the designer, 2026-10-25 (Section 20) | DEC-001 to DEC-014 | Product behavior: no external product document exists |
-| REF-003 | VLSIT RTL Design Rules v2, `VLSIT_RTL_Generator_AI_Model\spec_template\VLSIT_RTL_Design_Rule.md` | All applicable rules, PRT-01 to PRT-04, CLK-01, CLK-02, P28 | Mandatory RTL coding, hierarchy, reset, CDC and naming baseline |
+| REF-003 | RTL Design Rules v2, `RTL_Generator_AI_Model\spec_template\RTL_Design_Rule.md` | All applicable rules, PRT-01 to PRT-04, CLK-01, CLK-02, P28 | Mandatory RTL coding, hierarchy, reset, CDC and naming baseline |
 | REF-004 | IEEE 1800-2017 SystemVerilog | Synthesizable subset | Subject to REF-003 and the selected frontend |
-| REF-005 | `VLSIT_RTL_Generator_AI_Model\common_rtl\001_AsyncGrayFIFO\AsyncGrayFIFO_Design_Specification.md` (sibling IP) | Synchronizer cell option, simulation metastability model | Source of the cell option and the wrapper structure; where this specification differs, this specification wins |
+| REF-005 | `RTL_Generator_AI_Model\common_rtl\001_AsyncGrayFIFO\AsyncGrayFIFO_Design_Specification.md` (sibling IP) | Synchronizer cell option, simulation metastability model | Source of the cell option and the wrapper structure; where this specification differs, this specification wins |
 | REF-006 | Prototype and its logs, `waveforms/proto/`, `waveforms/apbcdc_*.txt` | Sections 10.3, 10.4, 15 | Evidence for the waveforms, the latency bound and the regression; not the delivered RTL |
 | REF-007 | AMD Vivado Design Suite User Guide: Using Constraints (UG903), Constraining Asynchronous Signals, and UG1387, Constraints on Individual CDC Paths | `set_max_delay -datapath_only`, `set_bus_skew`, priority of clock groups over maximum delay | Background for Section 17.1.4. These documents describe Vivado, not the Synopsys tools of DEC-007; the Synopsys option `-ignore_clock_latency` is described there by analogy and shall be confirmed in the Synopsys documentation (OI-004) |
 
@@ -114,7 +114,7 @@ The handshake is selectable: a **two-phase (toggle)** handshake or a **four-phas
 4. The IP has no registers, so there is no CSR workbook.
 5. Conflicts are resolved through an explicit decision recorded in Section 20.
 
-**Naming rule:** the default naming rule of vlsit-rtl-generator, section 2 of VLSIT_RTL_Design_Rule.md v2 (clauses NAM-01 to NAM-09 and PRT-01 to PRT-04), path `VLSIT_RTL_Generator_AI_Model\spec_template\VLSIT_RTL_Design_Rule.md`, version v2, chosen by the designer on 2026-10-25 (answer 1A, rule R-026, DEC-001). Protocol ports follow PRT-01: the form is the direction prefix `i` or `o` at the boundary of the module, then `apb`, then the lowercase APB mnemonic; the two APB interfaces are told apart by the direction prefix and by their clock domain (`i_apb_psel` is the requester-side input, `o_apb_psel` the completer-side output).
+**Naming rule:** the default naming rule of asic-rtl-generator, section 2 of RTL_Design_Rule.md v2 (clauses NAM-01 to NAM-09 and PRT-01 to PRT-04), path `RTL_Generator_AI_Model\spec_template\RTL_Design_Rule.md`, version v2, chosen by the designer on 2026-10-25 (answer 1A, rule R-026, DEC-001). Protocol ports follow PRT-01: the form is the direction prefix `i` or `o` at the boundary of the module, then `apb`, then the lowercase APB mnemonic; the two APB interfaces are told apart by the direction prefix and by their clock domain (`i_apb_psel` is the requester-side input, `o_apb_psel` the completer-side output).
 
 ### 2.3 Compliance declaration
 
@@ -158,7 +158,7 @@ The handshake is selectable: a **two-phase (toggle)** handshake or a **four-phas
 | REQ-TIM-002 | Each crossing path shall be constrained by `set_max_delay` with the clock latency ignored; no `set_clock_groups -asynchronous` and no `set_false_path` (other than the hold-only false path of the crossings) shall exist between the two clocks. | DEC-018, DEC-017 | All configurations | SDC review in the sign-off tool: TEST-016 |
 | REQ-TIM-003 | After clock-tree synthesis the difference between the clock latencies of the launch and the capture flip-flops of every crossing shall be smaller than the guard band of one destination period used in the budget formulas. | DEC-017 | All configurations | Post-CTS report review: TEST-016 |
 | REQ-RTL-001 | The RTL shall comply with REF-003 and shall use the hierarchy of Section 14.2. | REF-003 | All configurations | Lint and rule check: TEST-015 |
-| REQ-RTL-002 | The synchronizer cells shall be instantiated only inside the wrapper `m_vlsit_apbcdc_cell_sync` of `000_Common/rtl_lib`, named `u_dont_touch_` followed by the function (REF-003 NAM-09), with a simulation model that adds a random extra latency of 0, 1 or 2 destination cycles to the output. | DEC-022, REF-003 CLK-02 | All configurations | Simulation: TEST-019; rule check: TEST-015 |
+| REQ-RTL-002 | The synchronizer cells shall be instantiated only inside the wrapper `m_apbcdc_cell_sync` of `000_Common/rtl_lib`, named `u_dont_touch_` followed by the function (REF-003 NAM-09), with a simulation model that adds a random extra latency of 0, 1 or 2 destination cycles to the output. | DEC-022, REF-003 CLK-02 | All configurations | Simulation: TEST-019; rule check: TEST-015 |
 | REQ-VER-001 | Every waveform of the plan of Section 10.3 shall exist as an image with its WaveJSON source, and the prototype scripts shall reproduce them. | DEC-012 | All configurations | File check and rerun: TEST-017 |
 | REQ-VER-002 | The random regression shall cover both handshake types, two synchronizer depths, APB4 and APB5, and at least ten clock ratios including equal clocks and a ratio of 9 to 1 in both directions, with wait states and errors, and shall report no error. | DEC-008 | All configurations | Regression: TEST-011 |
 
@@ -185,16 +185,16 @@ The IP has two blocks, one per clock domain, and one structural top. Each block 
 
 | Block | Responsibility | Inputs / outputs | Clock/reset domain | State or storage |
 |---|---|---|---|---|
-| m_vlsit_apbcdc_mst | APB completer of the requester: captures the Setup phase into the request hold register, launches the request bit, receives the acknowledge through the synchronizer `u_sync_ack`, loads the response into the response output registers and raises `PREADY` for one cycle; registers `i_apb_pwakeup` for the crossing | Requester-side APB interface, crossing signals with the slv block | CLK-MST / RST-MST | `reg_req_payload`, `reg_req`, `reg_wakeup`, response output registers `reg_resp_payload`, `reg_fsm_hs_current_state` (IDLE, WAIT, CLOSE, RESP) |
-| m_vlsit_apbcdc_slv | APB requester of the completer: receives the request bit through `u_sync_req` and the wake-up through `u_sync_wk`, loads the request bundle into `reg_apb_payload`, drives one APB transfer, captures the response into `reg_resp_hold`, launches the acknowledge, and drives `o_apb_pwakeup` | Completer-side APB interface, crossing signals with the mst block | CLK-SLV / RST-SLV | `reg_apb_payload`, `reg_resp_hold`, `reg_ack`, `reg_fsm_hs_current_state` (IDLE, SETUP, ACCESS, REQ0), `reg_apb_psel`, `reg_apb_penable`, `reg_pwakeup` |
-| m_vlsit_apbcdc_sync | Synchronizer of a vector of control bits with the cell option `PARA_APBCDC_CELL_TYPE`; instantiates `m_vlsit_apbcdc_cell_sync` per bit | One bit per crossing control signal | Destination domain | Synchronizer stages |
-| m_vlsit_apbcdc_top | Structural wrapper: interface, parameters, interconnect and the two instances | All ports of Section 6.2 | CLK-MST, CLK-SLV | None |
+| m_apbcdc_mst | APB completer of the requester: captures the Setup phase into the request hold register, launches the request bit, receives the acknowledge through the synchronizer `u_sync_ack`, loads the response into the response output registers and raises `PREADY` for one cycle; registers `i_apb_pwakeup` for the crossing | Requester-side APB interface, crossing signals with the slv block | CLK-MST / RST-MST | `reg_req_payload`, `reg_req`, `reg_wakeup`, response output registers `reg_resp_payload`, `reg_fsm_hs_current_state` (IDLE, WAIT, CLOSE, RESP) |
+| m_apbcdc_slv | APB requester of the completer: receives the request bit through `u_sync_req` and the wake-up through `u_sync_wk`, loads the request bundle into `reg_apb_payload`, drives one APB transfer, captures the response into `reg_resp_hold`, launches the acknowledge, and drives `o_apb_pwakeup` | Completer-side APB interface, crossing signals with the mst block | CLK-SLV / RST-SLV | `reg_apb_payload`, `reg_resp_hold`, `reg_ack`, `reg_fsm_hs_current_state` (IDLE, SETUP, ACCESS, REQ0), `reg_apb_psel`, `reg_apb_penable`, `reg_pwakeup` |
+| m_apbcdc_sync | Synchronizer of a vector of control bits with the cell option `PARA_APBCDC_CELL_TYPE`; instantiates `m_apbcdc_cell_sync` per bit | One bit per crossing control signal | Destination domain | Synchronizer stages |
+| m_apbcdc_top | Structural wrapper: interface, parameters, interconnect and the two instances | All ports of Section 6.2 | CLK-MST, CLK-SLV | None |
 
 ### 5.2 Block diagram
 
 ![Block diagram of the asynchronous APB bridge](figures/apbcdc_block_diagram.svg)
 
-*Figure 5-1. Source: `figures/apbcdc_block_diagram.json`, generated as TikZ (`figures/apbcdc_block_diagram.tex`) by `vlsit_block_diagram.py`. The dashed link carries the request and acknowledge bits, the request bundle and the response bundle as timed paths; only the control bits pass through the synchronizers.*
+*Figure 5-1. Source: `figures/apbcdc_block_diagram.json`, generated as TikZ (`figures/apbcdc_block_diagram.tex`) by `block_diagram.py`. The dashed link carries the request and acknowledge bits, the request bundle and the response bundle as timed paths; only the control bits pass through the synchronizers.*
 
 ### 5.3 Transaction and dataflow
 
@@ -396,7 +396,7 @@ All data are unsigned four-state vectors, bit 0 the least significant. The bridg
 
 The two FSMs follow the three-process style of REF-003 with the names `reg_fsm_hs_current_state` and `w_fsm_hs_nxt_state` and the members `ENUM_ST_*`. All four encodings of each 2-bit FSM are used, so there is no unused encoding; CLOSE (mst) and REQ0 (slv) are reached only with the four-phase handshake.
 
-**Requester-side FSM** (m_vlsit_apbcdc_mst):
+**Requester-side FSM** (m_apbcdc_mst):
 
 | Mode/state | Entry condition | Behavior | Exit condition | Outputs / side effects |
 |---|---|---|---|---|
@@ -405,7 +405,7 @@ The two FSMs follow the three-process style of REF-003 with the names `reg_fsm_h
 | ENUM_ST_CLOSE | Four-phase, acknowledge seen | Waits for the synchronized acknowledge to fall | Acknowledge low: load the response output registers, raise `o_apb_pready`: RESP | `reg_req` 0 |
 | ENUM_ST_RESP | Response loaded | `o_apb_pready` is high for this cycle | Always: IDLE | At the exit edge: `o_apb_pready` and `o_apb_pslverr` cleared |
 
-**Completer-side FSM** (m_vlsit_apbcdc_slv):
+**Completer-side FSM** (m_apbcdc_slv):
 
 | Mode/state | Entry condition | Behavior | Exit condition | Outputs / side effects |
 |---|---|---|---|---|
@@ -553,17 +553,17 @@ No timing closure is claimed from RTL alone. The critical paths are the crossing
 
 ### 14.1 Required coding baseline
 
-The VLSIT RTL Design Rules v2 in VLSIT_RTL_Design_Rule.md (REF-003) are the mandatory RTL coding authority. The RTL complies with them, with the one deviation DEC-021 (PRT-03). Items that matter most for this IP: one module per file with the file name equal to the module name; a structural top; ANSI ports with `input wire` and `output logic`; `reg_`, `w_`, `p_ff_` and `p_com_` names; FSM names `reg_fsm_hs_current_state` and `w_fsm_hs_nxt_state` with `ENUM_ST_*` states; parameters `PARA_APBCDC_*` with the three PAR-02 comment lines; at most 30 characters per name; abbreviations of NAM-08 (`resp` for response, `req`, `ack`, `addr`, `wr`, `rd`; the word payload is written in full); cell instances named `u_dont_touch_` followed by the function and only inside the wrapper; comment lines of at most 100 characters; port layout and grouping of REF-003 FIL-05 and FIL-06. Every flip-flop has an asynchronous reset to 0. No SVA, testbench or prototype code belongs to the synthesis file list. The register and instance names used by the SDC are part of this contract: `u_vlsit_apbcdc_mst`, `u_vlsit_apbcdc_slv`, `reg_req_payload`, `reg_req`, `reg_wakeup`, `reg_resp_payload`, `reg_apb_payload`, `reg_resp_hold`, `reg_ack`, `u_sync_req`, `u_sync_ack`, `u_sync_wk`.
+The RTL Design Rules v2 in RTL_Design_Rule.md (REF-003) are the mandatory RTL coding authority. The RTL complies with them, with the one deviation DEC-021 (PRT-03). Items that matter most for this IP: one module per file with the file name equal to the module name; a structural top; ANSI ports with `input wire` and `output logic`; `reg_`, `w_`, `p_ff_` and `p_com_` names; FSM names `reg_fsm_hs_current_state` and `w_fsm_hs_nxt_state` with `ENUM_ST_*` states; parameters `PARA_APBCDC_*` with the three PAR-02 comment lines; at most 30 characters per name; abbreviations of NAM-08 (`resp` for response, `req`, `ack`, `addr`, `wr`, `rd`; the word payload is written in full); cell instances named `u_dont_touch_` followed by the function and only inside the wrapper; comment lines of at most 100 characters; port layout and grouping of REF-003 FIL-05 and FIL-06. Every flip-flop has an asynchronous reset to 0. No SVA, testbench or prototype code belongs to the synthesis file list. The register and instance names used by the SDC are part of this contract: `u_apbcdc_mst`, `u_apbcdc_slv`, `reg_req_payload`, `reg_req`, `reg_wakeup`, `reg_resp_payload`, `reg_apb_payload`, `reg_resp_hold`, `reg_ack`, `u_sync_req`, `u_sync_ack`, `u_sync_wk`.
 
 ### 14.2 RTL hierarchy
 
 | Module | Responsibility | Parent / instance | Clock/reset domains | Interface |
 |---|---|---|---|---|
-| m_vlsit_apbcdc_top | Structural top: ports, parameters, interconnect, instances | Top | CLK-MST and CLK-SLV | All ports of Section 6.2 |
-| m_vlsit_apbcdc_mst | Requester-side block | m_vlsit_apbcdc_top / u_vlsit_apbcdc_mst | CLK-MST / RST-MST | Requester-side APB, crossing signals |
-| m_vlsit_apbcdc_slv | Completer-side block | m_vlsit_apbcdc_top / u_vlsit_apbcdc_slv | CLK-SLV / RST-SLV | Completer-side APB, crossing signals |
-| m_vlsit_apbcdc_sync | Synchronizer of a vector of control bits | mst: u_sync_ack; slv: u_sync_req, u_sync_wk | Destination domain | Clock, reset, data in, data out |
-| m_vlsit_apbcdc_cell_sync | Cell wrapper of one synchronizer bit, in `000_Common/rtl_lib`; synthesis branch with `VLSIT_CELL_SYNC_*` cells, simulation branch with the metastability model (plusargs `+APBCDC_MSYNC_SEED`, `+APBCDC_MSYNC_EN`) | m_vlsit_apbcdc_sync / u_vlsit_apbcdc_cell_sync per bit | Destination domain | Clock, reset, one bit in, one bit out |
+| m_apbcdc_top | Structural top: ports, parameters, interconnect, instances | Top | CLK-MST and CLK-SLV | All ports of Section 6.2 |
+| m_apbcdc_mst | Requester-side block | m_apbcdc_top / u_apbcdc_mst | CLK-MST / RST-MST | Requester-side APB, crossing signals |
+| m_apbcdc_slv | Completer-side block | m_apbcdc_top / u_apbcdc_slv | CLK-SLV / RST-SLV | Completer-side APB, crossing signals |
+| m_apbcdc_sync | Synchronizer of a vector of control bits | mst: u_sync_ack; slv: u_sync_req, u_sync_wk | Destination domain | Clock, reset, data in, data out |
+| m_apbcdc_cell_sync | Cell wrapper of one synchronizer bit, in `000_Common/rtl_lib`; synthesis branch with `CELL_SYNC_*` cells, simulation branch with the metastability model (plusargs `+APBCDC_MSYNC_SEED`, `+APBCDC_MSYNC_EN`) | m_apbcdc_sync / u_apbcdc_cell_sync per bit | Destination domain | Clock, reset, one bit in, one bit out |
 
 State is owned by the mst block (request hold register, request bit, wake-up register, response output registers, FSM), by the slv block (payload register, response hold register, acknowledge bit, FSM, APB output registers, wake-up flop) and by the synchronizers. There is no register logic and no protocol adapter other than the two FSMs.
 
@@ -571,7 +571,7 @@ State is owned by the mst block (request hold register, request bit, wake-up reg
 
 Same columns and signal types as Section 6.2; module-internal bundle widths are LPARA_REQ_W and LPARA_RESP_W. The APB ports keep the names of Section 6.2 (the mst block has the requester-side group, the slv block the completer-side group).
 
-**m_vlsit_apbcdc_mst** (CLK-MST): carries i_clk_mst, i_rst_n_mst and the requester-side APB ports of the top with the same meaning, plus:
+**m_apbcdc_mst** (CLK-MST): carries i_clk_mst, i_rst_n_mst and the requester-side APB ports of the top with the same meaning, plus:
 
 | Port | Direction | Width | Meaning (function) | Clock domain | Signal type | Reset / idle value | Timing / sampling | Configurations |
 |---|---|---:|---|---|---|---|---|---|
@@ -581,7 +581,7 @@ Same columns and signal types as Section 6.2; module-internal bundle widths are 
 | i_ack | Input | 1 | Acknowledge bit from the slv block | CLK-SLV launch, synchronized in CLK-MST | Level (flop output of the other domain) | Not applicable | Timed path to the first synchronizer stage | All |
 | i_resp_payload | Input | LPARA_RESP_W | Response bundle from the slv block | CLK-SLV launch, loaded in CLK-MST | Data (valid and stable when the acknowledge event was seen) | Not applicable | Timed path loaded at the edge that sees the acknowledge event | All |
 
-**m_vlsit_apbcdc_slv** (CLK-SLV): carries i_clk_slv, i_rst_n_slv and the completer-side APB ports of the top with the same meaning, plus:
+**m_apbcdc_slv** (CLK-SLV): carries i_clk_slv, i_rst_n_slv and the completer-side APB ports of the top with the same meaning, plus:
 
 | Port | Direction | Width | Meaning (function) | Clock domain | Signal type | Reset / idle value | Timing / sampling | Configurations |
 |---|---|---:|---|---|---|---|---|---|
@@ -591,7 +591,7 @@ Same columns and signal types as Section 6.2; module-internal bundle widths are 
 | o_ack | Output | 1 | Acknowledge bit toward the mst block | CLK-SLV | Level (flop output; toggles per transfer in the two-phase handshake, high during the acknowledge phase in the four-phase handshake) | 0 | Launched at the edge that sees i_apb_pready | All |
 | o_resp_payload | Output | LPARA_RESP_W | Response bundle, the hold register | CLK-SLV | Data (flop outputs; valid and stable from the launch of o_ack until the next request event) | 0 | Loaded at the edge that sees i_apb_pready | All |
 
-**m_vlsit_apbcdc_sync** (destination domain):
+**m_apbcdc_sync** (destination domain):
 
 | Port | Direction | Width | Meaning (function) | Clock domain | Signal type | Reset / idle value | Timing / sampling | Configurations |
 |---|---|---:|---|---|---|---|---|---|
@@ -600,18 +600,18 @@ Same columns and signal types as Section 6.2; module-internal bundle widths are 
 | i_data | Input | PARA_APBCDC_SYNC_W | Bits to synchronize, directly from a launch flop of the other domain | Other domain | Level (flop outputs) | Not applicable | First stage samples at every edge | All |
 | o_data | Output | PARA_APBCDC_SYNC_W | Synchronized bits, N stages later | Destination | Level (flop outputs of the last stage) | 0 | Changes at a destination edge | All |
 
-**m_vlsit_apbcdc_cell_sync** (wrapper, one bit): i_clk_dst, i_rst_n_dst, i_d (Level, from the launch flop), o_q (Level, last stage), parameters `PARA_APBCDC_CELL_TYPE` and the reset flavour `PARA_APBCDC_CELL_RST_VAL` (0, all control bits of this IP). Pin and cell names of the library cells keep the library style and are exempt from the naming rule as in `001_AsyncGrayFIFO`.
+**m_apbcdc_cell_sync** (wrapper, one bit): i_clk_dst, i_rst_n_dst, i_d (Level, from the launch flop), o_q (Level, last stage), parameters `PARA_APBCDC_CELL_TYPE` and the reset flavour `PARA_APBCDC_CELL_RST_VAL` (0, all control bits of this IP). Pin and cell names of the library cells keep the library style and are exempt from the naming rule as in `001_AsyncGrayFIFO`.
 
 ### 14.3 Synthesis assumptions
 
 | Item | Value / source |
 |---|---|
-| Top / source file list | m_vlsit_apbcdc_top, the four design files of Section 14.2, the wrapper `m_vlsit_apbcdc_cell_sync` and the cell models of `000_Common` |
+| Top / source file list | m_apbcdc_top, the four design files of Section 14.2, the wrapper `m_apbcdc_cell_sync` and the cell models of `000_Common` |
 | Frontend version and options | Recorded per run (REF-003 SCP-02) |
 | Parameters/configuration | CFG-APB4, CFG-4PH, CFG-APB5, CFG-USER, CFG-SYNC3, CFG-MIN |
 | Libraries/corners | Chosen by the integrator (OI-001) |
 | Memory flow | Not applicable: no memory |
-| Lint rule configuration | The project lint set with `default_nettype none` checking; flow macro `VLSIT_SYNTHESIS` defined for synthesis, lint, CDC and formal |
+| Lint rule configuration | The project lint set with `default_nettype none` checking; flow macro `SYNTHESIS` defined for synthesis, lint, CDC and formal |
 
 ## 15. Verification specification
 
@@ -621,7 +621,7 @@ Block-level simulation with scoreboards, directed tests for each operation, cons
 
 **Evidence from the prototype** (not from the delivered RTL, which does not exist yet): the prototype `waveforms/proto/apbcdc_proto.sv` follows this specification. `waveforms/proto/regress.py` ran 80 simulations (two handshake types, two synchronizer depths, APB4 and APB5, ten clock ratios from 1:1 to 9:1 and 1:9) of 40 random transfers each (3200 transfers) with random wait states (0 to 6), errors, idle gaps and back-to-back traffic, checking every transfer on both interfaces: 0 failures (`waveforms/apbcdc_random_regression.txt`). Injecting a lost `PSLVERR` and an inverted two-phase event condition made the regression fail (2 of 2 injected faults caught). `waveforms/proto/latency_sweep.py` produced the latency table of Section 10.4. The prototype synchronizer has no metastability model, and the prototype tests did not include reset in the middle of random traffic (shown only by WF-012) or the APB protocol assertions; these shall be verified on the RTL.
 
-**Evidence from the delivered RTL** (`rtl/`, written 2026-10-25, rule check PASS, slang lint 0 errors, Verilator lint 0 errors and four warnings for the unused user ports of the default APB4 configuration): `verification/vlsit_run_sim.py quick` ran the testbench `verification/tb_apbcdc.sv` (28 assertions on both APB interfaces and the bridge, with hit counts, plus a two-sided scoreboard) for 16 configurations (both handshakes, APB4 and APB5, clock ratios 1:1, 1:3, 3:1 and 9:1), each in the synthesis branch and in the simulation branch with the metastability model for the seeds 1, 2 and 3: 64 runs, 0 failures, every run prints `assertion failures: 0, assertions never exercised: 0` (`verification/logs/`, `verification/quick_run.txt`). Every third configuration has a requester that changes the fields in the Access phase (checking that the Setup values are used, ERR-004) and every third APB5 configuration has a requester that never drives `PWAKEUP` (checking REQ-APB5-001). `verification/vlsit_gen_sim_waves.py` simulated the 12 waveforms of the plan on the RTL: all 12 are MATCH (the WaveJSON of the RTL, internal rows included, equals the WaveJSON of the figure) and the assertions pass in the metastability branch for each scenario (`verification/waveforms_sim/`, index `waveform_compare.md`, checked by `vlsit_sim_evidence.py check`). A fault injection into a copy of the RTL (8 faults of the control and the handshake) was caught by an assertion in 7 cases; the eighth (the completer side loading its request register in every cycle instead of at the request event) is equivalent in simulation, because the hold register is stable, and is a timing property that only the structural check (TEST-015) and the SDC (TEST-016) can show. The clock ratios beyond the quick set, the latency bound for many starting phases (TEST-018), the structural check, the SDC in a sign-off tool and a reset in the middle of random traffic (shown only by WF-012) are not yet verified on the RTL.
+**Evidence from the delivered RTL** (`rtl/`, written 2026-10-25, rule check PASS, slang lint 0 errors, Verilator lint 0 errors and four warnings for the unused user ports of the default APB4 configuration): `verification/run_sim.py quick` ran the testbench `verification/tb_apbcdc.sv` (28 assertions on both APB interfaces and the bridge, with hit counts, plus a two-sided scoreboard) for 16 configurations (both handshakes, APB4 and APB5, clock ratios 1:1, 1:3, 3:1 and 9:1), each in the synthesis branch and in the simulation branch with the metastability model for the seeds 1, 2 and 3: 64 runs, 0 failures, every run prints `assertion failures: 0, assertions never exercised: 0` (`verification/logs/`, `verification/quick_run.txt`). Every third configuration has a requester that changes the fields in the Access phase (checking that the Setup values are used, ERR-004) and every third APB5 configuration has a requester that never drives `PWAKEUP` (checking REQ-APB5-001). `verification/gen_sim_waves.py` simulated the 12 waveforms of the plan on the RTL: all 12 are MATCH (the WaveJSON of the RTL, internal rows included, equals the WaveJSON of the figure) and the assertions pass in the metastability branch for each scenario (`verification/waveforms_sim/`, index `waveform_compare.md`, checked by `sim_evidence.py check`). A fault injection into a copy of the RTL (8 faults of the control and the handshake) was caught by an assertion in 7 cases; the eighth (the completer side loading its request register in every cycle instead of at the request event) is equivalent in simulation, because the hold register is stable, and is a timing property that only the structural check (TEST-015) and the SDC (TEST-016) can show. The clock ratios beyond the quick set, the latency bound for many starting phases (TEST-018), the structural check, the SDC in a sign-off tool and a reset in the middle of random traffic (shown only by WF-012) are not yet verified on the RTL.
 
 ### 15.2 Requirement-based test plan
 
@@ -702,14 +702,14 @@ Assertions and coverage live outside the synthesis file list. They are disabled 
 
 ### 17.1 Timing constraints and budgets
 
-The SDC delivered with the IP, `constraints/m_vlsit_apbcdc_top.sdc` (Synopsys dialect, DEC-007), is the executable form of the tables below. The SoC owns the clock sources and the interface delays. The example values are T_mst = 10 ns (100 MHz) and T_slv = 20 ns (50 MHz), N = 2 (DEC-014); they are variables of the file. `constraints/check_sdc.py` executes the file with stub commands and checks the budgets against the formulas; it does not check the semantics in a sign-off tool (OI-004).
+The SDC delivered with the IP, `constraints/m_apbcdc_top.sdc` (Synopsys dialect, DEC-007), is the executable form of the tables below. The SoC owns the clock sources and the interface delays. The example values are T_mst = 10 ns (100 MHz) and T_slv = 20 ns (50 MHz), N = 2 (DEC-014); they are variables of the file. `constraints/check_sdc.py` executes the file with stub commands and checks the budgets against the formulas; it does not check the semantics in a sign-off tool (OI-004).
 
 #### 17.1.1 Clock and analysis scenarios
 
 | Clock ID | Port / source object | Primary/generated and master | Period, waveform, phase / ratio | Latency / uncertainty / transition | Clock group / mode | Constraint source |
 |---|---|---|---|---|---|---|
-| CLK-MST | i_clk_mst | Primary (`create_clock -name clk_mst`) | Variable T_mst, example 10 ns, 50 % duty | Ideal latency before CTS; setup uncertainty 0.10 ns, hold 0.05 ns, transition 0.10 ns (examples) | Unrelated to CLK-SLV; no clock group, no false path between the two (DEC-018) | `constraints/m_vlsit_apbcdc_top.sdc` |
-| CLK-SLV | i_clk_slv | Primary (`create_clock -name clk_slv`) | Variable T_slv, example 20 ns, 50 % duty | As CLK-MST | Unrelated to CLK-MST | `constraints/m_vlsit_apbcdc_top.sdc` |
+| CLK-MST | i_clk_mst | Primary (`create_clock -name clk_mst`) | Variable T_mst, example 10 ns, 50 % duty | Ideal latency before CTS; setup uncertainty 0.10 ns, hold 0.05 ns, transition 0.10 ns (examples) | Unrelated to CLK-SLV; no clock group, no false path between the two (DEC-018) | `constraints/m_apbcdc_top.sdc` |
+| CLK-SLV | i_clk_slv | Primary (`create_clock -name clk_slv`) | Variable T_slv, example 20 ns, 50 % duty | As CLK-MST | Unrelated to CLK-MST | `constraints/m_apbcdc_top.sdc` |
 
 Analysis scenarios: functional mode only; the IP has no test mode. Corners are chosen by the integrator.
 
@@ -783,39 +783,39 @@ This subsection answers the question of the designer of 2026-10-25 and corrects 
 
 | Requirement ID | RTL module/location | Test/property | Verification method / analysis | Configuration |
 |---|---|---|---|---|
-| REQ-FUNC-001 | m_vlsit_apbcdc_mst, m_vlsit_apbcdc_slv | TEST-002, TEST-003, TEST-011, SVA-008 | Scoreboard simulation | All |
-| REQ-FUNC-002 | m_vlsit_apbcdc_slv, m_vlsit_apbcdc_mst | TEST-003, TEST-005, SVA-004 | Scoreboard simulation | All |
-| REQ-FUNC-003 | m_vlsit_apbcdc_mst, m_vlsit_apbcdc_slv | TEST-002, TEST-011, SVA-009, SVA-010 | Scoreboard, assertion | All |
-| REQ-FUNC-004 | m_vlsit_apbcdc_mst | TEST-002, SVA-001, SVA-002 | Simulation, assertion | All |
-| REQ-FUNC-005 | m_vlsit_apbcdc_mst, m_vlsit_apbcdc_slv | TEST-004, COV-002 | Simulation, coverage | All |
-| REQ-FUNC-006 | m_vlsit_apbcdc_mst | TEST-005, SVA-003, COV-002 | Simulation, assertion | All |
-| REQ-FUNC-007 | m_vlsit_apbcdc_mst | TEST-006, COV-003 | Simulation, coverage | All |
-| REQ-FUNC-008 | m_vlsit_apbcdc_slv | TEST-002, TEST-013, SVA-005, SVA-006, SVA-007 | Simulation, assertion | All |
-| REQ-FUNC-009 | m_vlsit_apbcdc_mst, m_vlsit_apbcdc_slv | TEST-007 | Simulation | All |
-| REQ-IF-001 | m_vlsit_apbcdc_top | TEST-015 | Lint, review | All |
-| REQ-IF-002 | m_vlsit_apbcdc_mst, m_vlsit_apbcdc_slv | TEST-015 | Static structural check | All |
-| REQ-IF-003 | m_vlsit_apbcdc_mst, m_vlsit_apbcdc_slv | TEST-001, TEST-013, SVA-017 | Simulation, assertion | All |
-| REQ-HS-001 | m_vlsit_apbcdc_mst, m_vlsit_apbcdc_slv | TEST-002, TEST-008, SVA-012, SVA-013, COV-004 | Simulation, assertion | All |
-| REQ-HS-002 | m_vlsit_apbcdc_mst, m_vlsit_apbcdc_slv | TEST-002, SVA-011 | Simulation, assertion | All |
-| REQ-HS-003 | m_vlsit_apbcdc_mst, m_vlsit_apbcdc_slv | TEST-015, TEST-016 | Structural check, STA review | All |
-| REQ-HS-004 | m_vlsit_apbcdc_mst | TEST-008, SVA-013 | Simulation, assertion | CFG-4PH |
+| REQ-FUNC-001 | m_apbcdc_mst, m_apbcdc_slv | TEST-002, TEST-003, TEST-011, SVA-008 | Scoreboard simulation | All |
+| REQ-FUNC-002 | m_apbcdc_slv, m_apbcdc_mst | TEST-003, TEST-005, SVA-004 | Scoreboard simulation | All |
+| REQ-FUNC-003 | m_apbcdc_mst, m_apbcdc_slv | TEST-002, TEST-011, SVA-009, SVA-010 | Scoreboard, assertion | All |
+| REQ-FUNC-004 | m_apbcdc_mst | TEST-002, SVA-001, SVA-002 | Simulation, assertion | All |
+| REQ-FUNC-005 | m_apbcdc_mst, m_apbcdc_slv | TEST-004, COV-002 | Simulation, coverage | All |
+| REQ-FUNC-006 | m_apbcdc_mst | TEST-005, SVA-003, COV-002 | Simulation, assertion | All |
+| REQ-FUNC-007 | m_apbcdc_mst | TEST-006, COV-003 | Simulation, coverage | All |
+| REQ-FUNC-008 | m_apbcdc_slv | TEST-002, TEST-013, SVA-005, SVA-006, SVA-007 | Simulation, assertion | All |
+| REQ-FUNC-009 | m_apbcdc_mst, m_apbcdc_slv | TEST-007 | Simulation | All |
+| REQ-IF-001 | m_apbcdc_top | TEST-015 | Lint, review | All |
+| REQ-IF-002 | m_apbcdc_mst, m_apbcdc_slv | TEST-015 | Static structural check | All |
+| REQ-IF-003 | m_apbcdc_mst, m_apbcdc_slv | TEST-001, TEST-013, SVA-017 | Simulation, assertion | All |
+| REQ-HS-001 | m_apbcdc_mst, m_apbcdc_slv | TEST-002, TEST-008, SVA-012, SVA-013, COV-004 | Simulation, assertion | All |
+| REQ-HS-002 | m_apbcdc_mst, m_apbcdc_slv | TEST-002, SVA-011 | Simulation, assertion | All |
+| REQ-HS-003 | m_apbcdc_mst, m_apbcdc_slv | TEST-015, TEST-016 | Structural check, STA review | All |
+| REQ-HS-004 | m_apbcdc_mst | TEST-008, SVA-013 | Simulation, assertion | CFG-4PH |
 | REQ-CLK-001 | All modules | TEST-011, COV-001 | Simulation with many ratios | All |
-| REQ-CLK-002 | m_vlsit_apbcdc_top | TEST-015, TEST-019 | Structural check, simulation | All |
-| REQ-CLK-003 | m_vlsit_apbcdc_sync, m_vlsit_apbcdc_cell_sync | TEST-014, TEST-016, COV-004 | Elaboration, SDC check | All |
-| REQ-RESET-001 | m_vlsit_apbcdc_mst, m_vlsit_apbcdc_slv | TEST-001, SVA-016 | Reset test, assertion | All |
-| REQ-RESET-002 | m_vlsit_apbcdc_top | TEST-012, COV-006 | Simulation, coverage | All |
-| REQ-APB5-001 | m_vlsit_apbcdc_slv | TEST-009, SVA-014, SVA-015, COV-005 | Simulation, assertion | CFG-APB5 |
-| REQ-APB5-002 | m_vlsit_apbcdc_mst, m_vlsit_apbcdc_slv | TEST-010, COV-005 | Simulation | CFG-USER |
-| REQ-APB5-003 | m_vlsit_apbcdc_top | TEST-009 | Simulation | CFG-APB4 |
-| REQ-PARAM-001 | m_vlsit_apbcdc_top | TEST-014 | Elaboration | CFG-MIN, CFG-USER |
-| REQ-PERF-001 | m_vlsit_apbcdc_mst, m_vlsit_apbcdc_slv | TEST-018, SVA-018 | Latency sweep, assertion | HS_TYPE 0 |
-| REQ-PERF-002 | m_vlsit_apbcdc_mst, m_vlsit_apbcdc_slv | TEST-018, SVA-018 | Latency sweep, assertion | HS_TYPE 1 |
-| REQ-PERF-003 | m_vlsit_apbcdc_mst | TEST-006, COV-003 | Simulation | All |
+| REQ-CLK-002 | m_apbcdc_top | TEST-015, TEST-019 | Structural check, simulation | All |
+| REQ-CLK-003 | m_apbcdc_sync, m_apbcdc_cell_sync | TEST-014, TEST-016, COV-004 | Elaboration, SDC check | All |
+| REQ-RESET-001 | m_apbcdc_mst, m_apbcdc_slv | TEST-001, SVA-016 | Reset test, assertion | All |
+| REQ-RESET-002 | m_apbcdc_top | TEST-012, COV-006 | Simulation, coverage | All |
+| REQ-APB5-001 | m_apbcdc_slv | TEST-009, SVA-014, SVA-015, COV-005 | Simulation, assertion | CFG-APB5 |
+| REQ-APB5-002 | m_apbcdc_mst, m_apbcdc_slv | TEST-010, COV-005 | Simulation | CFG-USER |
+| REQ-APB5-003 | m_apbcdc_top | TEST-009 | Simulation | CFG-APB4 |
+| REQ-PARAM-001 | m_apbcdc_top | TEST-014 | Elaboration | CFG-MIN, CFG-USER |
+| REQ-PERF-001 | m_apbcdc_mst, m_apbcdc_slv | TEST-018, SVA-018 | Latency sweep, assertion | HS_TYPE 0 |
+| REQ-PERF-002 | m_apbcdc_mst, m_apbcdc_slv | TEST-018, SVA-018 | Latency sweep, assertion | HS_TYPE 1 |
+| REQ-PERF-003 | m_apbcdc_mst | TEST-006, COV-003 | Simulation | All |
 | REQ-TIM-001 | SDC file | TEST-016 | SDC execution check | All |
 | REQ-TIM-002 | SDC file | TEST-016 | SDC review in the sign-off tool | All |
 | REQ-TIM-003 | Clock tree of the integration | TEST-016 | Post-CTS report review | All |
 | REQ-RTL-001 | All modules | TEST-015 | Lint, rule check | All |
-| REQ-RTL-002 | m_vlsit_apbcdc_cell_sync | TEST-015, TEST-019 | Rule check, simulation | All |
+| REQ-RTL-002 | m_apbcdc_cell_sync | TEST-015, TEST-019 | Rule check, simulation | All |
 | REQ-VER-001 | Verification source set | TEST-017 | File check | All |
 | REQ-VER-002 | Verification source set | TEST-011 | Regression | All |
 
@@ -827,7 +827,7 @@ This subsection answers the question of the designer of 2026-10-25 and corrects 
 |---|---|---|---|---|
 | OI-001 | Open item | Frequency, area and power targets, libraries and corners are not given | Section 13 goals and Section 17 budgets | Needs the integrator |
 | OI-002 | Open item | Clock gating with `PWAKEUP`: if the completer-side clock is gated and enabled only by a wake-up, the bridge cannot see the request while the clock is stopped; the clock controller of the slv domain shall act on `i_apb_pwakeup` (or on a signal of the requester) before the request arrives | CFG-APB5 with gated `i_clk_slv` | Clarify with the designer (ASM-005) |
-| OI-003 | Open item | The wrapper `m_vlsit_apbcdc_cell_sync` (cells and simulation model with metastability) was created on 2026-10-25 in `000_Common/rtl_lib` as a copy of the structure of `m_vlsit_afifo_cell_sync` with the plusargs `+APBCDC_MSYNC_SEED` and `+APBCDC_MSYNC_EN` | RTL and simulation of every configuration | Resolved by the RTL; the wrapper itself is verified only through the bridge simulation (DEP-001) |
+| OI-003 | Open item | The wrapper `m_apbcdc_cell_sync` (cells and simulation model with metastability) was created on 2026-10-25 in `000_Common/rtl_lib` as a copy of the structure of `m_afifo_cell_sync` with the plusargs `+APBCDC_MSYNC_SEED` and `+APBCDC_MSYNC_EN` | RTL and simulation of every configuration | Resolved by the RTL; the wrapper itself is verified only through the bridge simulation (DEP-001) |
 | OI-004 | Open item | The SDC was executed only with stub commands. The semantics of `set_max_delay -ignore_clock_latency`, `set_false_path -hold`, the priority of these exceptions, and the absence of `set_clock_groups` were not confirmed in Design Compiler, PrimeTime or Fusion Compiler; the description of the options in Section 17.1.4 is the author's analysis supported by the AMD documents for the Vivado equivalents | REQ-TIM-001, REQ-TIM-002 | Run in the sign-off tool (TEST-016) and correct Section 17 and the SDC if the tool behaves differently |
 | OI-005 | Open item | The optional ports of APB5 are declared in every configuration of the RTL top (DEC-021), which deviates from PRT-03 | REQ-IF-001, port list of the top | Confirm with the designer, or deliver two tops |
 | OI-006 | Open item | The latency bounds were derived by analysis and checked on the prototype with one starting phase per ratio | REQ-PERF-001, REQ-PERF-002 | Repeat on the RTL for many phases (TEST-018) |
@@ -841,7 +841,7 @@ This subsection answers the question of the designer of 2026-10-25 and corrects 
 | ASM-003 | Assumption | The completer eventually answers every transfer | REQ-FUNC-005, ERR-002 | Open; system watchdog if needed |
 | ASM-004 | Assumption | The two clocks may have any ratio; the post-CTS latency difference of each crossing is below the guard band of one destination period | REQ-TIM-003 | Open; post-CTS check |
 | ASM-005 | Assumption | `PWAKEUP` is used by a clock controller that also keeps `i_clk_slv` running while a request is in flight; the bridge cannot detect a request on a stopped clock | OI-002 | Open |
-| DEC-001 | Decision | The naming rule is the default of the skill `vlsit-rtl-generator` (VLSIT_RTL_Design_Rule.md v2, section 2); clock domain suffixes `mst` and `slv` (PRT-02) | Every name | Confirmed by the designer, 2026-10-25 (answer 1A) |
+| DEC-001 | Decision | The naming rule is the default of the skill `asic-rtl-generator` (RTL_Design_Rule.md v2, section 2); clock domain suffixes `mst` and `slv` (PRT-02) | Every name | Confirmed by the designer, 2026-10-25 (answer 1A) |
 | DEC-002 | Decision | Architecture: handshake request/acknowledge with bundled data held stable, not an asynchronous FIFO | Sections 5 and 7 | Confirmed by the designer, 2026-10-25 (answer 3A) |
 | DEC-003 | Decision | One parameter selects APB4 or APB5; APB5 adds `PWAKEUP` and the user signals with configurable widths; no parity check signals | Sections 6 and 8 | Confirmed by the designer, 2026-10-25 (answer 4A) |
 | DEC-004 | Decision | ADDR_W default 32 (1 to 32), DATA_W default 32 (8, 16 or 32), `PSTRB` and `PPROT` always present, user widths default 0 | Section 8 | Confirmed by the designer, 2026-10-25 (answer 5A) |
@@ -855,23 +855,23 @@ This subsection answers the question of the designer of 2026-10-25 and corrects 
 | DEC-012 | Decision | Waveform plan: the proposed list of 12 waveforms | Section 10.3 | Confirmed by the designer, 2026-10-25 (answer 13A) |
 | DEC-013 | Decision | One completer (one `PSEL`), one transfer at a time, two-phase default, 2-FF default, synchronizer depth by the cell option of `001_AsyncGrayFIFO` | Sections 4 and 8 | Confirmed by the designer, 2026-10-25 (answer 14A) |
 | DEC-014 | Decision | SDC examples: T_mst = 10 ns, T_slv = 20 ns; the budgets are formulas of the periods and N | Section 17 | Confirmed by the designer, 2026-10-25 (answer 15A) |
-| DEC-015 | Decision | Names: top `m_vlsit_apbcdc_top`, blocks `m_vlsit_apbcdc_mst` and `m_vlsit_apbcdc_slv`, synchronizer `m_vlsit_apbcdc_sync`, wrapper `m_vlsit_apbcdc_cell_sync`, parameters `PARA_APBCDC_*`, register names of Section 14.1 | All names | Author's choice; to be confirmed by the designer |
+| DEC-015 | Decision | Names: top `m_apbcdc_top`, blocks `m_apbcdc_mst` and `m_apbcdc_slv`, synchronizer `m_apbcdc_sync`, wrapper `m_apbcdc_cell_sync`, parameters `PARA_APBCDC_*`, register names of Section 14.1 | All names | Author's choice; to be confirmed by the designer |
 | DEC-016 | Decision | The request bit is launched at the same edge as the request bundle is loaded (no extra cycle); the budget relies on the synchronizer latency | REQ-HS-003, Section 17.1.4 | Author's choice; to be confirmed by the designer |
 | DEC-017 | Decision | The crossing budgets are `set_max_delay -ignore_clock_latency` with the values of Section 17.1.2 and a hold-only false path; the guard band of one destination period | REQ-TIM-002, REQ-TIM-003 | Author's choice; to be confirmed by the designer and in the sign-off tool (OI-004) |
 | DEC-018 | Decision | No `set_clock_groups` and no false path between the two clocks in the IP SDC | REQ-TIM-002, EXC-006 | Author's choice; to be confirmed by the designer |
 | DEC-019 | Decision | Every APB output is a flip-flop output; `PREADY` is high only in state RESP, so it is high only when the Access phase has been reached | REQ-IF-002, REQ-FUNC-004 | Author's choice; to be confirmed by the designer |
 | DEC-020 | Decision | With the four-phase handshake the response is delivered only after the handshake closed (acknowledge low), so that the next Setup phase can always be accepted | REQ-HS-004 | Author's choice; to be confirmed by the designer |
 | DEC-021 | Decision | The RTL top declares the APB5 ports in every configuration (widths of at least 1 for absent user signals, unused inputs ignored, unused outputs 0), because SystemVerilog has no optional ports; this deviates from PRT-03 and is recorded in the module header | REQ-IF-001, OI-005 | Author's choice; to be confirmed by the designer |
-| DEC-022 | Decision | The wrapper `m_vlsit_apbcdc_cell_sync` contains the synchronization cells in the synthesis branch and a simulation model with random extra latency of 0, 1 or 2 cycles, as in `001_AsyncGrayFIFO` | REQ-RTL-002 | Author's choice; to be confirmed by the designer |
+| DEC-022 | Decision | The wrapper `m_apbcdc_cell_sync` contains the synchronization cells in the synthesis branch and a simulation model with random extra latency of 0, 1 or 2 cycles, as in `001_AsyncGrayFIFO` | REQ-RTL-002 | Author's choice; to be confirmed by the designer |
 | DEC-023 | Decision | Each bundle uses two registers, a hold register in the launching domain and a load register in the receiving domain, so that all APB outputs are flip-flops of their own domain | REQ-HS-002, area | Author's choice; to be confirmed by the designer |
 | DEC-024 | Decision | Fields that need not be valid hold their last value; every register resets to 0; `PSLVERR` is cleared after the `PREADY` cycle | REQ-IF-003 | Author's choice; to be confirmed by the designer |
 | DEC-025 | Decision | `i_apb_pwakeup` is registered in the mst block before the synchronizer; `o_apb_pwakeup` is a flip-flop that also covers the in-progress term and falls one cycle after the transfer | REQ-APB5-001 | Author's choice; to be confirmed by the designer |
 | DEC-026 | Decision | `PARA_APBCDC_CELL_TYPE` = 0 (no stage) is for simulation only; the SDC rejects a depth below 2 | REQ-CLK-003 | Author's choice; to be confirmed by the designer |
 | DEC-027 | Decision | A violation of APB by the requester is not detected; `PENABLE` without a Setup cycle is ignored | Section 12 | Author's choice; to be confirmed by the designer |
 | DEC-028 | Decision | `PPROT` and `PSTRB` are forwarded unchanged, including a non-zero `PSTRB` in a read | REQ-FUNC-009 | Author's choice; to be confirmed by the designer |
-| DEP-001 | Dependency | `000_Common`: the cell models `VLSIT_CELL_SYNC_*` and the new wrapper `m_vlsit_apbcdc_cell_sync` (OI-003) | REQ-RTL-002 | Integration |
+| DEP-001 | Dependency | `000_Common`: the cell models `CELL_SYNC_*` and the new wrapper `m_apbcdc_cell_sync` (OI-003) | REQ-RTL-002 | Integration |
 | DEP-002 | Dependency | Two clock sources, two reset controllers with synchronous release | REQ-CLK-001, REQ-RESET-002 | Integration |
-| DEP-003 | Dependency | The prototype scripts of `waveforms/proto/` need iverilog, vvp, Python 3 and the skill script `vlsit_waveform_svg.py`; `constraints/check_sdc.py` needs Python 3 with tkinter | REQ-VER-001, REQ-TIM-001 | Tool setup |
+| DEP-003 | Dependency | The prototype scripts of `waveforms/proto/` need iverilog, vvp, Python 3 and the skill script `waveform_svg.py`; `constraints/check_sdc.py` needs Python 3 with tkinter | REQ-VER-001, REQ-TIM-001 | Tool setup |
 
 ## 21. Glossary
 
@@ -891,10 +891,10 @@ This subsection answers the question of the designer of 2026-10-25 and corrects 
 
 ## 22. References used to shape this template
 
-1. `reference/md_doc/vlsit_apb_amba_apb_ihi0024d.md` of the skill `vlsit-asic-ip-microspec`: Arm IHI 0024 Issue D, the APB rules of Sections 6.3 and 10.
-2. `VLSIT_RTL_Generator_AI_Model\spec_template\VLSIT_RTL_Design_Rule.md` v2: naming, hierarchy, CDC and coding rules.
-3. `VLSIT_RTL_Generator_AI_Model\spec_template\VLSIT_ASIC_IP_Design_Specification_Template.md`: structure of this document.
-4. `VLSIT_RTL_Generator_AI_Model\common_rtl\001_AsyncGrayFIFO\AsyncGrayFIFO_Design_Specification.md`: synchronizer cell option and simulation model.
+1. `reference/md_doc/apb_amba_apb_ihi0024d.md` of the skill `asic-ip-microspec`: Arm IHI 0024 Issue D, the APB rules of Sections 6.3 and 10.
+2. `RTL_Generator_AI_Model\spec_template\RTL_Design_Rule.md` v2: naming, hierarchy, CDC and coding rules.
+3. `RTL_Generator_AI_Model\spec_template\ASIC_IP_Design_Specification_Template.md`: structure of this document.
+4. `RTL_Generator_AI_Model\common_rtl\001_AsyncGrayFIFO\AsyncGrayFIFO_Design_Specification.md`: synchronizer cell option and simulation model.
 5. [AMD UG903, Constraining Asynchronous Signals](https://docs.amd.com/r/2022.1-English/ug903-vivado-using-constraints/Constraining-Asynchronous-Signals) and [UG1387, Constraints on Individual CDC Paths](https://docs.amd.com/r/en-US/ug1387-acap-hardware-ip-platform-dev-methodology/Constraints-on-Individual-CDC-Paths): the Vivado options `-datapath_only` and `set_bus_skew` and the priority of clock groups over maximum-delay constraints.
 6. `research/reference_ip_log.md`: reference-IP research of this design; no qualified public IP was found.
 7. `waveforms/proto/`, `constraints/`: the prototype, the scripts and the SDC of this design.
